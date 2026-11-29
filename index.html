@@ -4698,19 +4698,26 @@ Gostaria que fizesse:
             // Banco da matéria: o bloco se divide em manutenção e avanço
             let sb = metaHoje ? null : situacaoBanco(p1);
             gpsBancoAtual = null;
+            let rotaHtml = ` <br><span style="color:var(--accent-blue); font-size:11px;"><i class="fas fa-route"></i> ${escapeHTML(sug.texto)}</span>`;
             if(sb && sb.ativo) {
                 let feita = segura === p1;
                 gpsBancoAtual = { sigla: p1.chaves[0], nome: p1.nome, topico: TOPICO_BANCO, fase: 4, url: (String(sb.link).match(/https?:\/\/[^\s"'<>]+/) || [''])[0], metodo: METODO_MANUTENCAO };
                 let pctTxt = sb.pct === null ? '' : ` · último ${sb.pct}%`;
+                // O texto da rota vem do último AVANÇO (não da manutenção): deixa isso explícito e mostra antes dos passos
+                if(ultimoP1) nomeMateriaExibida += ` <br><span style="color:var(--accent-blue); font-size:11px;"><i class="fas fa-route"></i> Último avanço: ${escapeHTML(sug.texto)}</span>`;
+                rotaHtml = '';
+                let avancoTxt = `Fase ${sug.fase} ${topicoAlvo ? 'no alvo acima' : 'no próximo assunto'}, o restante do bloco`;
                 nomeMateriaExibida += feita
-                    ? `<span class="gps-passo feito"><i class="fas fa-check"></i> 1. Manutenção feita (${last.q > 0 ? Math.round(last.a / last.q * 100) + '%' : 'sem questões'})</span><span class="gps-passo"><i class="fas fa-crosshairs"></i> 2. Agora o avanço (o restante do bloco)</span>`
-                    : `<span class="gps-passo"><i class="fas fa-layer-group" style="color:var(--accent-purple)"></i> 1. Manutenção: ${sb.fracao} do bloco no banco${pctTxt}</span><span class="gps-passo"><i class="fas fa-crosshairs"></i> 2. Avanço: o restante do bloco</span>`;
+                    ? `<span class="gps-passo feito"><i class="fas fa-check"></i> 1. Manutenção feita (${last.q > 0 ? Math.round(last.a / last.q * 100) + '%' : 'sem questões'})</span><span class="gps-passo"><i class="fas fa-crosshairs"></i> 2. Agora o avanço: ${avancoTxt}</span>`
+                    : `<span class="gps-passo"><i class="fas fa-layer-group" style="color:var(--accent-purple)"></i> 1. Manutenção: ${sb.fracao} do bloco no banco${pctTxt}</span><span class="gps-passo"><i class="fas fa-crosshairs"></i> 2. Avanço: ${avancoTxt}</span>`;
                 if(!sb.fraco && sb.nivel === 'fraco') nomeMateriaExibida += `<span class="gps-nota perigo"><i class="fas fa-exclamation-triangle"></i> Banco abaixo de 75%: no Edital, escolha o assunto fraco para voltar à Fase 2.</span>`;
-                else if(sb.nivel === 'atencao') nomeMateriaExibida += `<span class="gps-nota"><i class="fas fa-exclamation-circle"></i> Banco entre 75% e 84%: metade do bloco na manutenção.</span>`;
+                else if(sb.nivel === 'atencao') nomeMateriaExibida += feita
+                    ? `<span class="gps-nota"><i class="fas fa-exclamation-circle"></i> Banco em ${sb.pct}%: no próximo bloco desta matéria, faça metade na manutenção.</span>`
+                    : `<span class="gps-nota"><i class="fas fa-exclamation-circle"></i> Banco entre 75% e 84%: metade do bloco na manutenção.</span>`;
                 if(!sb.link) nomeMateriaExibida += `<span class="gps-nota"><i class="fas fa-paste"></i> Cole o link do banco no Edital Verticalizado.</span>`;
             }
             if(sb && sb.paraJuntar.length) nomeMateriaExibida += `<span class="gps-nota"><i class="fas fa-layer-group"></i> ${sb.paraJuntar.length === 1 ? escapeHTML(sb.paraJuntar[0]) + ' consolidou' : sb.paraJuntar.length + ' assuntos consolidados'}: junte ao banco da matéria (Edital).</span>`;
-            nomeMateriaExibida += ` <br><span style="color:var(--accent-blue); font-size:11px;"><i class="fas fa-route"></i> ${escapeHTML(sug.texto)}</span>`;
+            nomeMateriaExibida += rotaHtml;
 
             let pctLast = last && last.q > 0 ? Math.round((last.a / last.q) * 100) + '%' : '';
             let faseLast = !last ? '' : /^[1-4]$/.test(String(last.fase)) ? `Fase ${last.fase}` : (last.metodologia || '');
