@@ -380,6 +380,32 @@
         .ciclo-grupo-titulo:first-child { padding-top: 0; }
         .ciclo-grupo-titulo.edital { color: var(--accent-green); }
         .busca-materias { width: 100%; box-sizing: border-box; margin-top: 15px; padding: 10px 12px; background: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-color); border-radius: 6px; outline: none; font-size: 14px; }
+        .banco-mat { margin: 8px 10px 10px; padding: 12px; border: 1px solid var(--border-color); border-left: 4px solid var(--accent-purple); border-radius: 8px; background: var(--bg-color); font-size: 13px; }
+        .banco-mat .banco-tit { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: bold; color: var(--text-color); margin-bottom: 6px; }
+        .banco-mat .banco-tit i { color: var(--accent-purple); }
+        .banco-mat .banco-sub { color: #8B949E; font-size: 12px; margin: 0 0 8px; line-height: 1.5; }
+        .banco-mat .banco-linha { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+        .banco-mat .banco-linha .topic-link-input { flex: 1; width: auto; min-width: 0; }
+        .banco-pct { font-size: 11px; font-weight: bold; border-radius: 4px; padding: 1px 7px; border: 1px solid var(--border-color); color: #8B949E; }
+        .banco-pct.ok { color: var(--accent-green); border-color: var(--accent-green); }
+        .banco-pct.atencao { color: var(--accent-gold); border-color: var(--accent-gold); }
+        .banco-pct.fraco { color: var(--accent-red); border-color: var(--accent-red); }
+        .banco-aviso { border-radius: 6px; padding: 8px 10px; margin: 6px 0; font-size: 12.5px; line-height: 1.5; background: rgba(227,179,65,.12); border: 1px solid rgba(227,179,65,.45); color: var(--text-color); }
+        .banco-aviso.perigo { background: rgba(248,81,73,.10); border-color: rgba(248,81,73,.45); }
+        .banco-aviso ul { margin: 4px 0 6px; padding-left: 18px; }
+        .banco-aviso li { margin: 3px 0; }
+        .banco-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-color); border-radius: 4px; padding: 2px 8px; font-size: 11px; cursor: pointer; margin-left: 4px; white-space: nowrap; }
+        .banco-btn:hover { border-color: var(--accent-purple); color: var(--accent-purple); }
+        .banco-lista { display: flex; flex-wrap: wrap; gap: 6px; }
+        .banco-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 999px; padding: 3px 4px 3px 10px; font-size: 12px; color: var(--text-color); }
+        .banco-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+        .banco-chip button { background: transparent; border: none; color: #8B949E; cursor: pointer; font-size: 11px; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
+        .banco-chip button:hover { color: var(--accent-red); }
+        .banco-mat.alerta-fraco .banco-chip button { color: var(--accent-red); }
+        .gps-passo { display: block; font-size: 12px; font-weight: normal; margin-top: 4px; color: var(--text-color); }
+        .gps-passo.feito { color: var(--accent-green); }
+        .gps-nota { display: block; font-size: 11px; font-weight: normal; margin-top: 4px; color: var(--accent-gold); }
+        .gps-nota.perigo { color: var(--accent-red); }
         .badge-andamento { font-size: 10px; font-weight: bold; color: var(--accent-orange); border: 1px solid var(--accent-orange); background: rgba(240, 136, 62, 0.1); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
         .leitor-modal { display: none; position: fixed; inset: 0; z-index: 10003; background: var(--bg-color); flex-direction: column; }
         .leitor-modal.aberto { display: flex; }
@@ -2386,7 +2412,37 @@
                     <tr><td>Fase 3 com 80%+</td><td>Fase 4 (banco completo)</td></tr>
                     <tr><td>Fase 4 com 85%+ (consolidado)</td><td>Próximo assunto do edital, Fase 1</td></tr>
                   </table></div>
+                  <p><b>Lançou a Fase 4 e o GPS girou?</b> É o normal: o assunto continua salvo na matéria. Quando ela voltar, o GPS mostra de novo a Fase 4 até você bater 85%. É nesse lançamento que o assunto consolida e a matéria avança.</p>
+                  <p><b>Matéria com banco da matéria</b> (veja o item abaixo): o GPS divide o bloco em <b>1. Manutenção</b> (botão roxo <b>Abrir banco</b>) e <b>2. Avanço</b> (o assunto em andamento). Depois de lançar a manutenção, o GPS <b>continua na mesma matéria</b> para o avanço e só gira quando você lançar o avanço.</p>
                   <p>No mesmo painel ficam as <b>Metas da Semana</b> (horas e questões, você define os valores), os indicadores e os gráficos de desempenho.</p>
+                </div>
+              </details>
+
+              <details>
+                <summary>🗂️ Banco da matéria: manutenção dos assuntos consolidados</summary>
+                <div class="met-corpo">
+                  <p>Assunto consolidado precisa de manutenção para não ser esquecido. O <b>banco da matéria</b> é um caderno só, embaralhado, com <b>todos os assuntos já consolidados</b> daquela matéria. Ele cresce a cada assunto novo e vira a sua revisão.</p>
+                  <p><b>Passo a passo do preenchimento:</b></p>
+                  <ol>
+                    <li><b>Consolidou um assunto</b> (Fase 4 com 85%+): no <b>Edital Verticalizado</b>, abra a matéria. A faixa roxa <b>Banco da matéria</b>, no topo da lista de assuntos, mostra o aviso <b>junte ao banco</b>.</li>
+                    <li><b>No seu site de questões</b>, monte o caderno do banco com os filtros de <b>todos os assuntos consolidados</b> da matéria, embaralhado. No primeiro assunto, o banco é o próprio banco completo dele.</li>
+                    <li><b>Cole o link</b> desse caderno no campo da faixa. Se o site gerar um caderno novo a cada atualização, troque o link sempre que atualizar.</li>
+                    <li>Clique em <b>Já juntei</b> (ou <b>Já juntei todos</b>). O assunto aparece na lista <b>No banco</b>.</li>
+                  </ol>
+                  <p><b>Como fica cada bloco da matéria:</b></p>
+                  <ol>
+                    <li><b>Manutenção</b>: cerca de <b>1/3 do bloco</b> no banco (botão <b>Abrir banco</b> no GPS). Ao lançar, escolha o método <b>Manutenção - Banco da matéria</b>. O assunto fica "Banco da matéria" e não tem fase.</li>
+                    <li><b>Avanço</b>: o restante do bloco no assunto em andamento, lançado normalmente com <b>Método Protocolo Controle - Questões em 4 Fases</b> e a fase.</li>
+                  </ol>
+                  <p>Ou seja: <b>dois lançamentos por bloco</b>, um de cada. A manutenção conta para horas, questões, ofensiva e ranking, mas não mexe na fase do assunto em andamento.</p>
+                  <div class="met-scroll"><table class="met-tab">
+                    <tr><th>Última manutenção</th><th>O que a plataforma faz</th></tr>
+                    <tr><td><b>85% ou mais</b></td><td>Divisão normal: 1/3 manutenção, o resto avanço.</td></tr>
+                    <tr><td><b>75% a 84%</b></td><td>O GPS pede <b>metade do bloco</b> na manutenção. Veja no seu site de questões o acerto por assunto para achar o ponto fraco.</td></tr>
+                    <tr><td><b>Abaixo de 75%</b></td><td>Na faixa do banco, clique em <b>↩ Fase 2</b> no assunto mais fraco. Ele sai do banco, volta a ficar pendente no edital, e o GPS leva você de volta à <b>Fase 2</b> dele, num caderno só dele. Nenhum assunto novo abre nessa matéria até ele consolidar de novo; aí ele volta para o aviso <b>junte ao banco</b>.</td></tr>
+                  </table></div>
+                  <div class="met-alerta">⚠️ <b>Não lance a manutenção como Questões em 4 Fases.</b> Assim o GPS acha que é o assunto em andamento e se perde na fase. Use sempre o método <b>Manutenção - Banco da matéria</b>. Clicou em ↩ Fase 2 sem querer? Use <b>Desfazer</b> na faixa.</div>
+                  <p style="color:#8B949E">O banco fica guardado por edital: ele aparece no edital ativo, e cada matéria tem o seu.</p>
                 </div>
               </details>
 
@@ -2401,6 +2457,7 @@
                     <li><b>Estudar</b> abre o caderno; <b>💾</b> abre o lançamento preenchido. No computador, arraste o cartão para mudar o dia.</li>
                     <li>Meta que ficou para trás: <b>mover para hoje</b> ou <b>descartar</b>.</li>
                     <li>Com meta pendente hoje, o <b>GPS mostra a meta primeiro</b>.</li>
+                    <li>Meta de <b>Revisão</b> em "GPS decide": se a matéria tem banco, ela abre o <b>banco da matéria</b> (lance como Manutenção). Sem banco, vai no assunto estudado há mais tempo.</li>
                   </ul>
                 </div>
               </details>
@@ -2425,6 +2482,7 @@
                   <p>Abra por <b>Lançar este bloco</b> (no leitor), por <b>Lançar Missão</b> (topo da tela) ou pelo ícone 💾 do cronômetro.</p>
                   <ul>
                     <li>Vindo do leitor, a <b>matéria, o assunto, a fase e o link</b> já chegam preenchidos. Os <b>minutos</b> vêm do cronômetro. Você só digita <b>questões e acertos</b>.</li>
+                    <li><b>Manutenção - Banco da matéria</b>: para a rodada no banco. O assunto e a fase são preenchidos sozinhos, e o link do banco também. Colar um link aqui atualiza o link do banco da matéria.</li>
                     <li>Lançou errado? Use <b>Corrigir Meu Último Lançamento</b>, no topo do formulário.</li>
                     <li>Limites por dia: 1.500 questões, 18h e 50 lançamentos.</li>
                   </ul>
@@ -2439,6 +2497,7 @@
                     <li>Assunto em andamento ganha o selo <span class="pg-selo">Fase 2</span> com a fase do último lançamento.</li>
                     <li>O assunto só fica <b>✅ concluído</b> quando <b>consolida</b>: Fase 4 com 85% ou mais. Você também pode marcar ou desmarcar à mão.</li>
                     <li>Cole o link do caderno de cada assunto; ele é usado pelo GPS e pelo leitor.</li>
+                    <li>No topo de cada matéria fica a faixa <b>Banco da matéria</b>: o link do banco, os assuntos que já estão nele, o aviso de <b>junte ao banco</b> e o acerto da última manutenção.</li>
                     <li>Informe a <b>data da prova</b> para acompanhar a contagem.</li>
                     <li><b>Solicitar Edital</b>: peça o concurso que ainda não está na lista e acompanhe o status (Pendente, Mapeado ou Recusado) na mesma janela.</li>
                   </ul>
@@ -2625,6 +2684,7 @@
                     <li><b>Avanço (o restante):</b> o novo assunto, a partir da Fase 1.</li>
                   </ul>
                   <p><b>Banco da matéria:</b> sempre que um novo assunto consolidar, junte o banco completo dele ao dos anteriores num único caderno embaralhado da matéria. Com o tempo, a disciplina inteira cabe num só caderno, mantido acima de 85%. Essa é a sua revisão.</p>
+                  <div class="met-alerta">🗂️ <b>Na plataforma:</b> a faixa <b>Banco da matéria</b>, no Edital Verticalizado, avisa quando juntar cada assunto e guarda o link do banco. O GPS mostra os dois passos do bloco. Lance a manutenção com o método <b>Manutenção - Banco da matéria</b> e o avanço normalmente. O passo a passo completo está no <b>Guia da Plataforma</b>.</div>
                 </div>
               </details>
 
@@ -2636,7 +2696,7 @@
                     <tr><th>Banco da matéria</th><th>O que fazer</th></tr>
                     <tr><td><b>85% ou mais</b></td><td>Tudo certo. Siga com manutenção e avanço.</td></tr>
                     <tr><td><b>75% a 84%</b></td><td>Dê <b>metade do bloco</b> à manutenção e veja no seu site de questões o acerto por assunto para achar o ponto fraco. Voltou a 85%? Retome a divisão normal.</td></tr>
-                    <tr><td><b>Abaixo de 75%</b></td><td>Tire o assunto fraco do banco da matéria e <b>volte com ele à Fase 2</b>, num caderno só dele. Até ele consolidar de novo, não abra assunto novo naquela matéria.</td></tr>
+                    <tr><td><b>Abaixo de 75%</b></td><td>Tire o assunto fraco do banco da matéria e <b>volte com ele à Fase 2</b>, num caderno só dele. Até ele consolidar de novo, não abra assunto novo naquela matéria. Na plataforma, use o botão <b>↩ Fase 2</b> no assunto, na faixa do banco.</td></tr>
                   </table>
                   </div>
                 </div>
@@ -2649,6 +2709,7 @@
                     <li>✅ <b>Lance todo bloco</b>, em qualquer fase: é o lançamento que faz o GPS girar e mostrar a próxima fase.</li>
                     <li>✅ <b>Siga a ordem das fases:</b> em sequência nas Fases 1 e 2, embaralhado só a partir da Fase 3.</li>
                     <li>✅ <b>Olhe o percentual do caderno inteiro</b>, não a questão isolada que você errou hoje.</li>
+                    <li>✅ <b>Manutenção e avanço em lançamentos separados:</b> primeiro a manutenção (método Manutenção), depois o avanço do assunto.</li>
                     <li>❌ <b>Não pule de assunto</b> antes de consolidar o atual.</li>
                     <li>❌ <b>Não fuja da matéria difícil voltando só para a teoria.</b> Use a teoria como apoio para entender as questões, e não como substituta delas.</li>
                   </ul>
@@ -2730,11 +2791,13 @@ Gostaria que fizesse:
                 
                 <div class="form-group">
                     <label>Modo de Operação Tática (Metodologia)</label>
-                    <select id="f-metodo" style="border-left: 4px solid var(--accent-blue);">
+                    <select id="f-metodo" style="border-left: 4px solid var(--accent-blue);" onchange="ajustarFormLancamento()">
                         <option value="Método Protocolo Controle (Questões)">Método Protocolo Controle - Questões em 4 Fases</option>
                         <option value="Leitura (PDF)">Estudo Teórico - Leitura Ativa (PDF)</option>
                         <option value="Videoaula">Estudo Teórico - Videoaula</option>
+                        <option value="Manutenção (banco da matéria)">Manutenção - Banco da matéria (assuntos consolidados)</option>
                     </select>
+                    <div id="f-dica-manutencao" style="display:none; margin:6px 0 0; font-size:12px; color:#8B949E; line-height:1.5;"><i class="fas fa-layer-group" style="color:var(--accent-purple)"></i> Rodada no caderno com todos os assuntos já consolidados da matéria. Conta para horas, questões e ofensiva, mas não mexe na fase do assunto em andamento.</div>
                 </div>
 
                 <div class="form-group">
@@ -2750,7 +2813,7 @@ Gostaria que fizesse:
                     <div class="form-group" style="margin:0;"><label>Questões</label><input type="number" id="f-q" value="0"></div>
                     <div class="form-group" style="margin:0;"><label>Acertos</label><input type="number" id="f-a" value="0"></div>
                 </div>
-                <div class="form-group"><label>Fase de Estudo (só no Método Protocolo Controle)</label><select id="f-fase"><option value="1">Fase 1 (Ambientação)</option><option value="2">Fase 2 (Sequencial)</option><option value="3">Fase 3 (Aleatória)</option><option value="4">Fase 4 (Consolidação)</option></select></div>
+                <div class="form-group" id="f-grupo-fase"><label>Fase de Estudo (só no Método Protocolo Controle)</label><select id="f-fase"><option value="1">Fase 1 (Ambientação)</option><option value="2">Fase 2 (Sequencial)</option><option value="3">Fase 3 (Aleatória)</option><option value="4">Fase 4 (Consolidação)</option></select></div>
                 <label class="fc-check-lanc"><input type="checkbox" id="f-criar-card"> <i class="fas fa-clone"></i> Criar flashcard deste assunto depois de enviar</label>
                 <button type="submit" id="btn-submit-form" class="btn" style="background: var(--accent-green); width:100%; padding:15px; font-size:16px;">ENVIAR PARA A NUVEM</button>
             </form>
@@ -4614,7 +4677,15 @@ Gostaria que fizesse:
             let last = globalData[0] || null;
             let ciclo = cicloMaster || [];
             let idx = last ? ciclo.findIndex(d => registroDaMateria(last, d)) : -1;
-            let p1 = metaHoje ? materiaPorChave(metaHoje.materia) : (idx === -1 ? ciclo[0] : ciclo[(idx + 1) % ciclo.length]);
+            // Manutenção lançada e o avanço ainda não: o GPS fica na mesma matéria para o avanço
+            let segura = null;
+            if(!metaHoje && idx !== -1 && ehManutencao(last)) {
+                let mesma = ciclo[idx], ant = globalData[1];
+                let avancoFeito = ant && registroDaMateria(ant, mesma) && !ehManutencao(ant) && chaveDiaISO(ant.date) === chaveDiaISO(last.date);
+                let alvoM = alvoDaMateria(mesma);
+                if(!avancoFeito && (alvoM.topico || !alvoM.sug.novoAssunto)) segura = mesma;
+            }
+            let p1 = metaHoje ? materiaPorChave(metaHoje.materia) : segura ? segura : (idx === -1 ? ciclo[0] : ciclo[(idx + 1) % ciclo.length]);
             let p1Pos = ciclo.indexOf(p1);
             let p2 = pendentesHoje[1] ? materiaPorChave(pendentesHoje[1].materia) : (ciclo.length ? ciclo[(p1Pos + 1) % ciclo.length] : p1);
 
@@ -4624,6 +4695,21 @@ Gostaria que fizesse:
             let nomeMateriaExibida = escapeHTML(p1.nome);
             if(topicoAlvo) nomeMateriaExibida += ` <br><span style="color:var(--accent-gold); font-size:11px;"><i class="fas fa-crosshairs"></i> Alvo: ${escapeHTML(topicoAlvo)}</span>`;
             else if(sug.novoAssunto && ultimoP1) nomeMateriaExibida += ` <br><span style="color:var(--accent-gold); font-size:11px;"><i class="fas fa-crosshairs"></i> Alvo: próximo assunto</span>`;
+            // Banco da matéria: o bloco se divide em manutenção e avanço
+            let sb = metaHoje ? null : situacaoBanco(p1);
+            gpsBancoAtual = null;
+            if(sb && sb.ativo) {
+                let feita = segura === p1;
+                gpsBancoAtual = { sigla: p1.chaves[0], nome: p1.nome, topico: TOPICO_BANCO, fase: 4, url: (String(sb.link).match(/https?:\/\/[^\s"'<>]+/) || [''])[0], metodo: METODO_MANUTENCAO };
+                let pctTxt = sb.pct === null ? '' : ` · último ${sb.pct}%`;
+                nomeMateriaExibida += feita
+                    ? `<span class="gps-passo feito"><i class="fas fa-check"></i> 1. Manutenção feita (${last.q > 0 ? Math.round(last.a / last.q * 100) + '%' : 'sem questões'})</span><span class="gps-passo"><i class="fas fa-crosshairs"></i> 2. Agora o avanço (o restante do bloco)</span>`
+                    : `<span class="gps-passo"><i class="fas fa-layer-group" style="color:var(--accent-purple)"></i> 1. Manutenção: ${sb.fracao} do bloco no banco${pctTxt}</span><span class="gps-passo"><i class="fas fa-crosshairs"></i> 2. Avanço: o restante do bloco</span>`;
+                if(!sb.fraco && sb.nivel === 'fraco') nomeMateriaExibida += `<span class="gps-nota perigo"><i class="fas fa-exclamation-triangle"></i> Banco abaixo de 75%: no Edital, escolha o assunto fraco para voltar à Fase 2.</span>`;
+                else if(sb.nivel === 'atencao') nomeMateriaExibida += `<span class="gps-nota"><i class="fas fa-exclamation-circle"></i> Banco entre 75% e 84%: metade do bloco na manutenção.</span>`;
+                if(!sb.link) nomeMateriaExibida += `<span class="gps-nota"><i class="fas fa-paste"></i> Cole o link do banco no Edital Verticalizado.</span>`;
+            }
+            if(sb && sb.paraJuntar.length) nomeMateriaExibida += `<span class="gps-nota"><i class="fas fa-layer-group"></i> ${sb.paraJuntar.length === 1 ? escapeHTML(sb.paraJuntar[0]) + ' consolidou' : sb.paraJuntar.length + ' assuntos consolidados'}: junte ao banco da matéria (Edital).</span>`;
             nomeMateriaExibida += ` <br><span style="color:var(--accent-blue); font-size:11px;"><i class="fas fa-route"></i> ${escapeHTML(sug.texto)}</span>`;
 
             let pctLast = last && last.q > 0 ? Math.round((last.a / last.q) * 100) + '%' : '';
@@ -4631,7 +4717,7 @@ Gostaria que fizesse:
             let resumoLast = !last ? '' : escapeHTML(resolverMetaDisciplina(last.mat).nome) + (faseLast ? ` · ${escapeHTML(faseLast)}` : '') + (pctLast ? ` · ${pctLast}` : '');
             let aberturaGPS = metaHoje
                 ? `<i class="fas fa-calendar-week"></i> Cronograma de hoje (${TIPOS_META[metaHoje.tipo].nome}, ${textoMinutos(metaHoje.minutos)}):`
-                : `Último bloco: ${resumoLast}. Gire o ciclo:`;
+                : segura ? `Manutenção lançada. Siga na mesma matéria:` : `Último bloco: ${resumoLast}. Gire o ciclo:`;
             if(ml) ml.innerHTML = `<li style="color:var(--accent-green); margin-bottom:10px;">${aberturaGPS}</li><li class="now"><strong>Agora:</strong> ${nomeMateriaExibida}</li><li><strong>Depois:</strong> ${escapeHTML(p2.nome)}</li>`;
 
             let metodoUsado = alvo.metodo || ((ultimoP1 && ultimoP1.metodologia) ? ultimoP1.metodologia : METODO_QUESTOES);
@@ -4643,10 +4729,15 @@ Gostaria que fizesse:
 
             gpsAlvoAtual = { sigla: p1.chaves[0], nome: p1.nome, topico: topicoAlvo, fase: sug.fase, url: finalUrl, metodo: alvo.metodo || '' };
 
+            let btnBanco = (gpsBancoAtual && segura !== p1)
+                ? (gpsBancoAtual.url
+                    ? `<button type="button" onclick="abrirBancoDaMateria()" class="btn" style="background:transparent; border:1px solid var(--accent-purple); color:var(--accent-purple); width:100%; box-sizing:border-box; justify-content:center; margin-bottom:8px; white-space:normal; text-align:center;"><i class="fas fa-layer-group"></i> 1. MANUTENÇÃO: ABRIR BANCO</button>`
+                    : `<div style="font-size:11px; color:var(--accent-purple); margin-bottom:8px;"><i class="fas fa-layer-group"></i> Banco da matéria sem link: cole no Edital.</div>`)
+                : '';
             if(finalUrl) {
-                if(guc) guc.innerHTML = `<button type="button" onclick="abrirLeitorCaderno()" class="btn" style="background:var(--accent-orange); color:black; width:100%; box-sizing:border-box; justify-content:center; margin-bottom:8px; white-space:normal; text-align:center;"><i class="fas fa-book-open"></i> ${sug.novoAssunto ? 'ABRIR MATERIAL' : 'RETOMAR CADERNO'}</button><div style="font-size:11px; color:#888;">${escapeHTML(p1.nome)}</div>${badgeHTML}`;
+                if(guc) guc.innerHTML = btnBanco + `<button type="button" onclick="abrirLeitorCaderno()" class="btn" style="background:var(--accent-orange); color:black; width:100%; box-sizing:border-box; justify-content:center; margin-bottom:8px; white-space:normal; text-align:center;"><i class="fas fa-book-open"></i> ${sug.novoAssunto ? 'ABRIR MATERIAL' : 'RETOMAR CADERNO'}</button><div style="font-size:11px; color:#888;">${escapeHTML(p1.nome)}</div>${badgeHTML}`;
             } else {
-                if(guc) guc.innerHTML = `<div style="background:var(--bg-color); border: 1px solid var(--border-color); padding:10px; border-radius:8px; width:100%; box-sizing:border-box;">Alvo: <strong style="color:var(--text-color);">${escapeHTML(p1.chaves[0])}</strong><br><span style="color:var(--accent-orange); font-size:11px;">${sug.novoAssunto ? 'Gere o caderno do novo assunto.' : 'Sem link anexado.'}</span></div><button type="button" onclick="abrirLeitorCaderno()" class="btn" style="background:transparent; border:1px dashed var(--accent-orange); color:var(--accent-orange); width:100%; box-sizing:border-box; justify-content:center; margin-top:8px; font-size:12px;"><i class="fas fa-paste"></i> Colar link do caderno</button>${badgeHTML}`;
+                if(guc) guc.innerHTML = btnBanco + `<div style="background:var(--bg-color); border: 1px solid var(--border-color); padding:10px; border-radius:8px; width:100%; box-sizing:border-box;">Alvo: <strong style="color:var(--text-color);">${escapeHTML(p1.chaves[0])}</strong><br><span style="color:var(--accent-orange); font-size:11px;">${sug.novoAssunto ? 'Gere o caderno do novo assunto.' : 'Sem link anexado.'}</span></div><button type="button" onclick="abrirLeitorCaderno()" class="btn" style="background:transparent; border:1px dashed var(--accent-orange); color:var(--accent-orange); width:100%; box-sizing:border-box; justify-content:center; margin-top:8px; font-size:12px;"><i class="fas fa-paste"></i> Colar link do caderno</button>${badgeHTML}`;
             }
         } else {
             let p1 = cicloMaster[0];
@@ -4671,7 +4762,15 @@ Gostaria que fizesse:
 
     // Onde o trilho da matéria parou: assunto, fase sugerida e link
     function alvoDaMateria(materia) {
-        let ultimo = globalData.find(x => registroDaMateria(x, materia));
+        let ultimo = globalData.find(x => registroDaMateria(x, materia) && !ehManutencao(x)); // manutenção não mexe no trilho do assunto
+        // Assunto fraco tirado do banco: ele é o avanço até consolidar de novo (nenhum assunto novo antes disso)
+        let banco = bancoDaMateria(materia.nome), progM = progressoDaMateria(materia.nome);
+        if(banco && banco.fraco && progM && progM[banco.fraco] && !progM[banco.fraco].checked) {
+            let uf = globalData.find(x => registroDaMateria(x, materia) && !ehManutencao(x) && x.topico === banco.fraco);
+            let sf = sugestaoFase(uf);
+            if(!uf || sf.novoAssunto) sf = { fase: 2, novoAssunto: false, texto: 'Assunto fraco do banco: volte à Fase 2, num caderno só dele.' };
+            return { ultimo: uf || ultimo, sug: sf, topico: banco.fraco, link: linkDoAssunto(materia, banco.fraco), metodo: '' };
+        }
         let sug = sugestaoFase(ultimo);
         let topico = "";
         // Assunto: o que está em andamento; se consolidou (ou ainda não começou), o próximo pendente do edital
@@ -4695,7 +4794,7 @@ Gostaria que fizesse:
     function fasesEmAndamento() {
         let mapa = {};
         globalData.forEach(x => { // globalData vem do mais recente para o mais antigo: o primeiro visto vale
-            if(!x.topico || !/^[1-4]$/.test(String(x.fase))) return;
+            if(!x.topico || !/^[1-4]$/.test(String(x.fase)) || ehManutencao(x)) return;
             let metodo = String(x.metodologia || '').trim();
             if(metodo === 'Leitura (PDF)' || metodo === 'Videoaula') return;
             [resolverMetaDisciplina(x.mat).nome, String(x.mat).trim()].forEach(nomeMat => {
@@ -4724,6 +4823,158 @@ Gostaria que fizesse:
             ? { fase: 3, novoAssunto: false, texto: `Fase 2 batida${pctTxt}: vá para a Fase 3 (aleatória).` }
             : { fase: 2, novoAssunto: false, texto: `Fase 2${pctTxt}: repita em sequência até 70–75%.` };
         return { fase: 1, novoAssunto: false, texto: `Fase 1${pctTxt}: continue o caderno; se terminou, vá para a Fase 2.` };
+    }
+
+    // ===== BANCO DA MATÉRIA (v29-100) =====
+    // Assuntos consolidados de uma matéria juntos num só caderno embaralhado (a manutenção do método).
+    // Fica no progresso do edital: progressoEditalGlobal[edital]._bancos[matéria] = { link, assuntos: [...], fraco }
+    const METODO_MANUTENCAO = "Manutenção (banco da matéria)";
+    const TOPICO_BANCO = "Banco da matéria";
+    var gpsBancoAtual = null;
+    function ehManutencao(x) { return !!x && String(x.metodologia || '').trim() === METODO_MANUTENCAO; }
+    function progressoDaMateria(nomeMat) {
+        let c = editalAtivoGlobal ? progressoEditalGlobal[editalAtivoGlobal] : null;
+        return (c && c[nomeMat] && typeof c[nomeMat] === 'object') ? c[nomeMat] : null;
+    }
+    function bancoDaMateria(nomeMat, criar) {
+        if(!editalAtivoGlobal || !nomeMat) return null;
+        let c = progressoEditalGlobal[editalAtivoGlobal];
+        if(!c) { if(!criar) return null; c = progressoEditalGlobal[editalAtivoGlobal] = {}; }
+        if(!c._bancos || typeof c._bancos !== 'object') { if(!criar) return null; c._bancos = {}; }
+        let b = c._bancos[nomeMat];
+        if(!b) { if(!criar) return null; b = c._bancos[nomeMat] = { link: '', assuntos: [], fraco: '' }; }
+        if(!Array.isArray(b.assuntos)) b.assuntos = [];
+        b.link = String(b.link || ''); b.fraco = String(b.fraco || '');
+        return b;
+    }
+    // Como está o banco da matéria: o que já entrou, o que falta juntar e o acerto da última manutenção
+    function situacaoBanco(materia) {
+        let nome = materia.nome;
+        let banco = bancoDaMateria(nome), progM = progressoDaMateria(nome);
+        let emBanco = banco ? banco.assuntos.slice() : [];
+        let paraJuntar = progM ? Object.keys(progM).filter(t => t !== '_dataProva' && progM[t] && progM[t].checked && !emBanco.includes(t)) : [];
+        let ultima = globalData.find(x => registroDaMateria(x, materia) && ehManutencao(x) && x.q > 0) || null;
+        let pct = ultima ? Math.round((ultima.a / ultima.q) * 100) : null;
+        let nivel = pct === null ? 'novo' : pct >= 85 ? 'ok' : pct >= 75 ? 'atencao' : 'fraco';
+        return {
+            banco: banco, emBanco: emBanco, paraJuntar: paraJuntar, fraco: banco ? banco.fraco : '',
+            ultima: ultima, pct: pct, nivel: nivel, fracao: (nivel === 'atencao' || nivel === 'fraco') ? 'metade' : '1/3',
+            link: banco ? banco.link : '', ativo: emBanco.length > 0
+        };
+    }
+    function alvoDoBanco(materia, sb) {
+        let pctTxt = sb.pct === null ? '' : ` (último: ${sb.pct}%)`;
+        return { ultimo: sb.ultima, sug: { fase: 4, novoAssunto: false, texto: `Manutenção: rodada embaralhada no banco da matéria${pctTxt}.` },
+                 topico: TOPICO_BANCO, link: sb.link, metodo: METODO_MANUTENCAO };
+    }
+    function abrirBancoDaMateria() {
+        if(!gpsBancoAtual) return;
+        abrirLeitorCaderno(gpsBancoAtual);
+    }
+    function dataCurta(d) { return d ? String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') : ''; }
+
+    // Faixa "Banco da matéria" dentro de cada matéria do Edital Verticalizado
+    function htmlBancoMateria(matName) {
+        let mat = materiaPorChave(matName);
+        if(mat.nome !== matName) mat = { nome: matName, chaves: mat.chaves };
+        let sb = situacaoBanco(mat);
+        let dm = escapeHTML(matName);
+        if(!sb.ativo && !sb.paraJuntar.length && !sb.fraco && !sb.link) {
+            return `<div class="banco-mat"><div class="banco-tit"><i class="fas fa-layer-group"></i> Banco da matéria</div><p class="banco-sub" style="margin:0;">Quando o primeiro assunto desta matéria consolidar (Fase 4 com 85%+), ele aparece aqui para você começar o banco da matéria: um caderno com todos os assuntos consolidados, para a manutenção.</p></div>`;
+        }
+        let pctHtml = sb.pct === null ? '<span class="banco-pct">sem manutenção ainda</span>'
+            : `<span class="banco-pct ${sb.nivel}">última manutenção: ${sb.pct}% em ${dataCurta(sb.ultima.date)}</span>`;
+        let abrir = sb.link ? `<a href="${escapeHTML(sb.link)}" target="_blank" rel="noopener" class="btn" title="Abrir o banco" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--accent-purple); padding:4px 8px;"><i class="fas fa-external-link-alt"></i></a>` : '';
+        let h = `<div class="banco-mat${sb.nivel === 'fraco' ? ' alerta-fraco' : ''}"><div class="banco-tit"><i class="fas fa-layer-group"></i> Banco da matéria ${pctHtml}</div>`;
+        h += `<div class="banco-linha"><input type="text" class="topic-link-input" placeholder="Colar o link do caderno com todos os assuntos consolidados" value="${escapeHTML(sb.link)}" data-mat="${dm}" onchange="salvarLinkBanco(this)">${abrir}</div>`;
+        if(sb.paraJuntar.length) {
+            let itens = sb.paraJuntar.map(t => `<li>${escapeHTML(t)} <button type="button" class="banco-btn" data-mat="${dm}" data-top="${escapeHTML(t)}" onclick="juntarAoBanco(this)"><i class="fas fa-check"></i> Já juntei</button></li>`).join('');
+            let todos = sb.paraJuntar.length > 1 ? `<button type="button" class="banco-btn" data-mat="${dm}" onclick="juntarTodosAoBanco(this)" style="margin-left:0;"><i class="fas fa-check-double"></i> Já juntei todos</button>` : '';
+            h += `<div class="banco-aviso"><b>Consolidado${sb.paraJuntar.length > 1 ? 's' : ''}: junte ao banco.</b> No seu site de questões, acrescente ${sb.paraJuntar.length > 1 ? 'estes assuntos' : 'este assunto'} ao caderno do banco e depois confirme aqui.<ul>${itens}</ul>${todos}</div>`;
+        }
+        if(sb.fraco && !sb.paraJuntar.includes(sb.fraco)) {
+            h += `<div class="banco-aviso perigo"><b>Assunto fraco fora do banco:</b> ${escapeHTML(sb.fraco)}. O GPS leva este assunto de volta à Fase 2 e não abre assunto novo nesta matéria até ele consolidar de novo. <button type="button" class="banco-btn" data-mat="${dm}" onclick="desfazerAssuntoFraco(this)"><i class="fas fa-undo"></i> Desfazer</button></div>`;
+        } else if(sb.nivel === 'fraco' && sb.ativo) {
+            h += `<div class="banco-aviso perigo"><b>Manutenção abaixo de 75%.</b> Veja no seu site de questões o acerto por assunto e clique em <b>↩ Fase 2</b> no assunto mais fraco: ele sai do banco e volta à Fase 2, num caderno só dele.</div>`;
+        } else if(sb.nivel === 'atencao') {
+            h += `<div class="banco-aviso">Manutenção entre 75% e 84%: dê <b>metade do bloco</b> à manutenção e veja no seu site de questões o acerto por assunto para achar o ponto fraco.</div>`;
+        }
+        if(sb.ativo) {
+            h += `<p class="banco-sub" style="margin:8px 0 6px;">No banco (${sb.emBanco.length}):</p><div class="banco-lista">` +
+                sb.emBanco.map(t => `<span class="banco-chip"><span title="${escapeHTML(t)}">${escapeHTML(t)}</span><button type="button" title="Tirar do banco e voltar com ele à Fase 2" data-mat="${dm}" data-top="${escapeHTML(t)}" onclick="marcarAssuntoFraco(this)">↩ Fase 2</button></span>`).join('') + `</div>`;
+        }
+        return h + `</div>`;
+    }
+
+    function atualizarBanco(mudanca) {
+        mudanca();
+        salvarProgressoEditalNuvem();
+        if(editalAtivoGlobal) renderizarEdital(editalAtivoGlobal); else updateGPS();
+    }
+    function salvarLinkBanco(el) {
+        let mat = el.dataset.mat, valor = String(el.value || '').trim();
+        let url = valor ? normalizarLinkCaderno(valor) : '';
+        if(valor && !url) { alert('Link inválido. Cole um endereço começando com https://'); return; }
+        atualizarBanco(() => { bancoDaMateria(mat, true).link = url; });
+    }
+    function juntarAoBanco(el) {
+        let mat = el.dataset.mat, top = el.dataset.top;
+        atualizarBanco(() => {
+            let b = bancoDaMateria(mat, true);
+            if(!b.assuntos.includes(top)) b.assuntos.push(top);
+            if(b.fraco === top) b.fraco = '';
+        });
+    }
+    function juntarTodosAoBanco(el) {
+        let mat = el.dataset.mat;
+        let sb = situacaoBanco({ nome: mat, chaves: materiaPorChave(mat).chaves });
+        atualizarBanco(() => {
+            let b = bancoDaMateria(mat, true);
+            sb.paraJuntar.forEach(t => { if(!b.assuntos.includes(t)) b.assuntos.push(t); if(b.fraco === t) b.fraco = ''; });
+        });
+    }
+    function marcarAssuntoFraco(el) {
+        let mat = el.dataset.mat, top = el.dataset.top;
+        let b = bancoDaMateria(mat, true);
+        if(b.fraco && b.fraco !== top) return alert(`Termine primeiro o assunto fraco que já está fora do banco: "${b.fraco}".`);
+        if(!confirm(`Tirar "${top}" do banco e voltar com ele à Fase 2?\n\nO assunto volta a ficar pendente no edital, e o GPS não abre assunto novo nesta matéria até ele consolidar de novo. Monte um caderno só dele.`)) return;
+        atualizarBanco(() => {
+            b.assuntos = b.assuntos.filter(t => t !== top);
+            b.fraco = top;
+            let p = progressoDaMateria(mat);
+            if(p && p[top]) p[top].checked = false;
+        });
+    }
+    function desfazerAssuntoFraco(el) {
+        let mat = el.dataset.mat;
+        let b = bancoDaMateria(mat, true);
+        if(!b.fraco) return;
+        atualizarBanco(() => {
+            let p = progressoDaMateria(mat);
+            if(p && p[b.fraco]) p[b.fraco].checked = true;
+            if(!b.assuntos.includes(b.fraco)) b.assuntos.push(b.fraco);
+            b.fraco = '';
+        });
+    }
+
+    // Lançamento de manutenção: assunto fixo "Banco da matéria", sem fase, com o link do banco
+    function ajustarFormLancamento() {
+        let met = document.getElementById('f-metodo'), top = document.getElementById('f-topico');
+        let grupo = document.getElementById('f-grupo-fase'), dica = document.getElementById('f-dica-manutencao');
+        let manut = !!met && met.value === METODO_MANUTENCAO;
+        if(grupo) grupo.style.display = manut ? 'none' : '';
+        if(dica) dica.style.display = manut ? 'block' : 'none';
+        if(top) {
+            if(manut) { top.value = TOPICO_BANCO; top.readOnly = true; }
+            else { top.readOnly = false; if(top.value === TOPICO_BANCO) top.value = ''; }
+        }
+        if(manut) {
+            let fas = document.getElementById('f-fase'); if(fas) fas.value = '4';
+            let matEl = document.getElementById('f-materia'), lnk = document.getElementById('f-tipo-link');
+            let nomeMat = matEl && matEl.selectedIndex >= 0 ? matEl.options[matEl.selectedIndex].text : '';
+            let b = bancoDaMateria(nomeMat);
+            if(lnk && b && b.link && (!lnk.value || lnk.dataset.auto === lnk.value)) { lnk.value = b.link; lnk.dataset.auto = b.link; }
+        }
     }
 
     // ===== Leitor de caderno: abre o material dentro da plataforma =====
@@ -4830,6 +5081,7 @@ Gostaria que fizesse:
         let elT = document.getElementById('f-topico'); if(elT && cad.topico) elT.value = cad.topico;
         let elF = document.getElementById('f-fase'); if(elF && cad.fase) elF.value = String(cad.fase);
         let elL = document.getElementById('f-tipo-link'); if(elL && cad.url) { elL.value = cad.url; elL.dataset.auto = cad.url; }
+        ajustarFormLancamento();
     }
 
     function lancarBlocoDoLeitor() {
@@ -5191,6 +5443,7 @@ Gostaria que fizesse:
                         <i class="fas fa-chevron-down" style="color:#888; margin-left:15px;"></i>
                     </div>
                     <div class="edital-topic-list" id="edital-acc-${idx}">
+                        ${htmlBancoMateria(matName)}
                         ${htmlTopicos}
                     </div>
                 </div>
@@ -5260,6 +5513,16 @@ Gostaria que fizesse:
             let novoC = {};
             Object.keys(blocoC).forEach(mat => {
                 if (mat === '_dataProva') { if (blocoC[mat]) novoC[mat] = blocoC[mat]; return; }
+                if (mat === '_bancos') {
+                    let bancos = {};
+                    Object.keys(blocoC._bancos || {}).forEach(m => {
+                        let b = blocoC._bancos[m] || {};
+                        let assuntos = Array.isArray(b.assuntos) ? b.assuntos.filter(t => typeof t === 'string' && t) : [];
+                        if (b.link || assuntos.length || b.fraco) bancos[m] = { link: String(b.link || ''), assuntos: assuntos, fraco: String(b.fraco || '') };
+                    });
+                    if (Object.keys(bancos).length) novoC._bancos = bancos;
+                    return;
+                }
                 let topicos = blocoC[mat] || {};
                 let novoM = {};
                 Object.keys(topicos).forEach(top => {
@@ -5292,6 +5555,7 @@ Gostaria que fizesse:
             // mantém registros salvos de tópicos que saíram do edital
             Object.keys(antigoC).forEach(mat => {
                 if (mat === '_dataProva') { novoC._dataProva = antigoC._dataProva; return; }
+                if (mat === '_bancos') { novoC._bancos = antigoC._bancos; return; }
                 if (!novoC[mat]) novoC[mat] = {};
                 Object.keys(antigoC[mat] || {}).forEach(top => {
                     if (!novoC[mat][top]) novoC[mat][top] = antigoC[mat][top];
@@ -5450,6 +5714,7 @@ Gostaria que fizesse:
             }
         }
         topContainer.innerHTML = inputHTML + datalistHTML;
+        ajustarFormLancamento();
     }
 
     function carregarRadarRSS() {
@@ -7169,6 +7434,7 @@ Gostaria que fizesse:
         
         atualizarCampoTopico();
         let elL = document.getElementById('f-tipo-link'); if(elL) delete elL.dataset.auto;
+        ajustarFormLancamento();
         preencherLancamentoComCaderno(cadernoAbertoRecente()); // caderno aberto há pouco no leitor
         let em = document.getElementById('entryModal');
         if(em) em.style.display='block';
@@ -7184,6 +7450,7 @@ Gostaria que fizesse:
         
         let elMet = document.getElementById('f-metodo'); if(elMet) elMet.value = last.metodologia || METODO_QUESTOES;
         let elT = document.getElementById('f-topico'); if(elT) elT.value = last.topico || '';
+        ajustarFormLancamento();
         let elL = document.getElementById('f-tipo-link'); if(elL) elL.value = last.link || ''; 
         let elTe = document.getElementById('f-tempo'); if(elTe) elTe.value = last.t; 
         let elQ = document.getElementById('f-q'); if(elQ) elQ.value = last.q;
@@ -7298,7 +7565,7 @@ Gostaria que fizesse:
             if (!ultimo) sug = { fase: 1, novoAssunto: true, texto: 'Assunto novo: comece pela Fase 1 (ambientação).' };
             else if (sug.novoAssunto) sug = { fase: 4, novoAssunto: false, texto: 'Assunto já consolidado: revise pela Fase 4.' };
             a = { ultimo: ultimo, sug: sug, topico: m.topico, link: linkDoAssunto(mat, m.topico) || linkDoAssunto(mat, ultimo ? ultimo.topico : ''), metodo: '' };
-        } else if (m.tipo === 'revisao') a = alvoDeRevisao(mat) || alvoDaMateria(mat);
+        } else if (m.tipo === 'revisao') { let sb = situacaoBanco(mat); a = sb.ativo ? alvoDoBanco(mat, sb) : (alvoDeRevisao(mat) || alvoDaMateria(mat)); }
         else a = alvoDaMateria(mat);
         if (m.tipo === 'teoria') { a.metodo = 'Leitura (PDF)'; a.sug = Object.assign({}, a.sug, { fase: 1, texto: 'Meta de teoria (leitura ou videoaula).' }); }
         return a;
@@ -7307,7 +7574,7 @@ Gostaria que fizesse:
     // Revisão "GPS decide": o assunto já estudado que está há mais tempo parado
     function alvoDeRevisao(mat) {
         let ultimos = new Map(); // globalData vem do mais recente para o mais antigo
-        globalData.forEach(x => { if (x.topico && registroDaMateria(x, mat) && !ultimos.has(x.topico)) ultimos.set(x.topico, x); });
+        globalData.forEach(x => { if (x.topico && registroDaMateria(x, mat) && !ehManutencao(x) && !ultimos.has(x.topico)) ultimos.set(x.topico, x); });
         if (!ultimos.size) return null;
         let ultimo = [...ultimos.values()].pop();
         let sug = sugestaoFase(ultimo);
@@ -8290,9 +8557,18 @@ Gostaria que fizesse:
         
         let matSelecionada = mat && mat.options && mat.selectedIndex >= 0 ? mat.options[mat.selectedIndex].text : "";
         let topicoTexto = top ? top.value.trim() : "";
+        let manutencao = !!met && met.value === METODO_MANUTENCAO;
+        if(manutencao) {
+            topicoTexto = TOPICO_BANCO;
+            if(fas) fas.value = '4';
+            // link colado no lançamento vira o link do banco da matéria
+            let lk = tlnk ? normalizarLinkCaderno(tlnk.value) : '';
+            let b = progressoDaMateria(matSelecionada) ? bancoDaMateria(matSelecionada, true) : null;
+            if(b && lk && b.link !== lk) { b.link = lk; salvarProgressoEditalNuvem(); }
+        }
 
         let matchedKey = topicoTexto;
-        if(!modoEdicao && editalAtivoGlobal && progressoEditalGlobal[editalAtivoGlobal] && progressoEditalGlobal[editalAtivoGlobal][matSelecionada]) {
+        if(!modoEdicao && !manutencao && editalAtivoGlobal && progressoEditalGlobal[editalAtivoGlobal] && progressoEditalGlobal[editalAtivoGlobal][matSelecionada]) {
             let assuntos = progressoEditalGlobal[editalAtivoGlobal][matSelecionada];
             
             if(!assuntos[matchedKey]) {
