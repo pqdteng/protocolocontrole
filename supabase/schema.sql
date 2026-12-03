@@ -865,6 +865,7 @@ create table if not exists public.flashcards (
   revisoes        int not null default 0,
   acertos         int not null default 0,
   ultima_revisao  timestamptz,
+  desenho         text not null default '' check (char_length(desenho) <= 200), -- imagem na pasta "desenhos" do Storage (fase 8)
   check (tipo <> 'certo_errado' or gabarito is not null),
   check (tipo <> 'pergunta' or char_length(verso) >= 1)
 );
@@ -897,7 +898,8 @@ language sql stable set search_path = '' as $$
     'materia', c.materia, 'topico', c.topico,
     'proxima', to_char(c.proxima_revisao, 'YYYY-MM-DD'), 'intervalo', c.intervalo_dias,
     'revisoes', c.revisoes, 'acertos', c.acertos,
-    'criado', to_char(c.criado_em at time zone 'America/Sao_Paulo', 'YYYY-MM-DD'))
+    'criado', to_char(c.criado_em at time zone 'America/Sao_Paulo', 'YYYY-MM-DD'),
+    'desenho', c.desenho)
 $$;
 
 -- Resumo para o painel: total, cards para hoje, revisados hoje e dias com revisão (ofensiva)
@@ -1046,3 +1048,29 @@ begin
   return jsonb_build_object('status', 'sucesso') || public.resumo_escudos(uid);
 end $$;
 
+
+-- =====================================================================
+-- Fase 8: desenhos dos flashcards (v29-102). A pasta privada "desenhos" do Storage e as regras
+-- de acesso estão em fase8_desenhos.sql (rodar aquele arquivo, que cria tudo).
+-- =====================================================================
+create or replace function public.definir_desenho_flashcard(p_id bigint, p_desenho text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := public.exigir_acesso();
+  v_novo text := coalesce(trim(p_desenho), '');
+  v_antigo text;
+  c public.flashcards%rowtype;
+begin
+  if v_novo <> '' and v_novo !~ ('^' || uid::text || '/[A-Za-z0-9_-]{1,60}\.(webp|png)$') then
+    raise exception 'Desenho inválido.';
+  end if;
+  select desenho into v_antigo from public.flashcards where id = p_id and user_id = uid for update;
+  if not found then raise exception 'Card não encontrado.'; end if;
+  update public.flashcards set desenho = v_novo, atualizado_em = now()
+   where id = p_id and user_id = uid
+  returning * into c;
+  return jsonb_build_object('status', 'sucesso', 'card', public.card_json(c),
+                            'antigo', case when v_antigo is distinct from v_novo then coalesce(v_antigo, '') else '' end);
+end $$;
+revoke all on function public.definir_desenho_flashcard(bigint, text) from public, anon;
+grant execute on function public.definir_desenho_flashcard(bigint, text) to authenticated;

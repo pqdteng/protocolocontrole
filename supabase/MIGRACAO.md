@@ -200,3 +200,9 @@ Como cadastrar a partir de agora:
 1. SQL Editor: rode fase7_assuntos_longos.sql. Deve terminar com **ASSUNTOS LONGOS OK**. Se aparecer ABORTADO, nada foi gravado.
 2. Rode teste_assuntos_longos.sql. Deve terminar com **ASSUNTOS LONGOS TESTES OK** (tudo é desfeito).
 3. Depois publique a versão nova do site (campos de assunto de flashcards e metas aceitam 500).
+
+## Fase 8: Desenhos nos flashcards (v29-102)
+
+1. SQL Editor: rode fase8_desenhos.sql. Deve terminar com **DESENHOS OK** (pasta_desenhos = 1, regras = 4).
+2. Rode teste_desenhos.sql. Deve terminar com **DESENHOS TESTES OK** (tudo é desfeito).
+3. Depois publique a versão nova do site. Antes do SQL, o botão de desenhar aparece, mas salvar o desenho dá erro.

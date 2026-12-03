@@ -1348,6 +1348,51 @@
         .fc-rev-fim { text-align: center; padding: 10px 0; }
         .fc-rev-fim h3 { color: var(--accent-purple); margin: 0 0 10px; }
         .fc-atalhos { text-align: center; font-size: 11px; color: #8B949E; margin-top: 12px; }
+        .fc-lanc { text-align: left; background: var(--hover-bg); border: 1px solid var(--border-color); border-left: 4px solid var(--accent-purple); border-radius: 10px; padding: 14px 16px; margin: 14px 0 4px; font-size: 13px; color: var(--text-color); }
+        .fc-lanc.feito { border-left-color: var(--accent-green); color: var(--accent-green); font-weight: bold; }
+        .fc-lanc-tempo { font-size: 15px; font-weight: bold; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .fc-lanc-tempo i { color: var(--accent-purple); }
+        .fc-lanc-tempo input { width: 80px; padding: 6px 8px; font-size: 15px; background: var(--input-bg); color: var(--text-color); border: 1px solid var(--input-border); border-radius: 6px; }
+        .fc-lanc small { display: block; color: #8B949E; margin-top: 6px; line-height: 1.45; }
+        .fc-lanc ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.6; }
+        .fc-lanc-botoes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        /* Quadro de desenho (v29-102) */
+        .quadro-modal { display: none; position: fixed; inset: 0; z-index: 10004; background: #1B1F24; flex-direction: column; }
+        .quadro-modal.aberto { display: flex; }
+        .quadro-barra { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; background: var(--card-bg); border-bottom: 1px solid var(--border-color); }
+        .quadro-grupo { display: flex; align-items: center; gap: 4px; padding-right: 8px; border-right: 1px solid var(--border-color); }
+        .quadro-btn { width: 38px; height: 38px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--text-color); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; padding: 0; }
+        .quadro-btn:hover { background: var(--hover-bg); }
+        .quadro-btn.ativo { background: var(--hover-bg); border-color: var(--accent-purple); color: var(--accent-purple); }
+        .quadro-btn:disabled { opacity: 0.35; cursor: default; }
+        .quadro-cor { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); cursor: pointer; padding: 0; margin: 0 2px; }
+        .quadro-cor.ativo { outline: 2px solid var(--accent-purple); outline-offset: 2px; }
+        .quadro-tam span { display: block; border-radius: 50%; background: currentColor; }
+        .quadro-acoes { margin-left: auto; display: flex; gap: 8px; }
+        .quadro-acoes .btn { padding: 8px 14px; }
+        .quadro-contexto { padding: 8px 14px; font-size: 13px; color: var(--text-color); background: var(--card-bg); border-bottom: 1px solid var(--border-color); max-height: 20vh; overflow: auto; line-height: 1.45; }
+        .quadro-contexto:empty { display: none; }
+        .quadro-contexto b { color: var(--accent-purple); }
+        .quadro-area { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+        .quadro-folha { position: relative; background: #FFFFFF; border-radius: 6px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.45); }
+        .quadro-folha canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+        #quadro-traco { cursor: crosshair; }
+        .fc-desenho-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .fc-desenho-form img { height: 72px; border-radius: 6px; border: 1px solid var(--border-color); background: #FFFFFF; }
+        .fc-desenho-form small { color: #8B949E; flex-basis: 100%; }
+        .fc-desenho-img { margin-top: 12px; }
+        .fc-desenho-img img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border-color); background: #FFFFFF; display: block; }
+        .fc-desenho-carregando { font-size: 12px; color: #8B949E; }
+        .fc-rev-quadro { float: right; margin: -8px -8px 6px 10px; background: transparent; border: 1px solid var(--accent-purple); color: var(--accent-purple); border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+        .fc-rev-quadro:hover { background: rgba(137, 87, 229, 0.12); }
+        .fc-rev-quadro .rascunho { font-size: 10px; color: var(--accent-orange); margin-left: 4px; }
+        @media (max-width: 600px) {
+            .quadro-barra { gap: 4px; padding: 6px 8px; }
+            .quadro-grupo { flex-wrap: wrap; border-right: none; padding-right: 2px; }
+            .quadro-btn { width: 32px; height: 32px; }
+            .quadro-cor { width: 22px; height: 22px; margin: 0 1px; }
+            .quadro-acoes { margin-left: 0; width: 100%; justify-content: flex-end; }
+        }
         /* Aberto pelo leitor do caderno: painel à direita, a questão continua visível e clicável */
         .modal.fc-lateral { left: auto; right: 0; width: 420px; max-width: 100%; padding: 0; background: transparent; backdrop-filter: none; z-index: 10004; }
         .modal.fc-lateral .modal-content { margin: 0; min-height: 100%; max-width: none; border-radius: 0; border-top: none; border-left: 4px solid var(--accent-purple); padding: 22px 20px; box-shadow: -10px 0 30px rgba(0,0,0,0.45); }
@@ -2483,6 +2528,7 @@
                   <ul>
                     <li>Vindo do leitor, a <b>matéria, o assunto, a fase e o link</b> já chegam preenchidos. Os <b>minutos</b> vêm do cronômetro. Você só digita <b>questões e acertos</b>.</li>
                     <li><b>Manutenção - Banco da matéria</b>: para a rodada no banco. O assunto e a fase são preenchidos sozinhos, e o link do banco também. Colar um link aqui atualiza o link do banco da matéria.</li>
+                    <li><b>Revisão - Flashcards</b>: só para revisão feita <b>fora da plataforma</b> (no Anki ou em cards de papel, por exemplo). A revisão feita aqui é lançada pela própria tela de revisão.</li>
                     <li>Lançou errado? Use <b>Corrigir Meu Último Lançamento</b>, no topo do formulário.</li>
                     <li>Limites por dia: 1.500 questões, 18h e 50 lançamentos.</li>
                   </ul>
@@ -2524,6 +2570,22 @@
                     <li>A plataforma agenda as revisões sozinha: <b>Errei</b> volta amanhã, <b>Difícil</b> em 3 dias e <b>Fácil</b> em 7, depois 15, 30, 60 e 120 dias.</li>
                     <li>Os cards do dia aparecem no painel e na aba. <b>Revisar os cards do dia conta para a ofensiva.</b></li>
                     <li>Escreva com as suas palavras: não copie enunciados nem comentários de sites de questões.</li>
+                  </ul>
+                  <p><b>⏱️ Tempo da revisão no seu estudo</b></p>
+                  <ol>
+                    <li>A plataforma mede o tempo da revisão sozinha, do primeiro ao último card. Ficou <b>mais de 2 minutos parado</b>, sem mexer o mouse, a caneta ou o teclado? Aquele trecho não conta.</li>
+                    <li>No fim, a tela <b>Revisão concluída</b> mostra o tempo e a divisão por matéria. Corrija o número se quiser e clique em <b>Lançar no meu estudo</b>.</li>
+                    <li>Parou no meio? Ao fechar, a plataforma oferece <b>lançar o que já foi feito</b> ou <b>continuar revisando</b>. Os cards que faltam continuam na fila do dia.</li>
+                  </ol>
+                  <p>O tempo entra nas <b>horas, na ofensiva, nos relatórios e nas moedas</b>, com um lançamento por matéria (método <b>Revisão - Flashcards</b>). Os cards <b>não contam como questões</b>, então a precisão e o ranking não mudam. O GPS e o cronograma também não mudam: a revisão não gira o ciclo nem conta como meta de questões.</p>
+                  <p><b>✏️ Quadro de desenho (mesa digitalizadora)</b></p>
+                  <ul>
+                    <li><b>Ao criar ou editar um card</b>: clique em <b>Desenhar no card</b>, desenhe e clique em <b>Usar no card</b>. O desenho é gravado junto quando você salvar o card e aparece <b>junto com a resposta</b> na revisão.</li>
+                    <li><b>Durante a revisão</b>: clique em <b>Quadro</b>, no canto do card, ou aperte a tecla <b>Q</b>. Se o card já tem desenho, ele aparece por baixo para você completar. <b>Salvar no card</b> guarda para as próximas revisões. <b>Fechar</b> mantém o rascunho até você passar para o próximo card, sem gravar.</li>
+                    <li><b>Ferramentas</b>: caneta (P), marca-texto (H), borracha (E), 5 cores, 3 espessuras, desfazer (Ctrl+Z), refazer (Ctrl+Y) e limpar.</li>
+                    <li><b>Com a caneta da mesa</b>, o traço fica mais grosso quanto mais força você faz. A ponta-borracha da caneta apaga. Enquanto a caneta estiver em uso, o toque da mão na tela é ignorado.</li>
+                    <li>Também funciona com mouse e com o dedo, no celular ou no tablet.</li>
+                    <li>Os desenhos ficam numa pasta privada: só você vê. Na lista de cards, o ícone <i class="fas fa-signature" style="color:var(--accent-purple)"></i> mostra quais cards têm desenho.</li>
                   </ul>
                 </div>
               </details>
@@ -2796,6 +2858,7 @@ Gostaria que fizesse:
                         <option value="Leitura (PDF)">Estudo Teórico - Leitura Ativa (PDF)</option>
                         <option value="Videoaula">Estudo Teórico - Videoaula</option>
                         <option value="Manutenção (banco da matéria)">Manutenção - Banco da matéria (assuntos consolidados)</option>
+                        <option value="Revisão - Flashcards">Revisão - Flashcards (fora da plataforma)</option>
                     </select>
                     <div id="f-dica-manutencao" style="display:none; margin:6px 0 0; font-size:12px; color:#8B949E; line-height:1.5;"><i class="fas fa-layer-group" style="color:var(--accent-purple)"></i> Rodada no caderno com todos os assuntos já consolidados da matéria. Conta para horas, questões e ofensiva, mas não mexe na fase do assunto em andamento.</div>
                 </div>
@@ -2844,6 +2907,7 @@ Gostaria que fizesse:
                 </div>
             </div>
             <div class="form-group"><label id="fc-rot-verso">Resposta (verso do card)</label><textarea id="fc-verso" rows="3" maxlength="2000" placeholder="Ex: 3 dias úteis, após a manifestação imediata da intenção de recorrer."></textarea></div>
+            <div class="form-group"><label>Desenho (opcional)</label><div id="fc-desenho-area" class="fc-desenho-form"></div></div>
             <p class="fc-aviso"><i class="fas fa-info-circle"></i> Escreva com as suas palavras. Não copie enunciados nem comentários de sites de questões: o card é a sua anotação, e assim você também memoriza melhor.</p>
             <div class="fc-botoes-salvar">
                 <button type="button" class="btn" id="fc-btn-salvar-outro" style="background: var(--hover-bg); color: var(--text-color); border: 1px solid var(--border-color);" onclick="salvarFlashcard(true)"><i class="fas fa-plus"></i> Salvar e criar outro</button>
@@ -2895,6 +2959,31 @@ Gostaria que fizesse:
             <div class="fc-rev-topo"><span id="fc-rev-progresso"></span><span id="fc-rev-assunto"></span></div>
             <div class="fc-rev-barra"><div id="fc-rev-barra-fill" style="width:0%"></div></div>
             <div id="fc-rev-corpo"></div>
+        </div>
+    </div>
+
+    <div id="quadroModal" class="quadro-modal" role="dialog" aria-modal="true" aria-label="Quadro de desenho">
+        <div class="quadro-barra">
+            <div class="quadro-grupo">
+                <button type="button" class="quadro-btn ativo" data-ferr="caneta" title="Caneta (tecla P)" onclick="escolherFerramentaQuadro('caneta')"><i class="fas fa-pen"></i></button>
+                <button type="button" class="quadro-btn" data-ferr="marca" title="Marca-texto (tecla H)" onclick="escolherFerramentaQuadro('marca')"><i class="fas fa-highlighter"></i></button>
+                <button type="button" class="quadro-btn" data-ferr="borracha" title="Borracha (tecla E)" onclick="escolherFerramentaQuadro('borracha')"><i class="fas fa-eraser"></i></button>
+            </div>
+            <div class="quadro-grupo" id="quadro-cores"></div>
+            <div class="quadro-grupo" id="quadro-tamanhos"></div>
+            <div class="quadro-grupo" style="border-right:none;">
+                <button type="button" class="quadro-btn" id="quadro-desfazer" title="Desfazer (Ctrl+Z)" onclick="desfazerQuadro()"><i class="fas fa-undo"></i></button>
+                <button type="button" class="quadro-btn" id="quadro-refazer" title="Refazer (Ctrl+Y)" onclick="refazerQuadro()"><i class="fas fa-redo"></i></button>
+                <button type="button" class="quadro-btn" title="Limpar o quadro (dá para desfazer)" onclick="limparQuadro()"><i class="fas fa-trash-alt"></i></button>
+            </div>
+            <div class="quadro-acoes">
+                <button type="button" class="btn" style="background:transparent; color:var(--text-color); border:1px solid var(--border-color);" onclick="fecharQuadro()">Fechar</button>
+                <button type="button" class="btn" id="quadro-btn-salvar" style="background:var(--accent-purple);" onclick="salvarQuadro()"><i class="fas fa-check"></i> Salvar</button>
+            </div>
+        </div>
+        <div id="quadro-contexto" class="quadro-contexto"></div>
+        <div class="quadro-area" id="quadro-area">
+            <div class="quadro-folha" id="quadro-folha"><canvas id="quadro-base" width="1600" height="1000"></canvas><canvas id="quadro-traco" width="1600" height="1000"></canvas></div>
         </div>
     </div>
 
@@ -3116,9 +3205,41 @@ Gostaria que fizesse:
                 case 'flashcard_salvar': return rpc('salvar_flashcard', { d: p.card || {} });
                 case 'flashcard_excluir': return rpc('excluir_flashcard', { p_id: Number(p.id) });
                 case 'flashcard_revisar': return rpc('revisar_flashcard', { p_id: Number(p.id), p_resposta: p.resposta });
+                case 'flashcard_desenho': return rpc('definir_desenho_flashcard', { p_id: Number(p.id), p_desenho: String(p.desenho || '') });
                 default: return { status: 'erro', mensagem: "Ação desconhecida." };
             }
         }
+
+        // Desenhos dos flashcards: pasta privada "desenhos" do Storage, uma subpasta por aluno (fase8_desenhos.sql)
+        function idDoAluno(token) {
+            try { return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub || ''; } catch (e) { return ''; }
+        }
+        const caminhoSeguro = c => /^[0-9a-f-]{36}\/[A-Za-z0-9_-]{1,60}\.(webp|png)$/.test(String(c || ''));
+        window.armazemDesenhos = {
+            async enviar(blob) {
+                const token = await tokenValido();
+                const uid = token ? idDoAluno(token) : '';
+                if (!uid) throw new Error('Sessão inválida. Faça login novamente.');
+                const ext = blob.type === 'image/png' ? 'png' : 'webp';
+                const caminho = `${uid}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+                const r = await fetchNativo(`${SUPABASE_URL}/storage/v1/object/desenhos/${caminho}`, { method: 'POST',
+                    headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token, 'Content-Type': blob.type || 'image/webp' }, body: blob });
+                if (!r.ok) { const j = await lerJSON(r); throw new Error((j && (j.message || j.error)) || ('Erro ' + r.status + ' ao enviar o desenho.')); }
+                return caminho;
+            },
+            async baixar(caminho) {
+                if (!caminhoSeguro(caminho)) throw new Error('Desenho inválido.');
+                const token = await tokenValido();
+                const r = await fetchNativo(`${SUPABASE_URL}/storage/v1/object/authenticated/desenhos/${caminho}`, { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token } });
+                if (!r.ok) throw new Error('Erro ' + r.status + ' ao abrir o desenho.');
+                return await r.blob();
+            },
+            async apagar(caminho) {
+                if (!caminhoSeguro(caminho)) return;
+                const token = await tokenValido();
+                try { await fetchNativo(`${SUPABASE_URL}/storage/v1/object/desenhos/${caminho}`, { method: 'DELETE', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token } }); } catch (e) {}
+            }
+        };
 
         window.fetch = function(url, opts) {
             if (typeof url === 'string' && url.indexOf(WEBHOOK_URL) === 0) {
@@ -4674,13 +4795,15 @@ Gostaria que fizesse:
         if(globalData.length > 0 || metaHoje) {
             // Método Protocolo Controle: o ciclo gira a cada bloco de estudo, em qualquer fase.
             // Cada matéria é um "trilho" próprio: o GPS mostra onde aquele trilho parou e qual fase fazer agora.
-            let last = globalData[0] || null;
+            // A revisão de flashcards não gira o ciclo: o GPS olha o último bloco de estudo
+            let semFC = globalData.filter(x => !ehRevisaoFC(x));
+            let last = semFC[0] || null;
             let ciclo = cicloMaster || [];
             let idx = last ? ciclo.findIndex(d => registroDaMateria(last, d)) : -1;
             // Manutenção lançada e o avanço ainda não: o GPS fica na mesma matéria para o avanço
             let segura = null;
             if(!metaHoje && idx !== -1 && ehManutencao(last)) {
-                let mesma = ciclo[idx], ant = globalData[1];
+                let mesma = ciclo[idx], ant = semFC[1];
                 let avancoFeito = ant && registroDaMateria(ant, mesma) && !ehManutencao(ant) && chaveDiaISO(ant.date) === chaveDiaISO(last.date);
                 let alvoM = alvoDaMateria(mesma);
                 if(!avancoFeito && (alvoM.topico || !alvoM.sug.novoAssunto)) segura = mesma;
@@ -4769,11 +4892,11 @@ Gostaria que fizesse:
 
     // Onde o trilho da matéria parou: assunto, fase sugerida e link
     function alvoDaMateria(materia) {
-        let ultimo = globalData.find(x => registroDaMateria(x, materia) && !ehManutencao(x)); // manutenção não mexe no trilho do assunto
+        let ultimo = globalData.find(x => registroDaMateria(x, materia) && !foraDoTrilho(x)); // manutenção não mexe no trilho do assunto
         // Assunto fraco tirado do banco: ele é o avanço até consolidar de novo (nenhum assunto novo antes disso)
         let banco = bancoDaMateria(materia.nome), progM = progressoDaMateria(materia.nome);
         if(banco && banco.fraco && progM && progM[banco.fraco] && !progM[banco.fraco].checked) {
-            let uf = globalData.find(x => registroDaMateria(x, materia) && !ehManutencao(x) && x.topico === banco.fraco);
+            let uf = globalData.find(x => registroDaMateria(x, materia) && !foraDoTrilho(x) && x.topico === banco.fraco);
             let sf = sugestaoFase(uf);
             if(!uf || sf.novoAssunto) sf = { fase: 2, novoAssunto: false, texto: 'Assunto fraco do banco: volte à Fase 2, num caderno só dele.' };
             return { ultimo: uf || ultimo, sug: sf, topico: banco.fraco, link: linkDoAssunto(materia, banco.fraco), metodo: '' };
@@ -4801,7 +4924,7 @@ Gostaria que fizesse:
     function fasesEmAndamento() {
         let mapa = {};
         globalData.forEach(x => { // globalData vem do mais recente para o mais antigo: o primeiro visto vale
-            if(!x.topico || !/^[1-4]$/.test(String(x.fase)) || ehManutencao(x)) return;
+            if(!x.topico || !/^[1-4]$/.test(String(x.fase)) || foraDoTrilho(x)) return;
             let metodo = String(x.metodologia || '').trim();
             if(metodo === 'Leitura (PDF)' || metodo === 'Videoaula') return;
             [resolverMetaDisciplina(x.mat).nome, String(x.mat).trim()].forEach(nomeMat => {
@@ -4969,11 +5092,13 @@ Gostaria que fizesse:
         let met = document.getElementById('f-metodo'), top = document.getElementById('f-topico');
         let grupo = document.getElementById('f-grupo-fase'), dica = document.getElementById('f-dica-manutencao');
         let manut = !!met && met.value === METODO_MANUTENCAO;
-        if(grupo) grupo.style.display = manut ? 'none' : '';
+        let revFC = !!met && met.value === METODO_FLASHCARDS;
+        if(grupo) grupo.style.display = (manut || revFC) ? 'none' : '';
         if(dica) dica.style.display = manut ? 'block' : 'none';
         if(top) {
             if(manut) { top.value = TOPICO_BANCO; top.readOnly = true; }
-            else { top.readOnly = false; if(top.value === TOPICO_BANCO) top.value = ''; }
+            else if(revFC) { top.value = TOPICO_FLASHCARDS; top.readOnly = true; }
+            else { top.readOnly = false; if(top.value === TOPICO_BANCO || top.value === TOPICO_FLASHCARDS) top.value = ''; }
         }
         if(manut) {
             let fas = document.getElementById('f-fase'); if(fas) fas.value = '4';
@@ -7530,7 +7655,7 @@ Gostaria que fizesse:
     function situacaoDoDia(iso) {
         let itens = metasGlobal.filter(m => m.data === iso).map(m => ({ meta: m, feitoMin: 0, topicos: [], concluida: false }));
         if (!itens.length) return itens;
-        let sobra = lancamentosDoDia(iso).slice().sort((a, b) => a.origIdx - b.origIdx)
+        let sobra = lancamentosDoDia(iso).filter(x => !ehRevisaoFC(x)).sort((a, b) => a.origIdx - b.origIdx)
             .map(x => ({ x: x, resta: x.t || 0, teoria: metodoDeTeoria(x.metodologia) }));
         let alocar = it => {
             let m = it.meta, mat = materiaPorChave(m.materia);
@@ -7581,7 +7706,7 @@ Gostaria que fizesse:
     // Revisão "GPS decide": o assunto já estudado que está há mais tempo parado
     function alvoDeRevisao(mat) {
         let ultimos = new Map(); // globalData vem do mais recente para o mais antigo
-        globalData.forEach(x => { if (x.topico && registroDaMateria(x, mat) && !ehManutencao(x) && !ultimos.has(x.topico)) ultimos.set(x.topico, x); });
+        globalData.forEach(x => { if (x.topico && registroDaMateria(x, mat) && !foraDoTrilho(x) && !ultimos.has(x.topico)) ultimos.set(x.topico, x); });
         if (!ultimos.size) return null;
         let ultimo = [...ultimos.values()].pop();
         let sug = sugestaoFase(ultimo);
@@ -8168,9 +8293,9 @@ Gostaria que fizesse:
                 ? `<span class="fc-gabarito ${c.gabarito ? 'certo' : 'errado'}">${c.gabarito ? 'CERTO' : 'ERRADO'}</span><br>` : '';
             let desempenho = c.revisoes > 0 ? `${c.revisoes} ${c.revisoes === 1 ? 'revisão' : 'revisões'} · ${Math.round(100 * c.acertos / c.revisoes)}% de acerto` : 'Nunca revisado';
             return `<div class="fc-item ${paraHoje ? 'fc-item-hoje' : ''}">
-                <div class="fc-item-topo"><span class="fc-tag">${c.tipo === 'certo_errado' ? 'C / E' : 'P / R'}</span><span>${rotuloAssunto(c)}</span><span class="fc-prox ${paraHoje ? 'hoje' : ''}">${prox}</span></div>
+                <div class="fc-item-topo"><span class="fc-tag">${c.tipo === 'certo_errado' ? 'C / E' : 'P / R'}</span><span>${rotuloAssunto(c)}${c.desenho ? ' <i class="fas fa-signature" style="color:var(--accent-purple)" title="Tem desenho"></i>' : ''}</span><span class="fc-prox ${paraHoje ? 'hoje' : ''}">${prox}</span></div>
                 <div class="fc-item-frente">${textoCard(c.frente)}</div>
-                <details><summary>Ver ${c.tipo === 'certo_errado' ? 'gabarito' : 'resposta'}</summary><div class="fc-item-verso">${gabarito}${textoCard(c.verso)}</div></details>
+                <details ontoggle="if(this.open) preencherDesenhos(this)"><summary>Ver ${c.tipo === 'certo_errado' ? 'gabarito' : 'resposta'}</summary><div class="fc-item-verso">${gabarito}${textoCard(c.verso)}${htmlDesenhoDoCard(c)}</div></details>
                 <div class="fc-item-acoes">
                     <button type="button" onclick="editarFlashcard(${c.id})"><i class="fas fa-pen"></i> Editar</button>
                     <button type="button" onclick="excluirFlashcard(${c.id})"><i class="fas fa-trash"></i> Excluir</button>
@@ -8213,6 +8338,7 @@ Gostaria que fizesse:
         document.getElementById('fc-frente').value = dados.frente || '';
         document.getElementById('fc-verso').value = dados.verso || '';
         document.getElementById('fc-btn-salvar-outro').style.display = dados.id ? 'none' : '';
+        iniciarDesenhoForm(dados.id ? dados.desenho : '');
         preencherListaMateriasFlashcard();
         ajustarFormFlashcard();
         document.getElementById('flashcardModal').style.display = 'block';
@@ -8269,6 +8395,9 @@ Gostaria que fizesse:
             let data = await enviarAcao({ acao: 'flashcard_salvar', card: card });
             if (data.status !== 'sucesso') return alert(data.mensagem || 'Não foi possível salvar o card.');
             let salvo = data.card;
+            let falhaDesenho = '';
+            try { salvo = await gravarDesenhoDoForm(salvo); }
+            catch (errDes) { falhaDesenho = errDes.message || String(errDes); }
             if (flashcardsGlobal) {
                 let i = flashcardsGlobal.findIndex(x => x.id === salvo.id);
                 if (i === -1) flashcardsGlobal.push(salvo); else flashcardsGlobal[i] = salvo;
@@ -8278,8 +8407,17 @@ Gostaria que fizesse:
             }
             atualizarBadgesFlashcards();
             renderizarListaFlashcards();
+            if (falhaDesenho) {
+                // O texto foi salvo; o desenho não. O formulário fica aberto, já como edição deste card, para tentar de novo.
+                document.getElementById('fc-id').value = salvo.id;
+                document.getElementById('fc-modal-titulo').textContent = 'Editar flashcard';
+                document.getElementById('fc-btn-salvar-outro').style.display = 'none';
+                fcDesenho.original = salvo.desenho || '';
+                return alert('O card foi salvo, mas o desenho não: ' + falhaDesenho + '. Clique em Salvar card para tentar de novo.');
+            }
             mostrarToastTatico(card.id ? 'Card atualizado!' : 'Card criado! Ele já entra na revisão de hoje.', 'var(--accent-purple)');
             if (criarOutro) {
+                iniciarDesenhoForm('');
                 document.getElementById('fc-frente').value = '';
                 document.getElementById('fc-verso').value = '';
                 document.querySelectorAll('input[name="fc-gabarito"]').forEach(r => { r.checked = false; });
@@ -8297,8 +8435,10 @@ Gostaria que fizesse:
     async function excluirFlashcard(id) {
         if (!confirm('Excluir este card? Não dá para desfazer.')) return;
         try {
+            let desenho = ((flashcardsGlobal || []).find(c => c.id === id) || {}).desenho;
             let data = await enviarAcao({ acao: 'flashcard_excluir', id: id });
             if (data.status !== 'sucesso') return alert(data.mensagem || 'Não foi possível excluir.');
+            if (desenho) { window.armazemDesenhos.apagar(desenho); cacheDesenhos.delete(desenho); }
             flashcardsGlobal = (flashcardsGlobal || []).filter(c => c.id !== id);
             recontarFlashcards();
             atualizarBadgesFlashcards();
@@ -8324,9 +8464,116 @@ Gostaria que fizesse:
         let fila = flashcardsGlobal.filter(c => c.proxima <= hoje);
         if (fila.length === 0) return mostrarToastTatico('Nenhum card para revisar hoje. Tudo em dia! 🎉', 'var(--accent-purple)');
         for (let i = fila.length - 1; i > 0; i--) { let j = Math.floor(Math.random() * (i + 1)); [fila[i], fila[j]] = [fila[j], fila[i]]; }
-        revisaoFC = { fila: fila, idx: 0, mostrou: false, acertouCE: null, enviando: false, placar: { errei: 0, dificil: 0, facil: 0 } };
+        revisaoFC = { fila: fila, idx: 0, mostrou: false, acertouCE: null, enviando: false, placar: { errei: 0, dificil: 0, facil: 0 },
+                      tempoMs: {}, cardsMat: {}, ultimaAtividade: Date.now(), parcial: false, lancado: null, lancando: false };
         document.getElementById('revisaoFlashcardModal').style.display = 'block';
+        prepararRelogioFC();
         renderizarRevisaoFC();
+    }
+
+    // ===== REVISÃO DE FLASHCARDS NO ESTUDO (v29-102) =====
+    // O tempo da revisão vira lançamento (um por matéria), só com tempo: os cards não contam como questões.
+    // Conta o tempo entre uma ação e outra (mouse, caneta, teclado); parado mais de 2 min, aquele trecho não conta.
+    const METODO_FLASHCARDS = "Revisão - Flashcards";
+    const TOPICO_FLASHCARDS = "Revisão de flashcards";
+    const FC_PAUSA_MS = 120000;
+    function ehRevisaoFC(x) { return !!x && String(x.metodologia || '').trim() === METODO_FLASHCARDS; }
+    function foraDoTrilho(x) { return ehManutencao(x) || ehRevisaoFC(x); }
+
+    function chaveMateriaFC(c) { let m = String((c && c.materia) || '').trim(); return m ? materiaPorChave(m).chaves[0] : 'Flashcards'; }
+    function revisaoContando(r) { return !!r && !r.parcial && r.idx < r.fila.length; }
+    function marcarAtividadeFC() {
+        let r = revisaoFC; if (!r) return;
+        let agora = Date.now(), passou = agora - r.ultimaAtividade;
+        r.ultimaAtividade = agora;
+        if (!revisaoContando(r) || document.hidden || passou <= 0 || passou > FC_PAUSA_MS) return;
+        let k = chaveMateriaFC(r.fila[r.idx]);
+        r.tempoMs[k] = (r.tempoMs[k] || 0) + passou;
+    }
+    var relogioFCPronto = false;
+    function prepararRelogioFC() {
+        if (relogioFCPronto) return;
+        relogioFCPronto = true;
+        let modal = document.getElementById('revisaoFlashcardModal');
+        ['pointerdown', 'pointermove', 'wheel', 'input'].forEach(ev => modal.addEventListener(ev, marcarAtividadeFC, { capture: true, passive: true }));
+        document.addEventListener('keydown', () => { if (modal.style.display !== 'none') marcarAtividadeFC(); }, true);
+        // Voltou de outra aba: o tempo fora não conta
+        document.addEventListener('visibilitychange', () => { if (revisaoFC && !document.hidden) revisaoFC.ultimaAtividade = Date.now(); });
+    }
+
+    // Minutos por matéria (o total pode ser corrigido pelo aluno; a divisão segue o tempo medido)
+    function divisaoTempoFC(r, totalMin) {
+        let chaves = Object.keys(r.cardsMat).filter(k => r.cardsMat[k] > 0);
+        if (!chaves.length) return [];
+        let somaMs = chaves.reduce((s, k) => s + (r.tempoMs[k] || 0), 0);
+        let somaCards = chaves.reduce((s, k) => s + r.cardsMat[k], 0);
+        let peso = k => somaMs > 0 ? (r.tempoMs[k] || 0) / somaMs : r.cardsMat[k] / somaCards;
+        let linhas = chaves.map(k => ({ materia: k, cards: r.cardsMat[k], min: Math.floor(totalMin * peso(k)), resto: totalMin * peso(k) % 1 }));
+        let falta = totalMin - linhas.reduce((s, l) => s + l.min, 0);
+        linhas.slice().sort((a, b) => b.resto - a.resto).slice(0, falta).forEach(l => l.min++);
+        return linhas.sort((a, b) => b.min - a.min || b.cards - a.cards);
+    }
+    function minutosMedidosFC(r) { return Math.round(Object.values(r.tempoMs).reduce((s, v) => s + v, 0) / 60000); }
+    function cardsRevisadosFC(r) { return Object.values(r.cardsMat).reduce((s, v) => s + v, 0); }
+
+    function pendenteLancarFC(r) { return !!r && !r.lancado && cardsRevisadosFC(r) > 0; }
+    function htmlLancarRevisaoFC(r) {
+        if (r.lancado) return `<div class="fc-lanc feito"><i class="fas fa-check-circle"></i> ${textoMinutos(r.lancado)} de revisão lançados no seu estudo.</div>`;
+        if (!pendenteLancarFC(r)) return '';
+        let min = Math.max(1, minutosMedidosFC(r));
+        let linhas = divisaoTempoFC(r, min).map(l => `<li><b>${l.materia === 'Flashcards' ? 'Cards sem matéria' : escapeHTML(resolverMetaDisciplina(l.materia).nome)}</b>: ${l.cards} ${l.cards === 1 ? 'card' : 'cards'} · ${l.min} min</li>`).join('');
+        return `<div class="fc-lanc">
+            <div class="fc-lanc-tempo"><i class="fas fa-stopwatch"></i> Tempo de revisão:
+                <input type="number" id="fc-lanc-min" min="1" max="960" value="${min}"> min</div>
+            <small>Medido enquanto você estava ativo: parado mais de 2 min, aquele trecho não conta. Pode corrigir o número.</small>
+            <ul>${linhas}</ul>
+            <small>Entra nas suas horas, na ofensiva e nos relatórios, um lançamento por matéria. Os cards não contam como questões e o GPS não muda.</small>
+        </div>`;
+    }
+    function botoesLancarFC(r, textoSair) {
+        if (r.lancando) return `<button type="button" class="btn" style="background:var(--accent-purple)" disabled><i class="fas fa-spinner fa-spin"></i> Lançando...</button>`;
+        if (pendenteLancarFC(r)) return `<button type="button" class="btn" style="background:var(--accent-purple)" onclick="lancarRevisaoFC()"><i class="fas fa-cloud-upload-alt"></i> Lançar no meu estudo</button>
+            <button type="button" class="btn" style="background:transparent; color:#8B949E; border:1px solid var(--border-color);" onclick="encerrarRevisaoFlashcards(true)">${textoSair}</button>`;
+        return `<button type="button" class="btn" style="background:var(--accent-purple)" onclick="encerrarRevisaoFlashcards(true)">Fechar</button>`;
+    }
+
+    async function lancarRevisaoFC() {
+        let r = revisaoFC;
+        if (!r || r.lancado || r.lancando || !cardsRevisadosFC(r)) return;
+        let campo = document.getElementById('fc-lanc-min');
+        let total = Math.round(Number(campo ? campo.value : 0)) || 0;
+        if (total < 1) return alert('Informe o tempo da revisão (mínimo de 1 minuto).');
+        if (total > 960) return alert('Máximo de 16h (960 min) por lançamento.');
+        let linhas = divisaoTempoFC(r, total).filter(l => l.min > 0);
+        // Teto diário (o servidor confere de novo)
+        let hoje = hojeISO(), somaT = 0, n = 0;
+        globalData.forEach(x => { if (chaveDiaISO(x.date) === hoje) { somaT += x.t; n++; } });
+        if (n + linhas.length > LIMITE_LANC_DIA) return alert("Teto diário: máximo de " + LIMITE_LANC_DIA + " lançamentos por dia de estudo.");
+        if (somaT + total > LIMITE_MIN_DIA) return alert("Teto diário: máximo de " + (LIMITE_MIN_DIA / 60) + "h por dia. Você já registrou " + Math.round(somaT) + " min hoje.");
+        let p = hoje.split('-');
+        r.lancando = true;
+        renderizarRevisaoFC();
+        let feitos = 0;
+        try {
+            for (let l of linhas) {
+                let data = await enviarAcao({ acao: 'lancamento', email: loggedUserEmail, dataEstudo: `${p[2]}/${p[1]}/${p[0]}`, materia: l.materia,
+                    topico: TOPICO_FLASHCARDS, tipoLink: '', tempo: String(l.min), questoes: '0', acertos: '0', fase: '1', metodologia: METODO_FLASHCARDS });
+                if (data.status !== 'sucesso') throw new Error(data.mensagem || 'erro no servidor');
+                feitos += l.min;
+                // já lançado: sai da conta, para não lançar de novo se o próximo falhar
+                delete r.cardsMat[l.materia]; delete r.tempoMs[l.materia];
+            }
+            Object.keys(r.cardsMat).forEach(k => { delete r.cardsMat[k]; delete r.tempoMs[k]; }); // matéria que ficou com 0 min
+            r.lancado = (r.jaLancado || 0) + feitos;
+            mostrarToastTatico(`Revisão de flashcards lançada: ${textoMinutos(r.lancado)}.`, 'var(--accent-purple)');
+        } catch (err) {
+            r.jaLancado = (r.jaLancado || 0) + feitos;
+            mostrarToastTatico('Lançamento da revisão não registrado' + (feitos ? ' (uma parte já foi)' : '') + ': ' + (err.message || err) + '. Tente de novo.', 'var(--accent-red)');
+        } finally {
+            r.lancando = false;
+            if (feitos) loadGoogleSheetsData();
+            renderizarRevisaoFC();
+        }
     }
 
     function renderizarRevisaoFC() {
@@ -8336,18 +8583,30 @@ Gostaria que fizesse:
         let total = r.fila.length;
         document.getElementById('fc-rev-barra-fill').style.width = Math.round(100 * r.idx / total) + '%';
 
-        if (r.idx >= total) {
-            document.getElementById('fc-rev-progresso').textContent = `${total} de ${total}`;
+        if (r.idx >= total || r.parcial) {
+            let feitos = r.idx;
+            document.getElementById('fc-rev-progresso').textContent = `${feitos} de ${total}`;
             document.getElementById('fc-rev-assunto').textContent = '';
-            corpo.innerHTML = `<div class="fc-rev-fim">
-                <h3><i class="fas fa-check-circle"></i> Revisão concluída!</h3>
-                <p style="color:var(--text-color)">${total} ${total === 1 ? 'card revisado' : 'cards revisados'}:
+            let placar = `<p style="color:var(--text-color)">${feitos} ${feitos === 1 ? 'card revisado' : 'cards revisados'}:
                    <b style="color:var(--accent-red)">${r.placar.errei}</b> errei ·
                    <b style="color:var(--accent-orange)">${r.placar.dificil}</b> difícil ·
-                   <b style="color:var(--accent-green)">${r.placar.facil}</b> fácil</p>
-                <p style="color:var(--accent-orange); font-weight:bold;">🔥 Revisão de hoje registrada na sua ofensiva.</p>
-                <button type="button" class="btn" style="background:var(--accent-purple); margin-top:8px;" onclick="encerrarRevisaoFlashcards()">Fechar</button>
-            </div>`;
+                   <b style="color:var(--accent-green)">${r.placar.facil}</b> fácil</p>`;
+            corpo.innerHTML = r.parcial
+                ? `<div class="fc-rev-fim">
+                    <h3><i class="fas fa-pause-circle"></i> Revisão interrompida</h3>
+                    ${placar}
+                    <p style="color:#8B949E; font-size:13px;">Os ${total - feitos} cards que faltam continuam na fila de hoje.</p>
+                    ${htmlLancarRevisaoFC(r)}
+                    <div class="fc-lanc-botoes">${botoesLancarFC(r, 'Sair sem lançar')}
+                        <button type="button" class="btn" style="background:transparent; color:var(--accent-purple); border:1px solid var(--accent-purple);" onclick="continuarRevisaoFC()"><i class="fas fa-play"></i> Continuar revisando</button></div>
+                  </div>`
+                : `<div class="fc-rev-fim">
+                    <h3><i class="fas fa-check-circle"></i> Revisão concluída!</h3>
+                    ${placar}
+                    <p style="color:var(--accent-orange); font-weight:bold;">🔥 Revisão de hoje registrada na sua ofensiva.</p>
+                    ${htmlLancarRevisaoFC(r)}
+                    <div class="fc-lanc-botoes">${botoesLancarFC(r, 'Fechar sem lançar')}</div>
+                  </div>`;
             return;
         }
 
@@ -8355,7 +8614,9 @@ Gostaria que fizesse:
         document.getElementById('fc-rev-progresso').textContent = `Card ${r.idx + 1} de ${total}`;
         document.getElementById('fc-rev-assunto').innerHTML = rotuloAssunto(c);
         let ce = c.tipo === 'certo_errado';
-        let html = `<div class="fc-rev-cartao"><div class="fc-rev-rotulo">${ce ? 'Julgue a afirmação' : 'Pergunta'}</div>${textoCard(c.frente)}`;
+        let temRascunho = r.rascunho && r.rascunho.id === c.id && r.rascunho.tracos.length;
+        let btnQuadro = `<button type="button" class="fc-rev-quadro" onclick="abrirQuadroRevisao()" title="Quadro de anotações (tecla Q)"><i class="fas fa-signature"></i> Quadro${temRascunho ? '<span class="rascunho">● rascunho</span>' : ''}</button>`;
+        let html = `<div class="fc-rev-cartao">${btnQuadro}<div class="fc-rev-rotulo">${ce ? 'Julgue a afirmação' : 'Pergunta'}</div>${textoCard(c.frente)}`;
         let atalhos = '';
 
         if (!r.mostrou) {
@@ -8371,7 +8632,7 @@ Gostaria que fizesse:
             if (ce) {
                 let acertou = r.acertouCE;
                 html += `<div class="fc-rev-verso"><div class="fc-rev-resultado" style="color:${acertou ? 'var(--accent-green)' : 'var(--accent-red)'}">
-                    ${acertou ? '✔ Você acertou!' : '✘ Você errou.'} Gabarito: ${c.gabarito ? 'CERTO' : 'ERRADO'}</div>${textoCard(c.verso)}</div></div>`;
+                    ${acertou ? '✔ Você acertou!' : '✘ Você errou.'} Gabarito: ${c.gabarito ? 'CERTO' : 'ERRADO'}</div>${textoCard(c.verso)}${htmlDesenhoDoCard(c)}</div></div>`;
                 if (acertou) {
                     html += `<div class="fc-rev-botoes dois">
                         <button type="button" class="btn" style="background:var(--accent-orange)" onclick="responderFC('dificil')">Acertei com dúvida<small>volta em ${textoDias(proximoIntervaloFC(c, 'dificil'))} · tecla 2</small></button>
@@ -8380,14 +8641,15 @@ Gostaria que fizesse:
                     html += `<div class="fc-rev-botoes um"><button type="button" class="btn" style="background:var(--accent-red)" onclick="responderFC('errei')">Próximo card<small>este volta amanhã · tecla 1</small></button></div>`;
                 }
             } else {
-                html += `<div class="fc-rev-verso"><div class="fc-rev-rotulo">Resposta</div>${textoCard(c.verso)}</div></div>
+                html += `<div class="fc-rev-verso"><div class="fc-rev-rotulo">Resposta</div>${textoCard(c.verso)}${htmlDesenhoDoCard(c)}</div></div>
                     <div class="fc-rev-botoes">
                         <button type="button" class="btn" style="background:var(--accent-red)" onclick="responderFC('errei')">Errei<small>${textoDias(1)} · tecla 1</small></button>
                         <button type="button" class="btn" style="background:var(--accent-orange)" onclick="responderFC('dificil')">Difícil<small>${textoDias(proximoIntervaloFC(c, 'dificil'))} · tecla 2</small></button>
                         <button type="button" class="btn" style="background:var(--accent-green)" onclick="responderFC('facil')">Fácil<small>${textoDias(proximoIntervaloFC(c, 'facil'))} · tecla 3</small></button></div>`;
             }
         }
-        corpo.innerHTML = html + '<div class="fc-atalhos">Atalhos do teclado: espaço, C/E, 1, 2, 3 · Esc fecha</div>';
+        corpo.innerHTML = html + '<div class="fc-atalhos">Atalhos do teclado: espaço, C/E, 1, 2, 3 · Q abre o quadro · Esc fecha</div>';
+        preencherDesenhos(corpo);
     }
 
     function mostrarRespostaFC() { if (revisaoFC) { revisaoFC.mostrou = true; renderizarRevisaoFC(); } }
@@ -8410,6 +8672,9 @@ Gostaria que fizesse:
             let i = (flashcardsGlobal || []).findIndex(x => x.id === c.id);
             if (i !== -1) flashcardsGlobal[i] = data.card;
             r.placar[resposta]++;
+            let km = chaveMateriaFC(c);
+            r.cardsMat[km] = (r.cardsMat[km] || 0) + 1;
+            r.tempoMs[km] = r.tempoMs[km] || 0;
             resumoFlashcards.revisadosHoje++;
             let hoje = hojeISO();
             if ((resumoFlashcards.diasRevisao || []).indexOf(hoje) === -1) {
@@ -8418,7 +8683,7 @@ Gostaria que fizesse:
             }
             recontarFlashcards();
             atualizarBadgesFlashcards();
-            r.idx++; r.mostrou = false; r.acertouCE = null;
+            r.idx++; r.mostrou = false; r.acertouCE = null; r.rascunho = null;
         } catch (err) {
             mostrarToastTatico('Revisão não registrada: ' + (err.message || err) + '. Tente de novo.', 'var(--accent-red)');
         } finally {
@@ -8427,20 +8692,356 @@ Gostaria que fizesse:
         }
     }
 
-    function encerrarRevisaoFlashcards() {
+    // Fechar no meio da revisão, com cards já revisados: antes, oferece lançar o tempo
+    function encerrarRevisaoFlashcards(forcar) {
+        let r = revisaoFC;
+        if (r && r.lancando) return;
+        if (!forcar && r && pendenteLancarFC(r) && !r.parcial && r.idx < r.fila.length) {
+            r.parcial = true; r.mostrou = false; r.acertouCE = null;
+            renderizarRevisaoFC();
+            return;
+        }
         document.getElementById('revisaoFlashcardModal').style.display = 'none';
         revisaoFC = null;
         renderizarListaFlashcards();
+    }
+    function continuarRevisaoFC() {
+        let r = revisaoFC; if (!r) return;
+        r.parcial = false; r.ultimaAtividade = Date.now();
+        renderizarRevisaoFC();
+    }
+
+    // ===== QUADRO DE DESENHO (v29-102) =====
+    // Folha branca 1600x1000. Lê a pressão da caneta da mesa digitalizadora (traço mais grosso com mais força);
+    // com caneta em uso, o toque da mão na tela é ignorado. A ponta-borracha da caneta apaga.
+    // Os traços ficam numa lista (desfazer/refazer redesenha tudo); ao salvar vira uma imagem WEBP.
+    const QUADRO_W = 1600, QUADRO_H = 1000;
+    const QUADRO_CORES = ['#111111', '#1F6FEB', '#D1242F', '#1A7F37', '#BF8700'];
+    const QUADRO_CORES_MARCA = ['#FFE14D', '#7EE787', '#79C0FF', '#FF9BCE', '#FFB86B'];
+    const QUADRO_TAMANHOS = [3, 6, 12];
+    var quadro = null;
+    function quadroAberto() { return !!quadro; }
+
+    function imagemDeBlob(blob) {
+        return new Promise((ok, falha) => {
+            let url = URL.createObjectURL(blob), img = new Image();
+            img.onload = () => { URL.revokeObjectURL(url); ok(img); };
+            img.onerror = () => { URL.revokeObjectURL(url); falha(new Error('imagem inválida')); };
+            img.src = url;
+        });
+    }
+
+    async function abrirQuadro(op) {
+        quadro = { op: op, fundo: null, tracos: (op.tracos || []).slice(), desfeitos: [], ferr: 'caneta', cor: 0, tam: 1,
+                   atual: null, usouCaneta: false, sujo: false, salvando: false, quadroPendente: false };
+        document.getElementById('quadro-contexto').innerHTML = op.contexto || '';
+        document.getElementById('quadro-btn-salvar').innerHTML = `<i class="fas fa-check"></i> ${escapeHTML(op.rotuloSalvar || 'Salvar')}`;
+        document.getElementById('quadroModal').classList.add('aberto');
+        prepararQuadro();
+        atualizarBarraQuadro();
+        ajustarTamanhoQuadro();
+        redesenharQuadro();
+        if (op.fundo) {
+            try { let img = await imagemDeBlob(op.fundo); if (quadro && quadro.op === op) { quadro.fundo = img; redesenharQuadro(); } }
+            catch (e) { mostrarToastTatico('Não foi possível abrir o desenho anterior.', 'var(--accent-red)'); }
+        }
+    }
+
+    function fecharQuadro(salvou) {
+        if (!quadro || quadro.salvando) return;
+        let op = quadro.op;
+        if (!salvou && op.aoFechar) op.aoFechar(quadro.tracos);
+        else if (!salvou && quadro.sujo && !confirm('Fechar sem salvar o desenho?')) return;
+        document.getElementById('quadroModal').classList.remove('aberto');
+        quadro = null;
+    }
+
+    function corDoQuadro(ferr) { return ferr === 'marca' ? QUADRO_CORES_MARCA[quadro.cor] : QUADRO_CORES[quadro.cor]; }
+    function escolherFerramentaQuadro(f) { if (quadro) { quadro.ferr = f; atualizarBarraQuadro(); } }
+    function escolherCorQuadro(i) { if (quadro) { quadro.cor = i; if (quadro.ferr === 'borracha') quadro.ferr = 'caneta'; atualizarBarraQuadro(); } }
+    function escolherTamanhoQuadro(i) { if (quadro) { quadro.tam = i; atualizarBarraQuadro(); } }
+    function atualizarBarraQuadro() {
+        if (!quadro) return;
+        document.querySelectorAll('#quadroModal [data-ferr]').forEach(b => b.classList.toggle('ativo', b.dataset.ferr === quadro.ferr));
+        let cores = quadro.ferr === 'marca' ? QUADRO_CORES_MARCA : QUADRO_CORES;
+        document.getElementById('quadro-cores').innerHTML = cores.map((c, i) =>
+            `<button type="button" class="quadro-cor ${i === quadro.cor && quadro.ferr !== 'borracha' ? 'ativo' : ''}" style="background:${c}" title="Cor" onclick="escolherCorQuadro(${i})"></button>`).join('');
+        document.getElementById('quadro-tamanhos').innerHTML = QUADRO_TAMANHOS.map((t, i) =>
+            `<button type="button" class="quadro-btn quadro-tam ${i === quadro.tam ? 'ativo' : ''}" title="${['Fino', 'Médio', 'Grosso'][i]}" onclick="escolherTamanhoQuadro(${i})"><span style="width:${4 + i * 4}px; height:${4 + i * 4}px"></span></button>`).join('');
+        document.getElementById('quadro-desfazer').disabled = !quadro.tracos.length;
+        document.getElementById('quadro-refazer').disabled = !quadro.desfeitos.length;
+    }
+
+    function ajustarTamanhoQuadro() {
+        if (!quadro) return;
+        let area = document.getElementById('quadro-area'), folha = document.getElementById('quadro-folha');
+        let w = area.clientWidth - 24, h = area.clientHeight - 24;
+        let esc = Math.max(0.1, Math.min(w / QUADRO_W, h / QUADRO_H));
+        folha.style.width = Math.floor(QUADRO_W * esc) + 'px';
+        folha.style.height = Math.floor(QUADRO_H * esc) + 'px';
+    }
+
+    function desenharTraco(ctx, t) {
+        let p = t.pts;
+        if (t.f === 'limpar') { ctx.save(); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, QUADRO_W, QUADRO_H); ctx.restore(); return; }
+        if (!p || !p.length) return;
+        ctx.save();
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (t.f === 'marca') { ctx.globalAlpha = 0.45; ctx.globalCompositeOperation = 'multiply'; }
+        ctx.strokeStyle = ctx.fillStyle = t.f === 'borracha' ? '#FFFFFF' : t.cor;
+        let largura = i => t.f === 'caneta' ? t.tam * (t.pen ? 0.35 + 1.3 * p[i][2] : 1) : t.tam * (t.f === 'marca' ? 4 : 6);
+        let meio = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        if (p.length === 1) {
+            ctx.beginPath(); ctx.arc(p[0][0], p[0][1], largura(0) / 2, 0, Math.PI * 2); ctx.fill();
+        } else if (t.f === 'caneta' && t.pen) {
+            // largura muda com a pressão: um pedaço de curva por ponto
+            let de = p[0];
+            for (let i = 1; i < p.length; i++) {
+                let ate = i < p.length - 1 ? meio(p[i], p[i + 1]) : p[i];
+                ctx.beginPath(); ctx.lineWidth = largura(i);
+                ctx.moveTo(de[0], de[1]); ctx.quadraticCurveTo(p[i][0], p[i][1], ate[0], ate[1]); ctx.stroke();
+                de = ate;
+            }
+        } else {
+            ctx.beginPath(); ctx.lineWidth = largura(0);
+            ctx.moveTo(p[0][0], p[0][1]);
+            for (let i = 1; i < p.length - 1; i++) { let m = meio(p[i], p[i + 1]); ctx.quadraticCurveTo(p[i][0], p[i][1], m[0], m[1]); }
+            ctx.lineTo(p[p.length - 1][0], p[p.length - 1][1]);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+
+    function redesenharQuadro() {
+        if (!quadro) return;
+        let ctx = document.getElementById('quadro-base').getContext('2d');
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, QUADRO_W, QUADRO_H);
+        if (quadro.fundo) ctx.drawImage(quadro.fundo, 0, 0, QUADRO_W, QUADRO_H);
+        quadro.tracos.forEach(t => desenharTraco(ctx, t));
+        document.getElementById('quadro-traco').getContext('2d').clearRect(0, 0, QUADRO_W, QUADRO_H);
+        atualizarBarraQuadro();
+    }
+    function desenharTracoAtual() {
+        if (!quadro || quadro.quadroPendente) return;
+        quadro.quadroPendente = true;
+        requestAnimationFrame(() => {
+            if (!quadro) return;
+            quadro.quadroPendente = false;
+            let ctx = document.getElementById('quadro-traco').getContext('2d');
+            ctx.clearRect(0, 0, QUADRO_W, QUADRO_H);
+            if (quadro.atual) desenharTraco(ctx, quadro.atual);
+        });
+    }
+
+    function desfazerQuadro() { if (quadro && quadro.tracos.length) { quadro.desfeitos.push(quadro.tracos.pop()); quadro.sujo = true; redesenharQuadro(); } }
+    function refazerQuadro() { if (quadro && quadro.desfeitos.length) { quadro.tracos.push(quadro.desfeitos.pop()); quadro.sujo = true; redesenharQuadro(); } }
+    function limparQuadro() { if (quadro) { quadro.tracos.push({ f: 'limpar' }); quadro.desfeitos = []; quadro.sujo = true; redesenharQuadro(); } }
+    // Folha em branco: sem fundo (ou fundo limpo) e nenhum traço de tinta depois disso
+    function quadroEmBranco() {
+        let t = quadro.tracos, ultLimpar = -1;
+        t.forEach((x, i) => { if (x.f === 'limpar') ultLimpar = i; });
+        return (ultLimpar >= 0 || !quadro.fundo) && !t.slice(ultLimpar + 1).some(x => x.f === 'caneta' || x.f === 'marca');
+    }
+
+    async function salvarQuadro() {
+        if (!quadro || quadro.salvando) return;
+        let q = quadro, btn = document.getElementById('quadro-btn-salvar');
+        let base = document.getElementById('quadro-base');
+        let gerar = qual => new Promise(ok => base.toBlob(ok, 'image/webp', qual));
+        let blob = null;
+        if (!quadroEmBranco()) {
+            blob = await gerar(0.85);
+            if (blob && blob.size > 950000) blob = await gerar(0.6);
+            if (!blob || blob.size > 1048576) return alert('O desenho ficou grande demais para salvar. Apague uma parte e tente de novo.');
+        }
+        q.salvando = true;
+        btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
+        let ok = false;
+        try { ok = (await q.op.aoSalvar(blob, q.tracos)) !== false; }
+        catch (err) { alert('Não foi possível salvar o desenho. ' + (err.message || err)); }
+        q.salvando = false;
+        btn.disabled = false; btn.innerHTML = `<i class="fas fa-check"></i> ${escapeHTML(q.op.rotuloSalvar || 'Salvar')}`;
+        if (ok && quadro === q) fecharQuadro(true);
+    }
+
+    var quadroPronto = false;
+    function prepararQuadro() {
+        if (quadroPronto) return;
+        quadroPronto = true;
+        let cv = document.getElementById('quadro-traco');
+        let ponto = e => {
+            let r = cv.getBoundingClientRect();
+            return [Math.round((e.clientX - r.left) * QUADRO_W / r.width * 10) / 10, Math.round((e.clientY - r.top) * QUADRO_H / r.height * 10) / 10,
+                    e.pointerType === 'pen' ? Math.round((e.pressure || 0.5) * 100) / 100 : 0.5];
+        };
+        let atividade = () => { if (revisaoFC) marcarAtividadeFC(); };
+        cv.addEventListener('pointerdown', e => {
+            if (!quadro || quadro.salvando || quadro.atual) return;
+            if (e.pointerType === 'pen') quadro.usouCaneta = true;
+            else if (e.pointerType === 'touch' && quadro.usouCaneta) return; // mão apoiada na tela
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            e.preventDefault();
+            try { cv.setPointerCapture(e.pointerId); } catch (e2) {}
+            let ferr = (e.buttons & 32) ? 'borracha' : quadro.ferr; // ponta-borracha da caneta
+            quadro.atual = { id: e.pointerId, f: ferr, cor: ferr === 'borracha' ? '' : corDoQuadro(ferr), tam: QUADRO_TAMANHOS[quadro.tam], pen: e.pointerType === 'pen', pts: [ponto(e)] };
+            desenharTracoAtual(); atividade();
+        });
+        cv.addEventListener('pointermove', e => {
+            if (!quadro || !quadro.atual || e.pointerId !== quadro.atual.id) return;
+            let evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+            (evs.length ? evs : [e]).forEach(ev => quadro.atual.pts.push(ponto(ev)));
+            desenharTracoAtual(); atividade();
+        });
+        let terminar = e => {
+            if (!quadro || !quadro.atual || e.pointerId !== quadro.atual.id) return;
+            let t = quadro.atual; quadro.atual = null;
+            delete t.id;
+            quadro.tracos.push(t); quadro.desfeitos = []; quadro.sujo = true;
+            desenharTraco(document.getElementById('quadro-base').getContext('2d'), t);
+            document.getElementById('quadro-traco').getContext('2d').clearRect(0, 0, QUADRO_W, QUADRO_H);
+            atualizarBarraQuadro();
+        };
+        cv.addEventListener('pointerup', terminar);
+        cv.addEventListener('pointercancel', terminar);
+        window.addEventListener('resize', ajustarTamanhoQuadro);
+        // Teclado do quadro: vem antes dos atalhos da revisão (espaço, 1, 2, 3 não respondem o card por baixo)
+        window.addEventListener('keydown', e => {
+            if (!quadro) return;
+            e.stopPropagation();
+            atividade();
+            let k = e.key.toLowerCase(), ctrl = e.ctrlKey || e.metaKey;
+            if (k === 'escape') { e.preventDefault(); fecharQuadro(); }
+            else if (ctrl && k === 'z' && !e.shiftKey) { e.preventDefault(); desfazerQuadro(); }
+            else if (ctrl && (k === 'y' || (k === 'z' && e.shiftKey))) { e.preventDefault(); refazerQuadro(); }
+            else if (!ctrl && k === 'p') escolherFerramentaQuadro('caneta');
+            else if (!ctrl && k === 'h') escolherFerramentaQuadro('marca');
+            else if (!ctrl && k === 'e') escolherFerramentaQuadro('borracha');
+        }, true);
+    }
+
+    // ----- Desenho guardado no card -----
+    var cacheDesenhos = new Map(); // caminho -> Promise<{ blob, url }>
+    function obterDesenho(caminho) {
+        if (!cacheDesenhos.has(caminho)) {
+            let p = window.armazemDesenhos.baixar(caminho).then(blob => ({ blob: blob, url: URL.createObjectURL(blob) }));
+            p.catch(() => cacheDesenhos.delete(caminho));
+            cacheDesenhos.set(caminho, p);
+        }
+        return cacheDesenhos.get(caminho);
+    }
+    function guardarDesenhoNoCache(caminho, blob) { cacheDesenhos.set(caminho, Promise.resolve({ blob: blob, url: URL.createObjectURL(blob) })); }
+    function preencherDesenhos(raiz) {
+        (raiz || document).querySelectorAll('[data-desenho]:not([data-ok])').forEach(el => {
+            el.dataset.ok = '1';
+            obterDesenho(el.dataset.desenho)
+                .then(d => { el.innerHTML = `<img src="${d.url}" alt="Desenho do card">`; })
+                .catch(() => { el.innerHTML = '<span class="fc-desenho-carregando">Não foi possível abrir o desenho.</span>'; });
+        });
+    }
+    function htmlDesenhoDoCard(c) {
+        return c && c.desenho ? `<div class="fc-desenho-img" data-desenho="${escapeHTML(c.desenho)}"><span class="fc-desenho-carregando"><i class="fas fa-spinner fa-spin"></i> Carregando desenho...</span></div>` : '';
+    }
+    // Grava a imagem e liga ao card (caminho vazio = tira o desenho). A imagem antiga é apagada.
+    async function definirDesenhoDoCard(id, blob) {
+        let caminho = blob ? await window.armazemDesenhos.enviar(blob) : '';
+        let d = await enviarAcao({ acao: 'flashcard_desenho', id: id, desenho: caminho });
+        if (d.status !== 'sucesso') { if (caminho) window.armazemDesenhos.apagar(caminho); throw new Error(d.mensagem || 'erro no servidor'); }
+        if (caminho) guardarDesenhoNoCache(caminho, blob);
+        if (d.antigo) { window.armazemDesenhos.apagar(d.antigo); cacheDesenhos.delete(d.antigo); }
+        let i = (flashcardsGlobal || []).findIndex(x => x.id === d.card.id);
+        if (i !== -1) flashcardsGlobal[i] = d.card;
+        return d.card;
+    }
+
+    // Formulário do card: o desenho novo fica guardado aqui até o card ser salvo
+    var fcDesenho = { original: '', novo: null, remover: false, url: '' };
+    function iniciarDesenhoForm(original) {
+        if (fcDesenho.url) URL.revokeObjectURL(fcDesenho.url);
+        fcDesenho = { original: original || '', novo: null, remover: false, url: '' };
+        renderizarDesenhoForm();
+    }
+    function renderizarDesenhoForm() {
+        let area = document.getElementById('fc-desenho-area');
+        if (!area) return;
+        let tem = fcDesenho.novo || (fcDesenho.original && !fcDesenho.remover);
+        if (!tem) {
+            area.innerHTML = `<button type="button" class="btn" style="background:transparent; color:var(--accent-purple); border:1px dashed var(--accent-purple);" onclick="desenharNoCardForm()"><i class="fas fa-signature"></i> Desenhar no card</button>
+                <small>Mesa digitalizadora, mouse ou dedo. O desenho aparece junto com a resposta, na revisão.</small>`;
+            return;
+        }
+        area.innerHTML = `<img id="fc-desenho-mini" alt="Desenho do card">
+            <button type="button" class="btn" style="background:transparent; color:var(--accent-purple); border:1px solid var(--accent-purple);" onclick="desenharNoCardForm()"><i class="fas fa-pen"></i> Editar desenho</button>
+            <button type="button" class="btn" style="background:transparent; color:var(--accent-red); border:1px solid var(--accent-red);" onclick="removerDesenhoForm()"><i class="fas fa-trash"></i> Remover</button>
+            ${fcDesenho.novo ? '<small>Desenho novo: ele é gravado quando você salvar o card.</small>' : ''}`;
+        let img = document.getElementById('fc-desenho-mini');
+        if (fcDesenho.novo) {
+            if (!fcDesenho.url) fcDesenho.url = URL.createObjectURL(fcDesenho.novo);
+            img.src = fcDesenho.url;
+        } else obterDesenho(fcDesenho.original).then(d => { img.src = d.url; }).catch(() => { img.alt = 'Não foi possível abrir o desenho'; });
+    }
+    async function desenharNoCardForm() {
+        let fundo = fcDesenho.novo;
+        if (!fundo && fcDesenho.original && !fcDesenho.remover) {
+            try { fundo = (await obterDesenho(fcDesenho.original)).blob; }
+            catch (e) { return alert('Não foi possível abrir o desenho deste card. Tente de novo.'); }
+        }
+        let frente = document.getElementById('fc-frente').value.trim();
+        abrirQuadro({ fundo: fundo, rotuloSalvar: 'Usar no card',
+            contexto: frente ? `<b>Card:</b> ${textoCard(frente)}` : '',
+            aoSalvar: blob => {
+                if (fcDesenho.url) URL.revokeObjectURL(fcDesenho.url);
+                fcDesenho.url = '';
+                fcDesenho.novo = blob; fcDesenho.remover = !blob && !!fcDesenho.original;
+                renderizarDesenhoForm();
+                return true;
+            } });
+    }
+    function removerDesenhoForm() {
+        if (fcDesenho.url) URL.revokeObjectURL(fcDesenho.url);
+        fcDesenho.novo = null; fcDesenho.url = ''; fcDesenho.remover = !!fcDesenho.original;
+        renderizarDesenhoForm();
+    }
+    // Depois de salvar o texto do card: grava o desenho novo ou tira o antigo
+    async function gravarDesenhoDoForm(salvo) {
+        if (fcDesenho.novo) return await definirDesenhoDoCard(salvo.id, fcDesenho.novo);
+        if (fcDesenho.remover && salvo.desenho) return await definirDesenhoDoCard(salvo.id, null);
+        return salvo;
+    }
+
+    // Revisão: rascunho do card atual (fica na memória até trocar de card); "Salvar no card" grava
+    function abrirQuadroRevisao() {
+        let r = revisaoFC;
+        if (!r || r.parcial || r.idx >= r.fila.length || quadro) return;
+        let c = r.fila[r.idx];
+        if (!r.rascunho || r.rascunho.id !== c.id) r.rascunho = { id: c.id, tracos: [] };
+        let abrir = fundo => abrirQuadro({ fundo: fundo, tracos: r.rascunho.tracos, rotuloSalvar: 'Salvar no card',
+            contexto: `<b>${c.tipo === 'certo_errado' ? 'Afirmação' : 'Pergunta'}:</b> ${textoCard(c.frente)}` + (r.mostrou && c.verso ? `<br><b>Resposta:</b> ${textoCard(c.verso)}` : ''),
+            aoFechar: tracos => { if (revisaoFC === r && r.rascunho && r.rascunho.id === c.id) { r.rascunho.tracos = tracos; renderizarRevisaoFC(); } },
+            aoSalvar: async blob => {
+                let card = await definirDesenhoDoCard(c.id, blob);
+                let i = r.fila.findIndex(x => x.id === c.id);
+                if (i !== -1) r.fila[i] = Object.assign({}, r.fila[i], { desenho: card.desenho });
+                r.rascunho = null;
+                mostrarToastTatico(blob ? 'Desenho salvo no card.' : 'Desenho retirado do card.', 'var(--accent-purple)');
+                if (revisaoFC === r) renderizarRevisaoFC();
+                return true;
+            } });
+        if (!c.desenho) return abrir(null);
+        obterDesenho(c.desenho).then(d => abrir(d.blob)).catch(() => alert('Não foi possível abrir o desenho deste card. Tente de novo.'));
     }
 
     document.addEventListener('keydown', (e) => {
         let modal = document.getElementById('revisaoFlashcardModal');
         if (!revisaoFC || !modal || modal.style.display === 'none') return;
         if (/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) return;
-        let c = revisaoFC.fila[revisaoFC.idx];
+        let c = revisaoFC.parcial ? null : revisaoFC.fila[revisaoFC.idx];
         let k = e.key.toLowerCase();
         if (k === 'escape') { encerrarRevisaoFlashcards(); return; }
-        if (!c) { if (k === 'enter' || k === ' ') { e.preventDefault(); encerrarRevisaoFlashcards(); } return; }
+        if (!c) {
+            if (k === 'enter' || k === ' ') { e.preventDefault(); if (pendenteLancarFC(revisaoFC)) lancarRevisaoFC(); else encerrarRevisaoFlashcards(true); }
+            return;
+        }
+        if (k === 'q') { e.preventDefault(); abrirQuadroRevisao(); return; }
         if (!revisaoFC.mostrou) {
             if (c.tipo === 'certo_errado') { if (k === 'c') responderCertoErradoFC(true); else if (k === 'e') responderCertoErradoFC(false); }
             else if (k === ' ' || k === 'enter') { e.preventDefault(); mostrarRespostaFC(); }
@@ -8574,8 +9175,11 @@ Gostaria que fizesse:
             if(b && lk && b.link !== lk) { b.link = lk; salvarProgressoEditalNuvem(); }
         }
 
+        let revisaoFlash = !!met && met.value === METODO_FLASHCARDS;
+        if(revisaoFlash) { topicoTexto = TOPICO_FLASHCARDS; if(fas) fas.value = '1'; }
+
         let matchedKey = topicoTexto;
-        if(!modoEdicao && !manutencao && editalAtivoGlobal && progressoEditalGlobal[editalAtivoGlobal] && progressoEditalGlobal[editalAtivoGlobal][matSelecionada]) {
+        if(!modoEdicao && !manutencao && !revisaoFlash && editalAtivoGlobal && progressoEditalGlobal[editalAtivoGlobal] && progressoEditalGlobal[editalAtivoGlobal][matSelecionada]) {
             let assuntos = progressoEditalGlobal[editalAtivoGlobal][matSelecionada];
             
             if(!assuntos[matchedKey]) {
