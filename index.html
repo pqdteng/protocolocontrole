@@ -3095,6 +3095,13 @@ Gostaria que fizesse:
         async function login(email, senha) {
             email = String(email || '').trim().toLowerCase();
             let r = await auth('token?grant_type=password', { email: email, password: senha });
+            if (!r.ok && (r.j.error_code === 'email_not_confirmed' || /not confirmed/i.test(r.j.msg || r.j.message || r.j.error_description || ''))) {
+                // Senha certa, mas o e-mail ainda não foi confirmado: reenvia o link
+                const re = await auth('resend', { type: 'signup', email: email });
+                return { status: 'erro', mensagem: "Seu e-mail ainda não foi confirmado. " + (re.ok
+                    ? "Reenviamos o link de confirmação para " + email + " (confira também o spam). Clique nele e entre de novo."
+                    : "Procure o link de confirmação no seu e-mail (confira também o spam). Clique nele e entre de novo.") };
+            }
             if (!r.ok && r.status === 400) {
                 // Senha ainda da planilha? A função de transição confere e passa para o Supabase
                 let jl = {};
@@ -3119,7 +3126,8 @@ Gostaria que fizesse:
             if (!pre || pre.status !== 'sucesso') return pre || { status: 'erro', mensagem: "Falha ao conferir o cadastro." };
             const r = await auth('signup', { email: email, password: senha, data: { nickname: pre.nickname || nickname } });
             if (!r.ok) return { status: 'erro', mensagem: mensagemAuth(r) };
-            return { status: 'sucesso' };
+            // Sem sessão = o Supabase pede confirmação por e-mail antes do primeiro login
+            return r.j.access_token ? { status: 'sucesso' } : { status: 'sucesso', confirmar: true };
         }
 
         async function trocarSenha(email, codigo, novaSenha) {
@@ -3659,7 +3667,9 @@ Gostaria que fizesse:
         try {
             let data = await chamarAcaoPublica('cadastro', { email: e, senha: s, nickname: n }, 25000);
             if (data.status === "sucesso") {
-                alert("Conta ativada! Agora é só entrar no painel.");
+                alert(data.confirmar
+                    ? "Conta criada! Enviamos um link de confirmação para " + e + ". Clique nele (confira também o spam) e depois entre no painel."
+                    : "Conta ativada! Agora é só entrar no painel.");
                 showScreen('login');
             } else {
                 alert(data.mensagem || "Não foi possível concluir o cadastro.");
