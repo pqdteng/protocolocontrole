@@ -5646,7 +5646,7 @@ Gostaria que fizesse:
     let chavesEditaisAlunos = new Set();
     let itensComunidadeCache = {}; // id -> itens já baixados (usar sem esperar a próxima leitura)
 
-    function linkSeguro(l) { return /^https?:\/\/[^\s"'<>`\\]+$/i.test(String(l || '').trim()); }
+    function linkEditalValido(l) { return /^https?:\/\/[^\s"'<>`\\]+$/i.test(String(l || '').trim()); }
     // Mesma limpeza do servidor (texto_edital): o texto de um aluno nunca vira código na tela de outro
     function textoEditalSeguro(t) {
         return String(t == null ? '' : t).replace(/'/g, '’').replace(/"/g, '”').replace(/&/g, '＆')
@@ -5916,7 +5916,7 @@ Gostaria que fizesse:
             let top = c[iTop] || '';
             if (!mat || !top) return;
             let link = iLink >= 0 ? (c[iLink] || '') : '';
-            itens.push({ mat: mat, top: top.slice(0, 500), link: linkSeguro(link) ? link : '', bloco: iBloco >= 0 ? (c[iBloco] || '') : '' });
+            itens.push({ mat: mat, top: top.slice(0, 500), link: linkEditalValido(link) ? link : '', bloco: iBloco >= 0 ? (c[iBloco] || '') : '' });
         });
         return materiasDosItens(itens);
     }
@@ -5936,7 +5936,7 @@ Gostaria que fizesse:
         let ed = document.getElementById('me-editor');
         let mats = meEstado.materias;
         let total = mats.reduce((s, m) => s + m.topicos.length, 0);
-        let comLink = mats.reduce((s, m) => s + m.topicos.filter(t => linkSeguro(t.link)).length, 0);
+        let comLink = mats.reduce((s, m) => s + m.topicos.filter(t => linkEditalValido(t.link)).length, 0);
         document.getElementById('me-resumo').innerHTML = `<b>${mats.length}</b> matérias · <b>${total}</b> assuntos · <b>${comLink}</b> com caderno` +
             (total > 600 ? ' <span style="color:var(--accent-red)">(limite: 600 assuntos)</span>' : '');
         ed.innerHTML = mats.map((m, mi) => `
@@ -5953,7 +5953,7 @@ Gostaria que fizesse:
                 ${m.topicos.map((t, ti) => `
                 <div class="me-top">
                     <input type="text" class="me-in me-top-txt" data-campo="top" data-mi="${mi}" data-ti="${ti}" value="${escapeHTML(t.top)}" maxlength="500">
-                    <input type="text" class="me-in me-top-link ${t.link && !linkSeguro(t.link) ? 'invalido' : ''}" data-campo="link" data-mi="${mi}" data-ti="${ti}" value="${escapeHTML(t.link)}" placeholder="Link do caderno (opcional)">
+                    <input type="text" class="me-in me-top-link ${t.link && !linkEditalValido(t.link) ? 'invalido' : ''}" data-campo="link" data-mi="${mi}" data-ti="${ti}" value="${escapeHTML(t.link)}" placeholder="Link do caderno (opcional)">
                     <button type="button" class="me-x" onclick="meRemoverTopico(${mi}, ${ti})" title="Apagar assunto">&times;</button>
                 </div>`).join('')}
                 <button type="button" class="btn me-btn-sec me-btn-mini" onclick="meAdicionarTopico(${mi})"><i class="fas fa-plus"></i> Assunto</button>
@@ -5969,7 +5969,7 @@ Gostaria que fizesse:
         else if (el.dataset.campo === 'bloco') m.bloco = el.value;
         else if (m.topicos[+el.dataset.ti]) {
             m.topicos[+el.dataset.ti][el.dataset.campo] = el.value;
-            if (el.dataset.campo === 'link') el.classList.toggle('invalido', !!el.value.trim() && !linkSeguro(el.value));
+            if (el.dataset.campo === 'link') el.classList.toggle('invalido', !!el.value.trim() && !linkEditalValido(el.value));
         }
     });
     function meRemoverMateria(mi) {
@@ -5994,7 +5994,7 @@ Gostaria que fizesse:
     function meLinkParaVazios(mi) {
         let el = document.getElementById('me-link-todos-' + mi);
         let link = el ? el.value.trim() : '';
-        if (!linkSeguro(link)) return alert("Cole um link que comece com https://");
+        if (!linkEditalValido(link)) return alert("Cole um link que comece com https://");
         let n = 0;
         meEstado.materias[mi].topicos.forEach(t => { if (!t.link.trim()) { t.link = link; n++; } });
         renderEditorMontagem();
@@ -6014,7 +6014,7 @@ Gostaria que fizesse:
                 let top = textoEditalSeguro(t.top), link = String(t.link || '').trim();
                 if (!top || /^\d+\.?$/.test(top)) return; // assunto em branco: ignora
                 if (mat.length < 2) { problemas.push(`Há assuntos sem matéria (ex.: "${top.slice(0, 40)}").`); return; }
-                if (link && !linkSeguro(link)) { problemas.push(`Link inválido em "${top.slice(0, 40)}". Use um endereço que comece com https://`); return; }
+                if (link && !linkEditalValido(link)) { problemas.push(`Link inválido em "${top.slice(0, 40)}". Use um endereço que comece com https://`); return; }
                 let ch = (mat + '|' + top).toLowerCase();
                 if (vistos[ch]) { problemas.push(`Assunto repetido em ${mat}: "${top.slice(0, 40)}".`); return; }
                 vistos[ch] = 1;
@@ -6137,10 +6137,10 @@ Gostaria que fizesse:
 
                 let uiLink = '';
                 let dadosTopico = `data-mat="${escapeHTML(matName)}" data-top="${escapeHTML(top)}"`;
-                if(linkSeguro(masterLink)) {
+                if(linkEditalValido(masterLink)) {
                     uiLink = `<a href="${escapeHTML(masterLink)}" target="_blank" rel="noopener" class="btn" style="background:var(--accent-blue); padding:4px 10px; font-size:11px; text-decoration:none;"><i class="fas fa-external-link-alt"></i> CADERNO</a>`;
                 } else {
-                    let btnAcessar = linkSeguro(linkSaved) ? `<a href="${escapeHTML(linkSaved)}" target="_blank" rel="noopener" class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--accent-blue); padding:4px 8px;"><i class="fas fa-external-link-alt"></i></a>` : '';
+                    let btnAcessar = linkEditalValido(linkSaved) ? `<a href="${escapeHTML(linkSaved)}" target="_blank" rel="noopener" class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--accent-blue); padding:4px 8px;"><i class="fas fa-external-link-alt"></i></a>` : '';
                     uiLink = `<div style="display:flex; gap:5px;"><input type="text" class="topic-link-input" placeholder="Colar link do caderno" value="${escapeHTML(linkSaved)}" ${dadosTopico} onchange="saveEditalLink(editalAtivoGlobal, this.dataset.mat, this.dataset.top, this.value)">${btnAcessar}</div>`;
                 }
 
