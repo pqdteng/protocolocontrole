@@ -473,6 +473,61 @@
         .catalogo-cargo-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
         .catalogo-cargo-btn.ativo { border-color: var(--accent-green); color: var(--accent-green); font-weight: bold; }
         .catalogo-cargo-btn small { opacity: 0.7; white-space: nowrap; }
+        /* Editais montados pelos alunos */
+        .ea-secao { margin: 22px 0 10px; font-weight: bold; color: var(--text-color); font-size: 14px; }
+        .ea-secao small { font-weight: normal; color: #888; font-size: 12px; margin-left: 6px; }
+        .ea-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+        .ea-card { background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+        .ea-card.ativo { border-color: var(--accent-green); }
+        .ea-selos { display: flex; gap: 5px; flex-wrap: wrap; }
+        .ea-selo { font-size: 10px; font-weight: bold; text-transform: uppercase; padding: 2px 7px; border-radius: 10px; }
+        .ea-selo.meu { background: rgba(137, 87, 229, 0.18); color: var(--accent-purple); }
+        .ea-selo.com { background: rgba(88, 166, 255, 0.15); color: var(--accent-blue); }
+        .ea-selo.oculto { background: rgba(218, 54, 51, 0.15); color: var(--accent-red); }
+        .ea-nome { font-weight: bold; color: var(--text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ea-info { font-size: 12px; color: #888; line-height: 1.5; }
+        .ea-botoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+        .ea-btn { background: var(--hover-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 5px 10px; font-size: 12px; }
+        .ea-btn.ea-usar { background: var(--accent-green); border-color: var(--accent-green); color: var(--bg-color); }
+        .ea-btn.ea-usar:disabled { opacity: 0.6; cursor: default; }
+        .ea-btn.ea-perigo { color: var(--accent-red); }
+        .ea-btn.ea-admin { color: var(--accent-gold); border-color: var(--accent-gold); }
+        .ea-vazio { font-size: 13px; color: #888; padding: 10px 0; }
+        .ea-vazio a { color: var(--accent-purple); font-weight: bold; }
+        .ea-aviso { color: var(--accent-blue); margin-right: 10px; }
+        .me-modal { max-width: 860px; border-top: 4px solid var(--accent-purple); }
+        .me-linha { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+        .me-linha label { font-size: 12px; color: #888; font-weight: bold; }
+        .me-linha .login-input { margin-top: 4px; text-align: left; }
+        .me-ajuda { font-size: 13px; color: #888; line-height: 1.5; }
+        .me-texto { width: 100%; box-sizing: border-box; min-height: 260px; background: var(--input-bg); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; font-family: inherit; font-size: 13px; resize: vertical; }
+        .me-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--text-color); margin: 10px 0; cursor: pointer; }
+        .me-check input { margin-top: 3px; }
+        .me-compartilhar { background: rgba(88, 166, 255, 0.08); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; }
+        .me-resumo { font-size: 13px; color: var(--text-color); background: var(--input-bg); border-radius: 8px; padding: 8px 12px; }
+        #me-editor { max-height: 52vh; overflow-y: auto; margin-bottom: 10px; padding-right: 4px; }
+        .me-mat { border: 1px solid var(--border-color); border-left: 3px solid var(--accent-purple); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+        .me-mat-topo, .me-link-todos, .me-top { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+        .me-in { background: var(--input-bg); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 6px; padding: 6px 8px; font-size: 12.5px; min-width: 0; }
+        .me-in.invalido { border-color: var(--accent-red); }
+        .me-mat-nome { flex: 2; font-weight: bold; font-size: 14px; }
+        .me-mat-bloco { flex: 1; }
+        .me-link-todos .me-in { flex: 1; }
+        .me-top-txt { flex: 3; }
+        .me-top-link { flex: 2; }
+        .me-x { background: none; border: none; color: #888; font-size: 20px; cursor: pointer; padding: 0 4px; line-height: 1; }
+        .me-x:hover { color: var(--accent-red); }
+        .me-btn-sec { background: var(--hover-bg); border: 1px solid var(--border-color); color: var(--text-color); }
+        .me-btn-mini { padding: 4px 10px; font-size: 12px; }
+        .me-botoes { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+        @media (max-width: 640px) {
+            .me-linha { grid-template-columns: 1fr; }
+            .me-top { flex-wrap: wrap; }
+            .me-top-txt { flex: 1 1 100%; }
+            .me-top-link { flex: 1; }
+            .me-mat-topo { flex-wrap: wrap; }
+            .me-mat-nome { flex: 1 1 100%; }
+        }
         .catalogo-vazio { grid-column: 1 / -1; text-align: center; color: var(--text-color); opacity: 0.6; padding: 40px 10px; }
         .edital-ativo-chip { background: var(--input-bg); border: 1px solid var(--accent-green); color: var(--accent-green); border-radius: 6px; padding: 0 12px; height: 38px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; max-width: 320px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .edital-subject-header { padding: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); transition: 0.2s; }
@@ -1670,6 +1725,10 @@
                                 <input type="date" id="input-data-prova" style="background:transparent; border:none; color:var(--text-color); outline:none; font-family:monospace; font-size:13px; height:100%; cursor:pointer;" onchange="salvarDataProva(this.value)">
                             </div>
 
+                            <button class="btn" style="background:var(--accent-purple); border:1px solid var(--accent-purple); color:#fff; height:38px;" onclick="abrirMontarEdital()">
+                                <i class="fas fa-hammer"></i> Montar meu edital
+                            </button>
+
                             <button class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--text-color); height:38px;" onclick="abrirSolicitarEdital()">
                                 <i class="fas fa-plus"></i> Solicitar Edital
                             </button>
@@ -1686,6 +1745,7 @@
                         </div>
                         <div class="catalogo-contador">Foram encontrados <strong id="catalogo-editais-total">0</strong> editais verticalizados.</div>
                         <div id="catalogo-editais-grid" class="catalogo-grid"></div>
+                        <div id="catalogo-alunos"></div>
                     </div>
 
                     <div id="edital-progresso-geral" style="display:none; margin-bottom:25px; background:var(--input-bg); padding:20px; border-radius:8px; border:1px solid var(--border-color);">
@@ -2301,6 +2361,36 @@
         </div>
     </div>
     
+    <div id="montarEditalModal" class="modal">
+        <div class="modal-content me-modal">
+            <span class="close-btn" onclick="fecharMontarEdital()">&times;</span>
+            <h2 style="margin-top:0; color:var(--text-color);"><i class="fas fa-hammer" style="color:var(--accent-purple)"></i> <span id="me-titulo">Montar meu edital</span></h2>
+            <div class="me-linha">
+                <label>Nome do concurso<input type="text" id="me-nome" class="login-input" maxlength="120" placeholder="Ex.: PC-MS 2027 - Escrivão"></label>
+                <label>Banca<input type="text" id="me-banca" class="login-input" maxlength="60" placeholder="Ex.: FGV"></label>
+            </div>
+
+            <div id="me-passo-texto">
+                <p class="me-ajuda">Cole o <b>conteúdo programático</b> do edital (do PDF ou do site). A plataforma separa as matérias e os assuntos numerados (1., 2., 2.1...). Também dá para colar direto de uma planilha (Excel ou Google Planilhas) com as colunas <b>Matéria</b>, <b>Assunto</b> e, se quiser, <b>Link</b> e <b>Bloco</b>.</p>
+                <textarea id="me-texto" class="me-texto" placeholder="LÍNGUA PORTUGUESA: 1 Compreensão e interpretação de textos. 2 Ortografia oficial. 3 Emprego da crase.&#10;&#10;DIREITO ADMINISTRATIVO&#10;1. Princípios da administração pública.&#10;2. Atos administrativos.&#10;2.1 Conceito e requisitos."></textarea>
+                <label class="me-check"><input type="checkbox" id="me-separar-sub"> Separar subitens (1.1, 1.2, a, b...) em assuntos próprios</label>
+                <button type="button" class="btn" style="background:var(--accent-purple); color:#fff; width:100%;" onclick="organizarEditalColado()"><i class="fas fa-magic"></i> Organizar em matérias e assuntos</button>
+            </div>
+
+            <div id="me-passo-revisar" style="display:none;">
+                <div class="me-resumo" id="me-resumo"></div>
+                <p class="me-ajuda">Confira e ajuste: renomeie, apague ou acrescente. Cole o link do seu caderno em cada assunto, ou use <b>Link para os vazios</b> para preencher a matéria inteira de uma vez.</p>
+                <div id="me-editor"></div>
+                <button type="button" class="btn me-btn-sec" onclick="meAdicionarMateria()"><i class="fas fa-plus"></i> Adicionar matéria</button>
+                <label class="me-check me-compartilhar"><input type="checkbox" id="me-compartilhar"> <span><b>Compartilhar com a comunidade.</b> Outros alunos poderão usar ou copiar este edital (com os seus cadernos). Ele aparece com o seu codinome e o selo Comunidade.</span></label>
+                <div class="me-botoes">
+                    <button type="button" class="btn me-btn-sec" onclick="meVoltarAoTexto()"><i class="fas fa-arrow-left"></i> Colar outro texto</button>
+                    <button type="button" class="btn" id="me-btn-salvar" style="background:var(--accent-green); color:var(--bg-color);" onclick="salvarMeuEdital()"><i class="fas fa-save"></i> Salvar edital</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="solicitarEditalModal" class="modal">
         <div class="modal-content" style="max-width: 450px; border-top: 4px solid var(--accent-orange);">
             <span class="close-btn" onclick="document.getElementById('solicitarEditalModal').style.display='none'">&times;</span>
@@ -2430,7 +2520,7 @@
               <p class="met-sub">A plataforma organiza o seu estudo por questões no <b>Método Protocolo Controle</b>: você monta o ciclo uma vez, e o <b>GPS</b> diz o que estudar em cada bloco. Comece pelos 3 passos abaixo.</p>
 
               <div class="pg-passos">
-                <div class="pg-passo"><div class="pg-num">1</div><b class="pg-t">Escolha o edital</b><span><b>Edital Verticalizado</b> → <b>Escolher Concurso</b>. Não achou o seu? Use <b>Solicitar Edital</b>.</span></div>
+                <div class="pg-passo"><div class="pg-num">1</div><b class="pg-t">Escolha o edital</b><span><b>Edital Verticalizado</b> → <b>Escolher Concurso</b>. Não achou o seu? <b>Monte o seu edital</b> com os seus cadernos ou use <b>Solicitar Edital</b>.</span></div>
                 <div class="pg-passo"><div class="pg-num">2</div><b class="pg-t">Monte o ciclo</b><span><b>Meu Ciclo Tático</b>: use as matérias do edital e arraste para definir a ordem do giro.</span></div>
                 <div class="pg-passo"><div class="pg-num">3</div><b class="pg-t">Siga o GPS</b><span>No <b>Painel de Controle</b>, o GPS mostra a matéria, o assunto e a fase do próximo bloco.</span></div>
               </div>
@@ -2546,6 +2636,15 @@
                     <li>No topo de cada matéria fica a faixa <b>Banco da matéria</b>: o link do banco, os assuntos que já estão nele, o aviso de <b>junte ao banco</b> e o acerto da última manutenção.</li>
                     <li>Informe a <b>data da prova</b> para acompanhar a contagem.</li>
                     <li><b>Solicitar Edital</b>: peça o concurso que ainda não está na lista e acompanhe o status (Pendente, Mapeado ou Recusado) na mesma janela.</li>
+                  </ul>
+                  <p><b>🔨 Montar meu edital</b> (até 5 editais, até 600 assuntos cada):</p>
+                  <ul>
+                    <li>Clique em <b>Montar meu edital</b>, dê um nome e a banca e cole o <b>conteúdo programático</b> do edital (do PDF ou do site). Também dá para colar direto de uma planilha com as colunas <b>Matéria</b>, <b>Assunto</b>, <b>Link</b> e <b>Bloco</b>.</li>
+                    <li><b>Organizar</b> separa as matérias e os assuntos numerados. Subitens (1.1, a, b) entram no item principal, a não ser que você marque <b>Separar subitens</b>.</li>
+                    <li>Confira a prévia: renomeie, apague, acrescente e cole o link do seu caderno em cada assunto. <b>Link para os vazios</b> preenche a matéria inteira de uma vez.</li>
+                    <li>Depois de salvar, clique em <b>Usar</b>: o GPS, o ciclo, as fases, o banco da matéria e o cronograma passam a seguir o seu edital. <b>Editar</b> mantém o seu progresso (renomear um assunto zera só o progresso dele).</li>
+                    <li><b>Compartilhar com a comunidade</b>: o edital aparece para todos com o selo <b>Comunidade</b> e o seu codinome. Os outros alunos podem <b>Usar</b> (sempre a sua versão mais recente) ou <b>Copiar</b> (uma cópia só deles, para ajustar). Se você excluir, quem usa perde o edital.</li>
+                    <li>Edital da comunidade não é conferido pela equipe: confira com o edital oficial. Viu algo errado ou ofensivo? Use a 🚩 para denunciar.</li>
                   </ul>
                 </div>
               </details>
@@ -3151,10 +3250,11 @@ Gostaria que fizesse:
 
         async function painel() {
             const per = periodoPadraoMetas();
-            const [dados, catalogo, cards, metas] = await Promise.all([rpc('carregar_painel'), rpc('catalogo_editais'), rpc('resumo_flashcards'),
-                rpc('minhas_metas', { p_de: per.de, p_ate: per.ate }).catch(() => null)]);
+            const [dados, catalogo, cards, metas, deAlunos] = await Promise.all([rpc('carregar_painel'), rpc('catalogo_editais'), rpc('resumo_flashcards'),
+                rpc('minhas_metas', { p_de: per.de, p_ate: per.ate }).catch(() => null), rpc('editais_dos_alunos').catch(() => null)]);
             if (dados && dados.status === 'sucesso') {
                 dados.baseEditais = (catalogo && !catalogo.status) ? catalogo : {};
+                dados.editaisAlunos = (deAlunos && deAlunos.status === 'sucesso') ? deAlunos : null;
                 dados.flashcards = (cards && cards.status === 'sucesso') ? cards : null;
                 dados.metas = (metas && metas.status === 'sucesso') ? metas : null;
             }
@@ -3214,6 +3314,13 @@ Gostaria que fizesse:
                 case 'flashcard_excluir': return rpc('excluir_flashcard', { p_id: Number(p.id) });
                 case 'flashcard_revisar': return rpc('revisar_flashcard', { p_id: Number(p.id), p_resposta: p.resposta });
                 case 'flashcard_desenho': return rpc('definir_desenho_flashcard', { p_id: Number(p.id), p_desenho: String(p.desenho || '') });
+                case 'editais_alunos': return rpc('editais_dos_alunos');
+                case 'edital_comunidade': return rpc('edital_da_comunidade', { p_id: Number(p.id) });
+                case 'edital_aluno_salvar': return rpc('salvar_edital_aluno', { d: p.edital || {} });
+                case 'edital_aluno_excluir': return rpc('excluir_edital_aluno', { p_id: Number(p.id) });
+                case 'edital_aluno_denunciar': return rpc('denunciar_edital_aluno', { p_id: Number(p.id), p_motivo: String(p.motivo || '') });
+                case 'edital_aluno_ocultar': return rpc('ocultar_edital_aluno', { p_id: Number(p.id), p_oculto: !!p.oculto });
+                case 'edital_aluno_promover': return rpc('promover_edital_aluno', { p_id: Number(p.id), p_nome: String(p.nome || '') });
                 default: return { status: 'erro', mensagem: "Ação desconhecida." };
             }
         }
@@ -3937,6 +4044,7 @@ Gostaria que fizesse:
             globalAvatares = data.avatares || {}; // fotos do ranking: uma por codinome
             window.globalComparativo = data.comparativoGeral || { disciplinas: {}, mensal: {} };
             baseEditaisGlobal = data.baseEditais || {};
+            if (typeof data.editaisAlunos !== 'undefined') integrarEditaisAlunos(data.editaisAlunos);
             editalAtivoGlobal = data.editalAtivo || "";
             try { progressoEditalGlobal = JSON.parse(data.progressoEdital || "{}"); } catch(e) { progressoEditalGlobal = {}; }
             hidratarProgressoEdital();
@@ -5372,6 +5480,7 @@ Gostaria que fizesse:
         let totalCargos = 0;
 
         Object.keys(baseEditaisGlobal).forEach(concurso => {
+            if (chavesEditaisAlunos.has(concurso)) return; // editais de alunos têm seção própria
             let linhas = baseEditaisGlobal[concurso] || [];
             let oc = extrairOrgaoCargoEdital(concurso);
             let banca = (linhas[0] && linhas[0].banca) ? String(linhas[0].banca) : 'A definir';
@@ -5409,10 +5518,10 @@ Gostaria que fizesse:
             return a.orgao.localeCompare(b.orgao, 'pt-BR');
         });
 
-        setSafeText('catalogo-editais-total', String(totalCargos));
+        setSafeText('catalogo-editais-total', String(totalCargos + renderCatalogoAlunos(termo)));
 
         if (!lista.length) {
-            grid.innerHTML = Object.keys(baseEditaisGlobal).length
+            grid.innerHTML = Object.keys(baseEditaisGlobal).some(k => !chavesEditaisAlunos.has(k))
                 ? `<div class="catalogo-vazio"><i class="fas fa-search fa-2x"></i><br><br>Nenhum edital encontrado para essa busca.</div>`
                 : `<div class="catalogo-vazio"><i class="fas fa-folder-open fa-2x"></i><br><br>Nenhum edital verticalizado na base ainda.<br>Use o botão <strong>Solicitar Edital</strong>.</div>`;
             return;
@@ -5466,6 +5575,419 @@ Gostaria que fizesse:
                 </div>`;
         });
         grid.innerHTML = html;
+    }
+
+    // ===== EDITAIS MONTADOS PELOS ALUNOS (fase9_editais_alunos.sql) =====
+    // Os meus e o da comunidade em uso entram em baseEditaisGlobal com o mesmo formato dos oficiais,
+    // então GPS, fases, banco da matéria e cronograma funcionam igual.
+    let editaisAlunosGlobal = { admin: false, meus: [], comunidade: [] };
+    let chavesEditaisAlunos = new Set();
+    let itensComunidadeCache = {}; // id -> itens já baixados (usar sem esperar a próxima leitura)
+
+    function linkSeguro(l) { return /^https?:\/\/[^\s"'<>`\\]+$/i.test(String(l || '').trim()); }
+    // Mesma limpeza do servidor (texto_edital): o texto de um aluno nunca vira código na tela de outro
+    function textoEditalSeguro(t) {
+        return String(t == null ? '' : t).replace(/'/g, '’').replace(/"/g, '”').replace(/&/g, '＆')
+            .replace(/[<>`\\\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function linhasDoEditalAluno(e) {
+        return (e.itens || []).map(i => ({ banca: e.banca || 'A definir', bloco: i.bloco || '', mat: i.mat, top: i.top, linkMaster: i.link || '' }));
+    }
+    function integrarEditaisAlunos(info) {
+        chavesEditaisAlunos.forEach(k => { delete baseEditaisGlobal[k]; });
+        chavesEditaisAlunos = new Set();
+        if (!info) { editaisAlunosGlobal = { admin: false, meus: [], comunidade: [] }; return; }
+        editaisAlunosGlobal = { admin: !!info.admin, meus: info.meus || [], comunidade: info.comunidade || [] };
+        editaisAlunosGlobal.meus.concat(editaisAlunosGlobal.comunidade).forEach(e => {
+            if (!e.itens && itensComunidadeCache[e.id]) e.itens = itensComunidadeCache[e.id];
+            chavesEditaisAlunos.add(e.chave);
+            if (e.itens && e.itens.length) baseEditaisGlobal[e.chave] = linhasDoEditalAluno(e);
+        });
+    }
+    function origemEditalAluno(chave) {
+        if (!chavesEditaisAlunos.has(chave)) return null;
+        return editaisAlunosGlobal.meus.concat(editaisAlunosGlobal.comunidade).find(e => e.chave === chave) || null;
+    }
+    function editalAlunoPorId(id) {
+        return editaisAlunosGlobal.meus.concat(editaisAlunosGlobal.comunidade).find(e => String(e.id) === String(id)) || null;
+    }
+
+    // Seções "Meus editais" e "Comunidade" abaixo do catálogo oficial; devolve quantos mostrou
+    function renderCatalogoAlunos(termo) {
+        let box = document.getElementById('catalogo-alunos');
+        if (!box) return 0;
+        let passa = e => !termo || normalizarBuscaCatalogo(e.nome + ' ' + (e.banca || '') + ' ' + (e.autor || '')).includes(termo);
+        let meus = editaisAlunosGlobal.meus.filter(passa);
+        let com = editaisAlunosGlobal.comunidade.filter(passa);
+        let cartao = (e, minha) => {
+            let ativo = e.chave === editalAtivoGlobal;
+            let selos = minha
+                ? `<span class="ea-selo meu">Meu edital</span>${e.compartilhado ? '<span class="ea-selo com">Compartilhado</span>' : ''}`
+                : `<span class="ea-selo com">Comunidade</span>${e.oculto ? '<span class="ea-selo oculto">Oculto</span>' : ''}`;
+            let usos = e.usos ? ` · ${e.usos} aluno${e.usos > 1 ? 's' : ''} usando` : '';
+            let botoes = `<button type="button" class="btn ea-btn ea-usar" onclick="usarEditalAluno(${Number(e.id)})" ${ativo ? 'disabled' : ''}><i class="fas fa-${ativo ? 'crosshairs' : 'play'}"></i> ${ativo ? 'Em uso' : 'Usar'}</button>`;
+            if (minha) {
+                botoes += `<button type="button" class="btn ea-btn" onclick="abrirMontarEdital(${Number(e.id)})"><i class="fas fa-pen"></i> Editar</button>
+                    <button type="button" class="btn ea-btn ea-perigo" onclick="excluirMeuEdital(${Number(e.id)})" title="Excluir"><i class="fas fa-trash"></i></button>`;
+            } else {
+                botoes += `<button type="button" class="btn ea-btn" onclick="copiarEditalAluno(${Number(e.id)})" title="Copiar para ajustar do seu jeito"><i class="fas fa-copy"></i> Copiar</button>
+                    <button type="button" class="btn ea-btn" onclick="denunciarEditalAluno(${Number(e.id)})" title="Denunciar"><i class="fas fa-flag"></i></button>`;
+                if (editaisAlunosGlobal.admin) {
+                    botoes += `<button type="button" class="btn ea-btn ea-admin" onclick="ocultarEditalAluno(${Number(e.id)})">${e.oculto ? 'Mostrar' : 'Ocultar'}${e.denuncias ? ' · ' + Number(e.denuncias) + ' denúncia' + (e.denuncias > 1 ? 's' : '') : ''}</button>
+                        <button type="button" class="btn ea-btn ea-admin" onclick="promoverEditalAluno(${Number(e.id)})" title="Copiar para os editais oficiais"><i class="fas fa-award"></i> Oficializar</button>`;
+                }
+            }
+            return `<div class="ea-card ${ativo ? 'ativo' : ''}">
+                <div class="ea-selos">${selos}</div>
+                <div class="ea-nome" title="${escapeHTML(e.nome)}">${escapeHTML(e.nome)}</div>
+                <div class="ea-info">${escapeHTML(e.banca || 'Banca a definir')} · ${Number(e.materias) || 0} matérias · ${Number(e.assuntos) || 0} assuntos${minha ? '' : '<br>por <b>' + escapeHTML(e.autor) + '</b>' + usos}</div>
+                <div class="ea-botoes">${botoes}</div>
+            </div>`;
+        };
+        let html = '';
+        if (meus.length || !termo) {
+            html += `<div class="ea-secao"><i class="fas fa-user-edit"></i> Meus editais <small>(${editaisAlunosGlobal.meus.length} de 5)</small></div>`;
+            html += meus.length ? `<div class="ea-grid">${meus.map(e => cartao(e, true)).join('')}</div>`
+                : `<div class="ea-vazio">Não achou o seu concurso? <a href="#" onclick="abrirMontarEdital(); return false;">Monte o seu edital</a> com os seus cadernos.</div>`;
+        }
+        if (com.length) {
+            html += `<div class="ea-secao"><i class="fas fa-users"></i> Comunidade <small>montados por alunos · confira com o edital oficial</small></div>`;
+            html += `<div class="ea-grid">${com.map(e => cartao(e, false)).join('')}</div>`;
+        }
+        box.innerHTML = html;
+        return meus.length + com.length;
+    }
+
+    async function usarEditalAluno(id) {
+        let e = editalAlunoPorId(id);
+        if (!e) return;
+        if (!e.itens) {
+            let r = await enviarAcao({ acao: 'edital_comunidade', id: id });
+            if (!r || r.status !== 'sucesso') return alert((r && r.mensagem) || 'Não foi possível abrir o edital.');
+            e.itens = itensComunidadeCache[id] = r.edital.itens || [];
+        }
+        baseEditaisGlobal[e.chave] = linhasDoEditalAluno(e);
+        selecionarNovoEdital(e.chave);
+        atualizarSelectEditaisDisponiveis();
+        mostrarToastTatico(`Edital ativo: ${e.nome}`, "var(--accent-green)");
+    }
+
+    async function copiarEditalAluno(id) {
+        let e = editalAlunoPorId(id);
+        if (!e) return;
+        let r = await enviarAcao({ acao: 'edital_comunidade', id: id });
+        if (!r || r.status !== 'sucesso') return alert((r && r.mensagem) || 'Não foi possível copiar o edital.');
+        abrirMontarEdital(null, { nome: ('Cópia de ' + e.nome).slice(0, 120), banca: r.edital.banca || '', itens: r.edital.itens || [] });
+    }
+
+    async function excluirMeuEdital(id) {
+        let e = editalAlunoPorId(id);
+        if (!e) return;
+        if (!confirm(`Excluir o edital "${e.nome}"?` + (e.compartilhado && e.usos ? `\n\n${e.usos} aluno(s) usam este edital e vão perdê-lo.` : '') + '\n\nSeu progresso nos assuntos deste edital também sai da tela.')) return;
+        let r = await enviarAcao({ acao: 'edital_aluno_excluir', id: id });
+        if (!r || r.status !== 'sucesso') return alert((r && r.mensagem) || 'Não foi possível excluir.');
+        let eraAtivo = editalAtivoGlobal === e.chave;
+        editaisAlunosGlobal.meus = editaisAlunosGlobal.meus.filter(x => x.id !== e.id);
+        integrarEditaisAlunos(editaisAlunosGlobal);
+        if (eraAtivo) selecionarNovoEdital('');
+        atualizarSelectEditaisDisponiveis();
+        mostrarToastTatico("Edital excluído.", "var(--accent-orange)");
+    }
+
+    async function denunciarEditalAluno(id) {
+        let e = editalAlunoPorId(id);
+        if (!e) return;
+        let motivo = prompt(`Denunciar "${e.nome}" (de ${e.autor}).\nConte rapidamente o problema (conteúdo ofensivo, links estranhos, edital falso...):`);
+        if (motivo === null) return;
+        let r = await enviarAcao({ acao: 'edital_aluno_denunciar', id: id, motivo: motivo.slice(0, 300) });
+        if (!r || r.status !== 'sucesso') return alert((r && r.mensagem) || 'Não foi possível enviar a denúncia.');
+        mostrarToastTatico("Denúncia enviada. Obrigado!", "var(--accent-orange)");
+    }
+
+    async function ocultarEditalAluno(id) {
+        let e = editalAlunoPorId(id);
+        if (!e) return;
+        let r = await enviarAcao({ acao: 'edital_aluno_ocultar', id: id, oculto: !e.oculto });
+        if (!r || r.status !== 'sucesso') return alert((r && r.mensagem) || 'Não foi possível alterar.');
+        e.oculto = !e.oculto;
+        renderCatalogoEditais();
+        mostrarToastTatico(e.oculto ? "Edital oculto para os alunos." : "Edital visível de novo.", "var(--accent-orange)");
+    }
+
+    async function promoverEditalAluno(id) {
+        let e = editalAlunoPorId(id);
+        if (!e) return;
+        let nome = prompt(`Nome do edital oficial (como vai aparecer no catálogo).\nOs links entram na Biblioteca de assuntos.`, e.nome);
+        if (!nome) return;
+        let r = await enviarAcao({ acao: 'edital_aluno_promover', id: id, nome: nome });
+        if (!r || r.status !== 'sucesso') return alert((r && r.mensagem) || 'Não foi possível oficializar.');
+        mostrarToastTatico(`"${r.nome}" virou edital oficial (${r.assuntos} assuntos).`, "var(--accent-green)");
+        loadGoogleSheetsData();
+    }
+
+    // ----- Montagem: do texto colado para matérias e assuntos -----
+    let meEstado = null; // { id, nome, banca, compartilhado, materias: [{ nome, bloco, topicos: [{ top, link }] }] }
+
+    function materiasDosItens(itens) {
+        let mats = [], porNome = {};
+        (itens || []).forEach(i => {
+            let m = porNome[i.mat];
+            if (!m) { m = porNome[i.mat] = { nome: i.mat, bloco: i.bloco || '', topicos: [] }; mats.push(m); }
+            m.topicos.push({ top: i.top, link: i.link || '' });
+        });
+        return mats;
+    }
+
+    function abrirMontarEdital(id, copia) {
+        let e = id ? editaisAlunosGlobal.meus.find(x => String(x.id) === String(id)) : null;
+        if (!e && !copia && editaisAlunosGlobal.meus.length >= 5) return alert("Você já tem 5 editais próprios. Exclua um para montar outro.");
+        let base = e || copia || null;
+        meEstado = { id: e ? e.id : null, chaveAntiga: e ? e.chave : null, compartilhado: e ? !!e.compartilhado : false,
+                     materias: base ? materiasDosItens(base.itens) : [] };
+        document.getElementById('me-titulo').innerText = e ? 'Editar meu edital' : (copia ? 'Copiar edital' : 'Montar meu edital');
+        document.getElementById('me-nome').value = base ? base.nome : '';
+        document.getElementById('me-banca').value = base ? (base.banca || '') : '';
+        document.getElementById('me-texto').value = '';
+        document.getElementById('me-compartilhar').checked = meEstado.compartilhado;
+        mostrarPassoMontagem(meEstado.materias.length ? 'revisar' : 'texto');
+        document.getElementById('montarEditalModal').style.display = 'block';
+    }
+    function fecharMontarEdital(semPerguntar) {
+        if (!semPerguntar && meEstado && meEstado.materias.length && !confirm("Fechar sem salvar? O que você montou aqui será perdido.")) return;
+        document.getElementById('montarEditalModal').style.display = 'none';
+        meEstado = null;
+    }
+    function mostrarPassoMontagem(passo) {
+        document.getElementById('me-passo-texto').style.display = passo === 'texto' ? 'block' : 'none';
+        document.getElementById('me-passo-revisar').style.display = passo === 'revisar' ? 'block' : 'none';
+        if (passo === 'revisar') renderEditorMontagem();
+    }
+    function meVoltarAoTexto() {
+        if (meEstado.materias.length && !confirm("Colar outro texto substitui as matérias e assuntos desta tela. Continuar?")) return;
+        meEstado.materias = [];
+        mostrarPassoMontagem('texto');
+    }
+
+    // Planilha colada (colunas separadas por TAB) ou texto do edital
+    function organizarTextoEdital(texto, separarSub) {
+        let brutas = String(texto || '').replace(/\r/g, '').split('\n').filter(l => l.trim());
+        let comTab = brutas.filter(l => l.includes('\t')).length;
+        if (brutas.length && comTab >= Math.max(1, brutas.length * 0.6)) return organizarPlanilhaColada(brutas);
+
+        let mats = [], atual = null, bloco = '', ultimo = null;
+        const reTok = /(^|[.;:]\s+)(\d{1,2}(?:\.\d{1,2}){0,3})\s*[.)\-–]?\s+(?=[A-Za-zÀ-ÿ"“(])/g;
+        const novaMateria = nome => {
+            nome = nome.replace(/[:.\-–\s]+$/, '').trim();
+            if (!nome) return;
+            atual = mats.find(m => m.nome.toLowerCase() === nome.toLowerCase());
+            if (!atual) { atual = { nome: nome, bloco: bloco, topicos: [] }; mats.push(atual); }
+            ultimo = null;
+        };
+        const garantirMateria = () => { if (!atual) novaMateria('Matéria sem nome'); };
+        const addTopico = (num, txt) => {
+            txt = txt.replace(/[\s;.]+$/, '').trim();
+            if (!txt) return;
+            garantirMateria();
+            let sub = /\./.test(num) || /^[a-z]$/i.test(num) || num === '•';
+            if (sub && !separarSub && ultimo && (ultimo.top.length + txt.length) < 480) {
+                ultimo.top += '; ' + txt;
+                return;
+            }
+            let rot = /^\d/.test(num) ? num + '. ' : '';
+            ultimo = { top: (rot + txt).slice(0, 500), link: '' };
+            atual.topicos.push(ultimo);
+        };
+        const ehTitulo = l => {
+            if (l.length > 90 || /[.;]$/.test(l)) return false;
+            let letras = l.replace(/[^A-Za-zÀ-ÿ]/g, '');
+            if (letras.length >= 3 && letras === letras.toUpperCase()) return true;
+            if (/:$/.test(l)) return true;
+            // Linha curta começando com maiúscula = nome de matéria; o resto continua o assunto anterior (quebra de linha do PDF)
+            return !ultimo || (/^[A-ZÀ-Ý]/.test(l) && l.split(' ').length <= 6);
+        };
+
+        brutas.forEach(bruta => {
+            let l = bruta.replace(/\s+/g, ' ').trim();
+            if (/^(conhecimentos|parte|m[oó]dulo|eixo|bloco)\b/i.test(l) && l.length <= 120 && !/\d+\s*[.)]?\s+\S/.test(l.slice(0, 6))) {
+                bloco = l.replace(/[:.\s]+$/, ''); atual = null; ultimo = null; return;
+            }
+            // vários itens numerados na mesma linha ("PORTUGUÊS: 1 Texto. 2 Crase. 2.1 ...")
+            let toks = [], m;
+            reTok.lastIndex = 0;
+            while ((m = reTok.exec(l))) toks.push({ ini: m.index + m[1].length, num: m[2], fim: reTok.lastIndex });
+            let marcador = l.match(/^([a-z])\s*[).]\s+(.+)$/i) || l.match(/^[-•▪●◦*]\s+(.+)$/);
+            if (!toks.length && marcador) { addTopico(marcador.length === 3 ? marcador[1] : '•', marcador[marcador.length - 1]); return; }
+            if (!toks.length) {
+                if (ehTitulo(l)) novaMateria(l);
+                else if (ultimo) ultimo.top = (ultimo.top + ' ' + l).replace(/[\s;.]+$/, '').slice(0, 500);
+                else novaMateria(l);
+                return;
+            }
+            let antes = l.slice(0, toks[0].ini).trim();
+            if (antes) {
+                // "MATÉRIA: 1 ..." ou "Noções de Direito Penal - 1 ..."
+                if (/[:\-–]$/.test(antes) || ehTitulo(antes)) novaMateria(antes);
+                else if (ultimo) ultimo.top = (ultimo.top + ' ' + antes).slice(0, 500);
+            }
+            toks.forEach((t, k) => addTopico(t.num, l.slice(t.fim, k + 1 < toks.length ? toks[k + 1].ini : l.length)));
+        });
+        return mats.filter(m => m.topicos.length);
+    }
+
+    function organizarPlanilhaColada(linhas) {
+        let cel = linhas.map(l => l.split('\t').map(c => c.replace(/\s+/g, ' ').trim()));
+        let norm = s => normalizarBuscaCatalogo(s);
+        let cab = cel[0].map(norm);
+        let idx = (re) => cab.findIndex(c => re.test(c));
+        let iMat = idx(/^(materia|disciplina)/), iTop = idx(/(topico|assunto|conteudo)/), iLink = idx(/link/), iBloco = idx(/bloco/);
+        let iBanca = idx(/^banca$/), iNome = idx(/concurso/);
+        let temCab = iMat >= 0 && iTop >= 0;
+        if (temCab) {
+            let primeira = cel[1] || [];
+            if (iBanca >= 0 && primeira[iBanca] && !document.getElementById('me-banca').value.trim()) document.getElementById('me-banca').value = primeira[iBanca].slice(0, 60);
+            if (iNome >= 0 && primeira[iNome] && !document.getElementById('me-nome').value.trim()) document.getElementById('me-nome').value = primeira[iNome].slice(0, 120);
+            cel = cel.slice(1);
+        } else { iMat = 0; iTop = 1; iLink = cel[0].length > 2 ? 2 : -1; iBloco = -1; }
+        let itens = [];
+        cel.forEach(c => {
+            let mat = c[iMat] || (itens.length ? itens[itens.length - 1].mat : '');
+            let top = c[iTop] || '';
+            if (!mat || !top) return;
+            let link = iLink >= 0 ? (c[iLink] || '') : '';
+            itens.push({ mat: mat, top: top.slice(0, 500), link: linkSeguro(link) ? link : '', bloco: iBloco >= 0 ? (c[iBloco] || '') : '' });
+        });
+        return materiasDosItens(itens);
+    }
+
+    function organizarEditalColado() {
+        let texto = document.getElementById('me-texto').value;
+        if (!texto.trim()) return alert("Cole o conteúdo programático do edital no campo de texto.");
+        let mats = organizarTextoEdital(texto, document.getElementById('me-separar-sub').checked);
+        if (!mats.length) return alert("Não encontrei assuntos numerados no texto. Confira se colou o conteúdo programático (com 1., 2., 3...).");
+        mats.forEach(m => { m.nome = textoEditalSeguro(m.nome).slice(0, 120); m.bloco = textoEditalSeguro(m.bloco).slice(0, 120);
+            m.topicos.forEach(t => { t.top = textoEditalSeguro(t.top).slice(0, 500); }); });
+        meEstado.materias = mats;
+        mostrarPassoMontagem('revisar');
+    }
+
+    function renderEditorMontagem() {
+        let ed = document.getElementById('me-editor');
+        let mats = meEstado.materias;
+        let total = mats.reduce((s, m) => s + m.topicos.length, 0);
+        let comLink = mats.reduce((s, m) => s + m.topicos.filter(t => linkSeguro(t.link)).length, 0);
+        document.getElementById('me-resumo').innerHTML = `<b>${mats.length}</b> matérias · <b>${total}</b> assuntos · <b>${comLink}</b> com caderno` +
+            (total > 600 ? ' <span style="color:var(--accent-red)">(limite: 600 assuntos)</span>' : '');
+        ed.innerHTML = mats.map((m, mi) => `
+            <div class="me-mat" data-mi="${mi}">
+                <div class="me-mat-topo">
+                    <input type="text" class="me-in me-mat-nome" data-campo="mat" data-mi="${mi}" value="${escapeHTML(m.nome)}" maxlength="120" placeholder="Nome da matéria">
+                    <input type="text" class="me-in me-mat-bloco" data-campo="bloco" data-mi="${mi}" value="${escapeHTML(m.bloco)}" maxlength="120" placeholder="Bloco (opcional)">
+                    <button type="button" class="btn ea-btn ea-perigo" onclick="meRemoverMateria(${mi})" title="Apagar matéria"><i class="fas fa-trash"></i></button>
+                </div>
+                <div class="me-link-todos">
+                    <input type="text" class="me-in" id="me-link-todos-${mi}" placeholder="Link de um caderno para todos os assuntos sem link desta matéria">
+                    <button type="button" class="btn ea-btn" onclick="meLinkParaVazios(${mi})">Link para os vazios</button>
+                </div>
+                ${m.topicos.map((t, ti) => `
+                <div class="me-top">
+                    <input type="text" class="me-in me-top-txt" data-campo="top" data-mi="${mi}" data-ti="${ti}" value="${escapeHTML(t.top)}" maxlength="500">
+                    <input type="text" class="me-in me-top-link ${t.link && !linkSeguro(t.link) ? 'invalido' : ''}" data-campo="link" data-mi="${mi}" data-ti="${ti}" value="${escapeHTML(t.link)}" placeholder="Link do caderno (opcional)">
+                    <button type="button" class="me-x" onclick="meRemoverTopico(${mi}, ${ti})" title="Apagar assunto">&times;</button>
+                </div>`).join('')}
+                <button type="button" class="btn me-btn-sec me-btn-mini" onclick="meAdicionarTopico(${mi})"><i class="fas fa-plus"></i> Assunto</button>
+            </div>`).join('');
+    }
+    // Digitação no editor: atualiza o estado sem redesenhar (o cursor não pula)
+    document.addEventListener('input', ev => {
+        let el = ev.target;
+        if (!meEstado || !el.dataset || !el.dataset.campo || !el.closest('#me-editor')) return;
+        let m = meEstado.materias[+el.dataset.mi];
+        if (!m) return;
+        if (el.dataset.campo === 'mat') m.nome = el.value;
+        else if (el.dataset.campo === 'bloco') m.bloco = el.value;
+        else if (m.topicos[+el.dataset.ti]) {
+            m.topicos[+el.dataset.ti][el.dataset.campo] = el.value;
+            if (el.dataset.campo === 'link') el.classList.toggle('invalido', !!el.value.trim() && !linkSeguro(el.value));
+        }
+    });
+    function meRemoverMateria(mi) {
+        let m = meEstado.materias[mi];
+        if (m.topicos.length > 1 && !confirm(`Apagar a matéria "${m.nome}" e os ${m.topicos.length} assuntos dela?`)) return;
+        meEstado.materias.splice(mi, 1); renderEditorMontagem();
+    }
+    function meRemoverTopico(mi, ti) { meEstado.materias[mi].topicos.splice(ti, 1); renderEditorMontagem(); }
+    function meAdicionarTopico(mi) {
+        let m = meEstado.materias[mi];
+        m.topicos.push({ top: `${m.topicos.length + 1}. `, link: '' });
+        renderEditorMontagem();
+        let ins = document.querySelectorAll(`.me-top-txt[data-mi="${mi}"]`);
+        if (ins.length) ins[ins.length - 1].focus();
+    }
+    function meAdicionarMateria() {
+        meEstado.materias.push({ nome: '', bloco: '', topicos: [{ top: '1. ', link: '' }] });
+        renderEditorMontagem();
+        let ins = document.querySelectorAll('.me-mat-nome');
+        if (ins.length) ins[ins.length - 1].focus();
+    }
+    function meLinkParaVazios(mi) {
+        let el = document.getElementById('me-link-todos-' + mi);
+        let link = el ? el.value.trim() : '';
+        if (!linkSeguro(link)) return alert("Cole um link que comece com https://");
+        let n = 0;
+        meEstado.materias[mi].topicos.forEach(t => { if (!t.link.trim()) { t.link = link; n++; } });
+        renderEditorMontagem();
+        mostrarToastTatico(`Link aplicado em ${n} assunto${n === 1 ? '' : 's'}.`, "var(--accent-blue)");
+    }
+
+    async function salvarMeuEdital() {
+        let nome = textoEditalSeguro(document.getElementById('me-nome').value).replace(/·/g, '-');
+        let banca = textoEditalSeguro(document.getElementById('me-banca').value);
+        if (nome.length < 3) return alert("Dê um nome ao edital (ex.: PC-MS 2027 - Escrivão).");
+        if (Object.keys(baseEditaisGlobal).some(k => !chavesEditaisAlunos.has(k) && k.toLowerCase() === nome.toLowerCase()))
+            return alert("Já existe um edital oficial com este nome. Use o oficial ou escolha outro nome.");
+        let itens = [], vistos = {}, problemas = [];
+        meEstado.materias.forEach(m => {
+            let mat = textoEditalSeguro(m.nome), bloco = textoEditalSeguro(m.bloco);
+            m.topicos.forEach(t => {
+                let top = textoEditalSeguro(t.top), link = String(t.link || '').trim();
+                if (!top || /^\d+\.?$/.test(top)) return; // assunto em branco: ignora
+                if (mat.length < 2) { problemas.push(`Há assuntos sem matéria (ex.: "${top.slice(0, 40)}").`); return; }
+                if (link && !linkSeguro(link)) { problemas.push(`Link inválido em "${top.slice(0, 40)}". Use um endereço que comece com https://`); return; }
+                let ch = (mat + '|' + top).toLowerCase();
+                if (vistos[ch]) { problemas.push(`Assunto repetido em ${mat}: "${top.slice(0, 40)}".`); return; }
+                vistos[ch] = 1;
+                itens.push({ bloco: bloco, mat: mat, top: top.slice(0, 500), link: link });
+            });
+        });
+        if (problemas.length) return alert(problemas.slice(0, 5).join('\n'));
+        if (!itens.length) return alert("O edital precisa de ao menos um assunto.");
+        if (itens.length > 600) return alert(`Limite de 600 assuntos por edital (este tem ${itens.length}).`);
+        let compartilhado = document.getElementById('me-compartilhar').checked;
+
+        let btn = document.getElementById('me-btn-salvar'), txt = btn.innerHTML;
+        btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
+        let r;
+        try { r = await enviarAcao({ acao: 'edital_aluno_salvar', edital: { id: meEstado.id, nome: nome, banca: banca, compartilhado: compartilhado, itens: itens } }); }
+        catch (err) { r = { status: 'erro', mensagem: mensagemFalhaRede(err) }; }
+        btn.disabled = false; btn.innerHTML = txt;
+        if (!r || r.status !== 'sucesso' || !r.edital) return alert((r && r.mensagem) || "Não foi possível salvar o edital.");
+
+        let novo = r.edital, antiga = meEstado.chaveAntiga;
+        editaisAlunosGlobal.meus = editaisAlunosGlobal.meus.filter(x => x.id !== novo.id).concat([novo]);
+        // Renomeou: o progresso acompanha o novo nome
+        if (antiga && antiga !== novo.chave && progressoEditalGlobal[antiga]) {
+            progressoEditalGlobal[novo.chave] = progressoEditalGlobal[antiga];
+            delete progressoEditalGlobal[antiga];
+        }
+        let eraAtivo = antiga && editalAtivoGlobal === antiga;
+        integrarEditaisAlunos(editaisAlunosGlobal);
+        fecharMontarEdital(true);
+        if (eraAtivo || (!antiga && confirm(`Edital "${novo.nome}" salvo com ${novo.assuntos} assuntos.\n\nUsar este edital agora? O GPS e o ciclo passam a seguir ele.`))) {
+            selecionarNovoEdital(novo.chave);
+        }
+        atualizarSelectEditaisDisponiveis();
+        if (eraAtivo) renderizarEdital(novo.chave);
+        mostrarToastTatico(`Edital "${novo.nome}" salvo.`, "var(--accent-green)");
     }
 
     function escolherEditalCatalogo(idx) {
@@ -5526,7 +6048,10 @@ Gostaria que fizesse:
         });
 
         headerProgresso.style.display = 'block';
-        document.getElementById('edital-banca-bloco').innerHTML = `<i class="fas fa-building"></i> Banca: <strong>${infoBanca}</strong>`;
+        let origemAluno = origemEditalAluno(nomeConcurso);
+        document.getElementById('edital-banca-bloco').innerHTML = (origemAluno
+            ? `<span class="ea-aviso"><i class="fas fa-users"></i> ${origemAluno.meu ? 'Edital montado por você.' : 'Edital da comunidade, montado por <b>' + escapeHTML(origemAluno.autor) + '</b>. Confira com o edital oficial.'}</span> `
+            : '') + `<i class="fas fa-building"></i> Banca: <strong>${escapeHTML(infoBanca)}</strong>`;
 
         cont.innerHTML = '';
         let totalTopicosGeral = 0; let concluidosGeral = 0;
@@ -5549,18 +6074,19 @@ Gostaria que fizesse:
                 if(isChecked) { concluidosMat++; concluidosGeral++; }
 
                 let uiLink = '';
-                if(masterLink && masterLink.includes('http')) {
-                    uiLink = `<a href="${masterLink}" target="_blank" class="btn" style="background:var(--accent-blue); padding:4px 10px; font-size:11px; text-decoration:none;"><i class="fas fa-external-link-alt"></i> CADERNO TEC</a>`;
+                let dadosTopico = `data-mat="${escapeHTML(matName)}" data-top="${escapeHTML(top)}"`;
+                if(linkSeguro(masterLink)) {
+                    uiLink = `<a href="${escapeHTML(masterLink)}" target="_blank" rel="noopener" class="btn" style="background:var(--accent-blue); padding:4px 10px; font-size:11px; text-decoration:none;"><i class="fas fa-external-link-alt"></i> CADERNO</a>`;
                 } else {
-                    let btnAcessar = linkSaved && linkSaved.includes('http') ? `<a href="${linkSaved}" target="_blank" class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--accent-blue); padding:4px 8px;"><i class="fas fa-external-link-alt"></i></a>` : '';
-                    uiLink = `<div style="display:flex; gap:5px;"><input type="text" class="topic-link-input" placeholder="Colar Link do TEC" value="${linkSaved}" onchange="saveEditalLink('${nomeConcurso}', '${matName}', '${top.replace(/'/g, "\\'")}', this.value)">${btnAcessar}</div>`;
+                    let btnAcessar = linkSeguro(linkSaved) ? `<a href="${escapeHTML(linkSaved)}" target="_blank" rel="noopener" class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--accent-blue); padding:4px 8px;"><i class="fas fa-external-link-alt"></i></a>` : '';
+                    uiLink = `<div style="display:flex; gap:5px;"><input type="text" class="topic-link-input" placeholder="Colar link do caderno" value="${escapeHTML(linkSaved)}" ${dadosTopico} onchange="saveEditalLink(editalAtivoGlobal, this.dataset.mat, this.dataset.top, this.value)">${btnAcessar}</div>`;
                 }
 
                 htmlTopicos += `
                     <div class="edital-topic-item">
                         <label style="display:flex; align-items:center; gap:10px; flex:1; cursor:pointer;">
-                            <input type="checkbox" class="topic-checkbox" onchange="toggleEditalTopic('${nomeConcurso}', '${matName}', '${top.replace(/'/g, "\\'")}', this.checked)" ${isChecked ? 'checked' : ''}>
-                            <span style="color: ${isChecked ? 'var(--accent-green)' : 'var(--text-color)'}; text-decoration: ${isChecked ? 'line-through' : 'none'};">${top}</span>
+                            <input type="checkbox" class="topic-checkbox" ${dadosTopico} onchange="toggleEditalTopic(editalAtivoGlobal, this.dataset.mat, this.dataset.top, this.checked)" ${isChecked ? 'checked' : ''}>
+                            <span style="color: ${isChecked ? 'var(--accent-green)' : 'var(--text-color)'}; text-decoration: ${isChecked ? 'line-through' : 'none'};">${escapeHTML(top)}</span>
                             ${!isChecked && andamento[matName + '||' + top] ? `<span class="badge-andamento" title="Último lançamento deste assunto">Fase ${escapeHTML(andamento[matName + '||' + top])}</span>` : ''}
                         </label>
                         <button type="button" class="btn-card-edital" title="Criar flashcard deste assunto" data-mat="${escapeHTML(matName)}" data-top="${escapeHTML(top)}" onclick="abrirNovoFlashcardDoBotao(this)"><i class="fas fa-clone"></i></button>
@@ -5575,8 +6101,8 @@ Gostaria que fizesse:
                 <div class="edital-subject">
                     <div class="edital-subject-header" onclick="toggleAccordion('edital-acc-${idx}')">
                         <div style="flex:1;">
-                            <div style="font-size:10px; color:var(--accent-blue); text-transform:uppercase; margin-bottom:4px;">${infoMat.bloco}</div>
-                            <strong style="color:var(--text-color);">${matName}</strong>
+                            <div style="font-size:10px; color:var(--accent-blue); text-transform:uppercase; margin-bottom:4px;">${escapeHTML(infoMat.bloco)}</div>
+                            <strong style="color:var(--text-color);">${escapeHTML(matName)}</strong>
                         </div>
                         <div class="edital-progress-bg">
                             <div class="edital-progress-fill" style="width:${pctMat}%;"></div>

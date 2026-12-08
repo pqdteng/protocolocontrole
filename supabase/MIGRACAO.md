@@ -206,3 +206,9 @@ Como cadastrar a partir de agora:
 1. SQL Editor: rode fase8_desenhos.sql. Deve terminar com **DESENHOS OK** (pasta_desenhos = 1, regras = 4).
 2. Rode teste_desenhos.sql. Deve terminar com **DESENHOS TESTES OK** (tudo é desfeito).
 3. Depois publique a versão nova do site. Antes do SQL, o botão de desenhar aparece, mas salvar o desenho dá erro.
+
+## Fase 9: Editais montados pelos alunos (v29-104)
+
+1. SQL Editor: rode fase9_editais_alunos.sql. Deve terminar com **EDITAIS DOS ALUNOS OK** (tabelas = 2).
+2. Rode teste_editais_alunos.sql. Deve terminar com **EDITAIS DOS ALUNOS TESTES OK** (tudo é desfeito).
+3. Depois publique a versão nova do site. Sem o SQL, a seção "Meus editais" fica vazia e salvar dá erro; o resto da plataforma funciona.
