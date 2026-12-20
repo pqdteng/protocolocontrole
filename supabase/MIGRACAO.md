@@ -230,3 +230,11 @@ Pasta privada `imagens-cards`: 200 KB por imagem, 4 por card, 300 por aluno (at�
 Quem tem validade vazia ou futura é premium. Validade vencida = plano grátis (a conta não é mais bloqueada).
 Para dar premium a alguém: em `perfis`, mudar `expira_em` para a data final. Limite de cards do grátis: função `limite_cards_gratis()`.
 Se a fase 8 ou a fase 10 for rodada de novo, rodar a fase 11 em seguida (as três definem regras das pastas de imagens).
+
+## Fase 12: Mural dos alunos (v29-111)
+
+1. Rodar primeiro `teste_mural.sql`: é um ensaio completo, que aplica a mudança, confere e desfaz tudo. Esperado: `MURAL TESTES OK`.
+2. Rodar `fase12_mural.sql`. Esperado: `MURAL OK`, com 5 tabelas.
+3. Só depois publicar o `index.html` da v29-111.
+
+Limites por aluno: 5 publicações e 40 comentários por dia. Com 3 denúncias, a publicação some até a equipe revisar.

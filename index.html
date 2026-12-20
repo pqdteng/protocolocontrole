@@ -1318,6 +1318,48 @@
         }
     </style>
 	    <style>
+        /* Mural dos alunos (v29-111) */
+        .mu { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+        .mu-caixa { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+        .mu-caixa.fixado { border-color: var(--accent-gold); }
+        .mu-caixa.oculto { border-style: dashed; border-color: var(--accent-red); }
+        .mu-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .mu-topo h3 { margin: 0; font-size: 1.4em; color: var(--accent-blue); }
+        .mu-regras { font-size: 13px; color: var(--text-color); margin: 10px 0 0; }
+        .mu-regras summary { cursor: pointer; color: var(--accent-blue); font-weight: 600; }
+        .mu-regras ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.6; }
+        .mu textarea { width: 100%; box-sizing: border-box; background: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-color); border-radius: 8px; padding: 11px 12px; font-size: 16px; line-height: 1.5; resize: vertical; }
+        .mu-linha { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+        .mu-conta { margin-left: auto; font-size: 12px; color: var(--text-color); opacity: 0.75; }
+        .mu-filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+        .mu-filtro { background: transparent; border: 1px solid var(--border-color); color: var(--text-color); border-radius: 18px; padding: 8px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .mu-filtro.ativo { border-color: var(--accent-blue); color: var(--accent-blue); background: rgba(88, 166, 255, 0.12); }
+        .mu-autor { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; min-width: 0; }
+        .mu-autor b { font-size: 15px; overflow-wrap: anywhere; }
+        .mu-autor small { display: block; font-size: 12.5px; opacity: 0.75; }
+        .mu-foto { width: 40px; height: 40px; font-size: 15px; }
+        .mu-foto.p { width: 28px; height: 28px; font-size: 11px; }
+        .mu-selo { font-size: 11px; font-weight: 700; border-radius: 10px; padding: 2px 8px; margin-left: 6px; background: rgba(242, 201, 76, 0.16); color: var(--accent-gold); white-space: nowrap; }
+        .mu-selo.ruim { background: rgba(218, 54, 51, 0.16); color: #F47067; }
+        body.light-mode .mu-selo { color: #80590A; }
+        body.light-mode .mu-selo.ruim { color: #A40E26; }
+        body.light-mode .mu-topo h3, body.light-mode .mu-regras summary, body.light-mode .mu-filtro.ativo { color: #0969DA; }
+        .mu-texto { margin: 0 0 12px; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .mu-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+        .mu-nums div { background: var(--hover-bg); border-radius: 8px; padding: 9px 11px; font-size: 13px; }
+        .mu-nums strong { display: block; font-size: 19px; }
+        .mu-acoes { display: flex; gap: 4px; flex-wrap: wrap; border-top: 1px solid var(--border-color); padding-top: 8px; }
+        .mu-ac { background: transparent; border: 0; color: var(--text-color); font-size: 14px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+        .mu-ac:hover { background: var(--hover-bg); }
+        .mu-ac.sim { color: var(--accent-orange); font-weight: 700; }
+        body.light-mode .mu-ac.sim { color: #9A4A00; }
+        .mu-ac.dir { margin-left: auto; }
+        .mu-coments { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        .mu-com { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+        .mu-com > div:last-child { background: var(--hover-bg); border-radius: 10px; padding: 8px 12px; min-width: 0; flex: 1; font-size: 14px; }
+        .mu-com .mu-texto { font-size: 14px; margin: 3px 0 2px; }
+        .mu-com .mu-ac { font-size: 12.5px; padding: 5px 8px 5px 0; }
+        .mu-vazio { text-align: center; padding: 26px 16px; line-height: 1.6; }
         /* Planos (v29-109): a coroa marca o que é do Premium, só para quem está no plano grátis */
         /* Planos ocultos (v29-110): só aparecem com body.planos-visiveis, ver PLANOS_PARA_TODOS */
         body:not(.planos-visiveis) .info-planos { display: none !important; }
@@ -1476,7 +1518,7 @@
                     <div class="ini-item"><b>Flashcards com imagem<span class="so-esgotado"> (Premium)</span></b><p>Anote ao lado da questão, cole diagramas e revise no intervalo certo.</p></div>
                     <div class="ini-item"><b>Cronograma da semana</b><p>Metas por dia, com o assunto escolhido por você ou pelo GPS.</p></div>
                     <div class="ini-item"><b>Relatórios e calendário de estudo</b><p>Veja onde você acerta, onde erra e quanto tempo dedicou a cada matéria.</p></div>
-                    <div class="ini-item"><b>Ranking dos alunos</b><p>Acompanhe o seu ritmo ao lado de quem também está na preparação.</p></div>
+                    <div class="ini-item"><b>Mural e ranking dos alunos</b><p>Poste o seu dia, troque dicas e acompanhe quem também está na preparação.</p></div>
                 </div>
             </div></section>
             <section class="ini-bloco ini-fim"><div class="ini-faixa">
@@ -1488,7 +1530,6 @@
         </main>
         <footer class="ini-faixa ini-rodape">
             <span>© 2026 Protocolo Controle, por Fernando Vale (PqdtEng)</span>
-            <a href="https://t.me/protocolocontrole" target="_blank" rel="noopener">Comunidade no Telegram</a>
         </footer>
     </div>
 
@@ -1576,13 +1617,13 @@
                 <button class="nav-item" onclick="openConfigModal(this); toggleMobileMenu();"><i class="fas fa-sync-alt"></i> Meu ciclo</button>
                 <button class="nav-item" onclick="switchView('cronograma-view', this); toggleMobileMenu();"><i class="fas fa-calendar-week"></i> Cronograma Semanal <span id="cro-badge-nav" class="cro-badge-nav"></span></button>
                 <button class="nav-item" onclick="switchView('flashcards-view', this); toggleMobileMenu();"><i class="fas fa-clone"></i> Flashcards <span id="fc-badge-nav" class="fc-badge-nav"></span></button>
+                <div class="nav-grupo">Comunidade e notícias</div>
+                <button class="nav-item" onclick="switchView('mural-view', this); toggleMobileMenu();"><i class="fas fa-comments"></i> Mural <span id="mu-badge-nav" class="fc-badge-nav"></span></button>
+                <button class="nav-item" onclick="switchView('radar-view', this); toggleMobileMenu();"><i class="fas fa-satellite-dish"></i> Radar de Editais</button>
                 <div class="nav-grupo">Minha evolução</div>
                 <button class="nav-item" onclick="switchView('relatorio-view', this); toggleMobileMenu();"><i class="fas fa-list-alt"></i> Relatórios Gerais</button>
                 <button class="nav-item" onclick="switchView('heatmap-view', this); toggleMobileMenu();"><i class="fas fa-fire-alt"></i> Calendário de estudo</button>
                 <button class="nav-item" onclick="switchView('ranking-view', this); toggleMobileMenu();"><i class="fas fa-trophy"></i> Ranking</button>
-                <div class="nav-grupo">Comunidade e notícias</div>
-                <button class="nav-item" onclick="switchView('radar-view', this); toggleMobileMenu();"><i class="fas fa-satellite-dish"></i> Radar de Editais</button>
-                <button class="nav-item" onclick="window.open('https://t.me/protocolocontrole', '_blank'); toggleMobileMenu();"><i class="fab fa-telegram-plane"></i> Grupo do Telegram</button>
                 <div class="nav-grupo">Conta e ajuda</div>
                 <button class="nav-item" onclick="openProfileModal(); toggleMobileMenu();"><i class="fas fa-user-circle"></i> Ficha do Aluno</button>
                 <button class="nav-item info-planos" onclick="abrirPlanos(); toggleMobileMenu();"><i class="fas fa-crown"></i> Planos</button>
@@ -2140,6 +2181,46 @@
                         <div class="bib-aviso"><i class="fas fa-exclamation-triangle"></i> Assuntos com o mesmo nome em matérias diferentes. Junte só quando for <b>a mesma matéria escrita de outro jeito</b> (ex.: "Dir. Administrativo" e "Direito Administrativo"). Nomes genéricos como "Princípios" costumam ser de matérias diferentes: nesses casos, não junte. O texto dos editais não muda, então o progresso dos alunos fica intacto.</div>
                         <div id="bib-dup-lista"></div>
                     </div>
+                </div>
+            </div>
+            <div id="view-mural-view" class="app-view">
+                <div class="mu">
+                    <div class="mu-caixa">
+                        <div class="mu-topo">
+                            <h3><i class="fas fa-comments"></i> Mural</h3>
+                            <button type="button" class="btn ea-btn" onclick="carregarMural()"><i class="fas fa-sync-alt"></i> Atualizar</button>
+                        </div>
+                        <div id="mu-escrever">
+                            <div id="mu-meu-dia" style="display:none; margin-top:14px;"></div>
+                            <label for="mu-texto" id="mu-rotulo" style="display:block; margin:14px 0 6px; font-size:14px; font-weight:600;">Escreva para a turma</label>
+                            <textarea id="mu-texto" rows="3" maxlength="1000" placeholder="Conte como foi o estudo, peça uma dica ou ajude alguém" oninput="contarTextoMural()"></textarea>
+                            <div class="mu-linha">
+                                <button type="button" class="btn" id="mu-publicar" style="background:var(--accent-green); color:#fff; padding:10px 16px; font-size:14px;" onclick="publicarMural()">Publicar</button>
+                                <button type="button" class="btn ea-btn" id="mu-btn-dia" style="padding:10px 14px; font-size:14px;" onclick="prepararMeuDia()"><i class="fas fa-chart-bar"></i> Postar meu dia</button>
+                                <label id="mu-aviso-linha" style="display:none; font-size:14px;"><input type="checkbox" id="mu-aviso"> Aviso fixado no topo</label>
+                                <span class="mu-conta" id="mu-conta">0/1000</span>
+                            </div>
+                        </div>
+                        <p id="mu-bloqueado" class="mu-regras" style="display:none;">A sua conta está sem permissão para publicar no Mural. Você ainda pode ler.</p>
+                        <details class="mu-regras">
+                            <summary>Regras do Mural</summary>
+                            <ul>
+                                <li>Trate todo mundo com respeito. Ofensa, assédio e preconceito resultam em bloqueio.</li>
+                                <li>Não divulgue telefone, endereço, documentos nem dados de outras pessoas.</li>
+                                <li>Nada de propaganda, venda, pedido de dinheiro ou material pirata.</li>
+                                <li>Viu algo errado? Use <b>Denunciar</b>. A equipe revisa.</li>
+                            </ul>
+                        </details>
+                    </div>
+                    <div class="mu-filtros" id="mu-filtros">
+                        <button type="button" class="mu-filtro ativo" data-f="tudo" onclick="filtrarMural('tudo')">Tudo</button>
+                        <button type="button" class="mu-filtro" data-f="dia" onclick="filtrarMural('dia')">Dia a dia</button>
+                        <button type="button" class="mu-filtro" data-f="conversa" onclick="filtrarMural('conversa')">Conversas</button>
+                        <button type="button" class="mu-filtro" data-f="aviso" onclick="filtrarMural('aviso')">Avisos</button>
+                        <button type="button" class="mu-filtro" data-f="denuncias" id="mu-f-denuncias" style="display:none;" onclick="filtrarMural('denuncias')">Denúncias</button>
+                    </div>
+                    <div id="mu-lista" style="display:grid; grid-template-columns:minmax(0, 1fr); gap:14px;"></div>
+                    <button type="button" class="btn ea-btn" id="mu-mais" style="display:none; padding:12px; font-size:14px;" onclick="carregarMural(true)">Ver publicações mais antigas</button>
                 </div>
             </div>
             <div id="view-radar-view" class="app-view">
@@ -2711,6 +2792,21 @@
               </details>
 
               <details>
+                <summary>💬 Mural dos alunos</summary>
+                <div class="met-corpo">
+                  <p>O Mural é o espaço da turma: cada um conta como foi o estudo, pede uma dica e apoia quem também está na preparação. Fica no menu, em <b>Mural</b>.</p>
+                  <ul>
+                    <li><b>Postar meu dia</b>: a plataforma preenche as questões, o acerto e o tempo de hoje. Escreva algo se quiser e toque em <b>Publicar meu dia</b>. Estudou mais depois? Poste de novo e os números são atualizados.</li>
+                    <li><b>Conversas</b>: escreva no campo de texto e toque em <b>Publicar</b>. São até 5 publicações por dia.</li>
+                    <li><b>Apoiar e comentar</b>: os botões ficam embaixo de cada publicação.</li>
+                    <li><b>Avisos</b>: novidades da equipe, fixadas no topo.</li>
+                    <li><b>Privacidade</b>: os outros veem só o seu apelido e a sua foto, nunca o e-mail. Nada é publicado sem você confirmar, e dá para excluir quando quiser.</li>
+                    <li><b>Denunciar</b>: use se vir ofensa, propaganda ou dados pessoais. A equipe revisa.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
                 <summary>📊 Outras áreas da plataforma</summary>
                 <div class="met-corpo">
                   <ul>
@@ -2724,7 +2820,7 @@
                 </div>
               </details>
 
-              <div class="met-alerta">📘 Quer entender as 4 fases a fundo? Abra <a href="#" style="color:var(--accent-blue); font-weight:600;" onclick="event.preventDefault(); document.getElementById('platformTutorialModal').style.display='none'; document.getElementById('tutorialModal').style.display='block';">Metodologias de Estudo</a>. Dúvidas? Fale com a gente no <a href="https://t.me/protocolocontrole" target="_blank" rel="noopener" style="color:var(--accent-blue); font-weight:600;">grupo do Telegram</a>.</div>
+              <div class="met-alerta">📘 Quer entender as 4 fases a fundo? Abra <a href="#" style="color:var(--accent-blue); font-weight:600;" onclick="event.preventDefault(); document.getElementById('platformTutorialModal').style.display='none'; document.getElementById('tutorialModal').style.display='block';">Metodologias de Estudo</a>. Dúvidas? Pergunte no <a href="#" style="color:var(--accent-blue); font-weight:600;" onclick="event.preventDefault(); document.getElementById('platformTutorialModal').style.display='none'; switchView('mural-view', document.querySelector('.nav-item[onclick*=mural-view]'));">Mural</a>.</div>
             </div>
 
             <button class="btn" style="background:var(--accent-blue); width:100%; margin-top:10px;" onclick="document.getElementById('platformTutorialModal').style.display='none'">ENTENDIDO, VAMOS ESTUDAR!</button>
@@ -3337,6 +3433,7 @@ Gostaria que fizesse:
                 case 'edital_aluno_excluir': return rpc('excluir_edital_aluno', { p_id: Number(p.id) });
                 case 'edital_aluno_denunciar': return rpc('denunciar_edital_aluno', { p_id: Number(p.id), p_motivo: String(p.motivo || '') });
                 case 'edital_aluno_ocultar': return rpc('ocultar_edital_aluno', { p_id: Number(p.id), p_oculto: !!p.oculto });
+                case 'mural': return /^mural_[a-z_]+$/.test(p.funcao) ? rpc(p.funcao, p.args || {}) : { status: 'erro', mensagem: "Ação desconhecida." };
                 case 'edital_aluno_promover': return rpc('promover_edital_aluno', { p_id: Number(p.id), p_nome: String(p.nome || '') });
                 default: return { status: 'erro', mensagem: "Ação desconhecida." };
             }
@@ -3597,6 +3694,7 @@ Gostaria que fizesse:
         if(viewId === 'radar-view' && feedNoticiasGlobal.length === 0) carregarRadarRSS();
         if(viewId === 'edital-view') atualizarSelectEditaisDisponiveis();
         if(viewId === 'ranking-view') switchLeaderboard(currentRankingTab);
+        if(viewId === 'mural-view') carregarMural();
         if(viewId === 'biblioteca-view') recarregarBiblioteca();
         if(viewId === 'cronograma-view') { renderizarCronograma(); carregarCronograma(); }
         if(viewId === 'flashcards-view') { atualizarBadgesFlashcards(); if (flashcardsGlobal) renderizarListaFlashcards(); carregarFlashcards(); }
@@ -4116,6 +4214,7 @@ Gostaria que fizesse:
             if (editalAtivoGlobal) renderizarEdital(editalAtivoGlobal);
             atualizarCampoTopico();
             verificarEscudosAutomatico();
+            if (!muralConferidoEm) carregarNovidadesMural();
 
         } catch (err) {
             clearTimeout(timeoutId);
@@ -4905,7 +5004,7 @@ Gostaria que fizesse:
         setSafeText('pl-seu-gratis', planoGratis ? 'Seu plano atual' : '');
         setSafeText('pl-seu-premium', planoGratis ? '' : (globalExpiration === 'Vitalício' ? 'Seu plano atual, sem data para acabar' : 'Seu plano atual, até ' + globalExpiration));
         setSafeText('pl-rodape', planoGratis
-            ? (planoVenceu ? `O seu Premium terminou em ${planoVenceu}. Tudo o que você criou continua guardado e aberto para consulta. ` : '') + 'A assinatura do Premium ainda não está à venda. Quando abrir, o aviso sai no grupo do Telegram.'
+            ? (planoVenceu ? `O seu Premium terminou em ${planoVenceu}. Tudo o que você criou continua guardado e aberto para consulta. ` : '') + 'A assinatura do Premium ainda não está à venda. Quando abrir, o aviso sai no Mural.'
             : 'Você já tem todos os recursos. Se o período acabar, nada do que você criou é apagado: a conta continua no plano grátis.');
         let j = document.getElementById('planosModal');
         if (j.parentElement !== document.body || j.nextElementSibling) document.body.appendChild(j); // por cima da janela que estiver aberta
@@ -10029,6 +10128,271 @@ Gostaria que fizesse:
         }
         return pat;
     }
+
+    // ===== MURAL DOS ALUNOS (v29-111, fase12_mural.sql) =====
+    // Todo texto de aluno passa por escapeHTML. Os botões recebem só números (id), nunca texto.
+    let mural = { filtro: 'tudo', posts: [], fixados: [], comentarios: {}, fotos: {}, admin: false, mais: false, modoDia: false, pedido: 0, den: 0, bloqueados: [] };
+    let muralConferidoEm = 0;
+
+    function tempoMural(ms) {
+        let min = Math.floor((Date.now() - Number(ms)) / 60000);
+        if (min < 1) return 'agora';
+        if (min < 60) return `há ${min} min`;
+        if (min < 1440) return `há ${Math.floor(min / 60)} h`;
+        if (min < 10080) return `há ${Math.floor(min / 1440)} d`;
+        return new Date(Number(ms)).toLocaleDateString('pt-BR');
+    }
+    function horasMural(min) {
+        min = Number(min) || 0;
+        return min < 60 ? `${min} min` : `${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}`;
+    }
+    function fotoMural(nick, pequena) {
+        let src = avatarSeguro(mural.fotos[nick]);
+        let dentro = src ? `<img src="${src}" alt="">` : `<span>${escapeHTML(String(nick || 'A').trim().charAt(0).toUpperCase())}</span>`;
+        return `<div class="user-avatar-circle mu-foto${pequena ? ' p' : ''}">${dentro}</div>`;
+    }
+    function numerosMural(q, a, min) {
+        return `<div class="mu-nums"><div><strong>${Number(q) || 0}</strong>questões</div><div><strong>${Number(q) > 0 ? Math.round(a / q * 100) + '%' : '--'}</strong>de acerto</div><div><strong>${horasMural(min)}</strong>de estudo</div></div>`;
+    }
+    function erroMural(r, padrao) { mostrarToastTatico(escapeHTML((r && r.mensagem) || padrao || 'Não foi possível concluir. Tente de novo.'), "var(--accent-red)"); }
+    async function pedirMural(funcao, args) {
+        try { return await enviarAcao({ acao: 'mural', funcao: funcao, args: args || {} }); }
+        catch (e) { return { status: 'erro', mensagem: 'Sem conexão com o servidor. Tente de novo.' }; }
+    }
+    function postMural(id) { return mural.fixados.concat(mural.posts).find(p => p.id === id); }
+
+    function filtrarMural(f) {
+        mural.filtro = f;
+        document.querySelectorAll('.mu-filtro').forEach(b => b.classList.toggle('ativo', b.dataset.f === f));
+        carregarMural();
+    }
+
+    async function carregarMural(maisAntigas) {
+        let lista = document.getElementById('mu-lista');
+        let pedido = ++mural.pedido; // só vale a resposta do último clique
+        if (mural.filtro === 'denuncias') return carregarDenunciasMural(pedido);
+        if (!maisAntigas && !mural.posts.length) lista.innerHTML = '<div class="mu-caixa mu-vazio"><i class="fas fa-spinner fa-spin"></i> Carregando o Mural...</div>';
+        let antes = maisAntigas && mural.posts.length ? mural.posts[mural.posts.length - 1].id : null;
+        let r = await pedirMural('mural_feed', { p_filtro: mural.filtro, p_antes: antes });
+        if (pedido !== mural.pedido) return;
+        if (!r || r.status !== 'sucesso') {
+            if (maisAntigas || mural.posts.length) return erroMural(r);
+            lista.innerHTML = '<div class="mu-caixa mu-vazio">O Mural não carregou. Toque em <b>Atualizar</b> para tentar de novo.</div>';
+            return;
+        }
+        mural.admin = !!r.admin;
+        mural.mais = !!r.mais;
+        if (antes) mural.posts = mural.posts.concat(r.posts);
+        else { mural.posts = r.posts; mural.fixados = r.fixados; mural.comentarios = {}; }
+        document.getElementById('mu-escrever').style.display = r.bloqueado ? 'none' : 'block';
+        document.getElementById('mu-bloqueado').style.display = r.bloqueado ? 'block' : 'none';
+        document.getElementById('mu-aviso-linha').style.display = r.admin ? 'inline-block' : 'none';
+        document.getElementById('mu-f-denuncias').style.display = r.admin ? 'inline-block' : 'none';
+        if (mural.filtro === 'tudo' && !antes) {
+            let ultimo = Math.max(0, ...r.posts.concat(r.fixados).map(p => p.id));
+            localStorage.setItem('pqdtMuralVisto', String(ultimo));
+            atualizarBadgeMural(0, mural.den);
+        }
+        renderMural();
+        buscarFotosMural(r.posts.concat(r.fixados).map(p => p.autor));
+    }
+
+    async function buscarFotosMural(nicks) {
+        nicks.forEach(n => { if (!(n in mural.fotos) && globalAvatares[n]) mural.fotos[n] = globalAvatares[n]; });
+        if (globalAvatar) mural.fotos[globalNickname] = globalAvatar;
+        let faltam = [...new Set(nicks)].filter(n => !(n in mural.fotos)).slice(0, 30);
+        if (faltam.length) {
+            let r = await pedirMural('mural_fotos', { p_nicks: faltam });
+            if (!r || r.status !== 'sucesso') return;
+            faltam.forEach(n => { mural.fotos[n] = r.fotos[n] || ''; });
+        }
+        document.querySelectorAll('#mu-lista [data-nick]').forEach(el => { el.innerHTML = fotoMural(el.dataset.nick, el.dataset.p === '1'); });
+    }
+
+    function classePostMural(p) { return 'mu-caixa' + (p.fixado ? ' fixado' : '') + (p.oculto ? ' oculto' : ''); }
+    function renderMural() {
+        let todos = mural.fixados.concat(mural.posts);
+        document.getElementById('mu-lista').innerHTML = todos.length
+            ? todos.map(p => `<article class="${classePostMural(p)}" id="mu-p-${Number(p.id)}">${htmlPostMural(p)}</article>`).join('')
+            : `<div class="mu-caixa mu-vazio">${mural.filtro === 'aviso' ? 'Nenhum aviso por enquanto.' : 'Ainda não há publicações aqui. Que tal começar contando como foi o seu dia?'}</div>`;
+        document.getElementById('mu-mais').style.display = mural.mais ? 'block' : 'none';
+    }
+    function atualizarPostMural(id) { // redesenha só uma publicação e guarda o comentário que estava sendo escrito
+        let p = postMural(id), el = document.getElementById('mu-p-' + id);
+        if (!p || !el) return;
+        let campo = el.querySelector('textarea'), rascunho = campo ? campo.value : '';
+        el.className = classePostMural(p);
+        el.innerHTML = htmlPostMural(p);
+        campo = el.querySelector('textarea');
+        if (campo) campo.value = rascunho;
+    }
+
+    function seloMural(x) {
+        return (x.equipe ? '<span class="mu-selo">Equipe</span>' : '') + (x.oculto ? '<span class="mu-selo ruim">Oculto pela moderação</span>' : '');
+    }
+    function contagemMural(n, um, varios) { n = Number(n) || 0; return n + ' ' + (n === 1 ? um : varios); }
+    function botaoMuralEquipe(alvo, id, acao, texto) { return `<button type="button" class="mu-ac" onclick="moderarMural('${alvo}', ${Number(id)}, '${acao}')">${texto}</button>`; }
+    function botoesEquipeMural(alvo, x) {
+        let h = '';
+        if (alvo === 'post' && x.tipo === 'aviso') h += botaoMuralEquipe(alvo, x.id, x.fixado ? 'desafixar' : 'fixar', x.fixado ? 'Desafixar' : 'Fixar');
+        if (!x.meu) h += botaoMuralEquipe(alvo, x.id, x.oculto ? 'mostrar' : 'ocultar', x.oculto ? 'Mostrar' : 'Ocultar') + (x.equipe ? '' : botaoMuralEquipe(alvo, x.id, 'bloquear', 'Bloquear aluno'));
+        return h;
+    }
+    function htmlPostMural(p) {
+        let id = Number(p.id), coms = mural.comentarios[id];
+        let rotulo = p.tipo === 'dia' ? `Dia de estudo ${escapeHTML(p.dia)}` : p.tipo === 'aviso' ? (p.fixado ? 'Aviso fixado' : 'Aviso') : 'Conversa';
+        let acoes = `<button type="button" class="mu-ac${p.apoiei ? ' sim' : ''}" aria-pressed="${!!p.apoiei}" onclick="apoiarMural(${id})"><i class="fas fa-fire"></i> ${contagemMural(p.apoios, 'apoio', 'apoios')}</button>
+            <button type="button" class="mu-ac" aria-expanded="${!!coms}" onclick="abrirComentariosMural(${id})"><i class="fas fa-comment"></i> ${contagemMural(p.comentarios, 'comentário', 'comentários')}</button>`;
+        if (p.meu) acoes += `<button type="button" class="mu-ac dir" onclick="excluirMural('post', ${id})"><i class="fas fa-trash"></i> Excluir</button>`;
+        else if (!mural.admin) acoes += `<button type="button" class="mu-ac dir" onclick="denunciarMural('post', ${id})"><i class="fas fa-flag"></i> Denunciar</button>`;
+        if (mural.admin) acoes += botoesEquipeMural('post', p);
+        return `<div class="mu-autor"><div data-nick="${escapeHTML(p.autor)}">${fotoMural(p.autor)}</div><div style="min-width:0;"><b>${escapeHTML(p.autor)}</b>${seloMural(p)}<small>${rotulo}, ${tempoMural(p.em)}</small></div></div>
+            ${p.texto ? `<p class="mu-texto">${escapeHTML(p.texto)}</p>` : ''}
+            ${p.tipo === 'dia' ? numerosMural(p.questoes, p.acertos, p.minutos) : ''}
+            <div class="mu-acoes">${acoes}</div>
+            ${coms ? htmlComentariosMural(p, coms) : ''}`;
+    }
+    function htmlComentariosMural(p, coms) {
+        let id = Number(p.id);
+        let linhas = coms.map(c => {
+            let cid = Number(c.id);
+            let ac = c.meu ? `<button type="button" class="mu-ac" onclick="excluirMural('comentario', ${cid}, ${id})">Excluir</button>`
+                : mural.admin ? botoesEquipeMural('comentario', c)
+                : `<button type="button" class="mu-ac" onclick="denunciarMural('comentario', ${cid})">Denunciar</button>`;
+            return `<div class="mu-com"><div data-nick="${escapeHTML(c.autor)}" data-p="1">${fotoMural(c.autor, true)}</div><div><b>${escapeHTML(c.autor)}</b>${seloMural(c)} <small style="opacity:0.75;">${tempoMural(c.em)}</small><p class="mu-texto">${escapeHTML(c.texto)}</p>${ac}</div></div>`;
+        }).join('');
+        let podeEscrever = !p.oculto && document.getElementById('mu-escrever').style.display !== 'none';
+        return `<div class="mu-coments">${linhas || '<div style="font-size:14px; opacity:0.8;">Nenhum comentário ainda.</div>'}
+            ${podeEscrever ? `<div><textarea rows="2" maxlength="500" id="mu-c-${id}" aria-label="Escrever comentário" placeholder="Escreva um comentário"></textarea>
+            <button type="button" class="btn ea-btn" style="margin-top:6px; padding:9px 14px; font-size:14px;" onclick="comentarMural(${id}, this)">Comentar</button></div>` : ''}</div>`;
+    }
+
+    // ---- escrever
+    function contarTextoMural() { setSafeText('mu-conta', document.getElementById('mu-texto').value.length + '/1000'); }
+    function prepararMeuDia() {
+        let d = dadosDoDiaParaCompartilhar(), box = document.getElementById('mu-meu-dia');
+        if (!mural.modoDia && !d.q && !d.mins) return mostrarToastTatico('Registre um estudo de hoje para poder postar o seu dia.', "var(--accent-orange)");
+        mural.modoDia = !mural.modoDia;
+        box.style.display = mural.modoDia ? 'block' : 'none';
+        box.innerHTML = mural.modoDia ? numerosMural(d.q, d.a, d.mins) : '';
+        setSafeText('mu-rotulo', mural.modoDia ? 'Quer contar mais alguma coisa? (opcional)' : 'Escreva para a turma');
+        setSafeText('mu-publicar', mural.modoDia ? 'Publicar meu dia' : 'Publicar');
+        document.getElementById('mu-btn-dia').innerHTML = mural.modoDia ? 'Cancelar' : '<i class="fas fa-chart-bar"></i> Postar meu dia';
+    }
+    async function publicarMural() {
+        let campo = document.getElementById('mu-texto'), btn = document.getElementById('mu-publicar'), aviso = document.getElementById('mu-aviso');
+        let tipo = mural.modoDia ? 'dia' : (mural.admin && aviso.checked ? 'aviso' : 'conversa');
+        if (tipo !== 'dia' && campo.value.trim().length < 2) { campo.focus(); return mostrarToastTatico('Escreva algo antes de publicar.', "var(--accent-orange)"); }
+        btn.disabled = true;
+        let r = await pedirMural('mural_publicar', { p_tipo: tipo, p_texto: campo.value });
+        btn.disabled = false;
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        campo.value = ''; contarTextoMural(); aviso.checked = false;
+        if (mural.modoDia) prepararMeuDia();
+        mostrarToastTatico(r.atualizado ? 'O seu dia foi atualizado no Mural.' : 'Publicado no Mural.', "var(--accent-green)");
+        filtrarMural('tudo');
+    }
+
+    // ---- apoiar e comentar
+    async function apoiarMural(id) {
+        let p = postMural(id);
+        if (!p || p.ocupado) return;
+        p.ocupado = true;
+        let r = await pedirMural('mural_apoiar', { p_id: id });
+        p.ocupado = false;
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        p.apoiei = r.apoiei; p.apoios = r.apoios;
+        atualizarPostMural(id);
+    }
+    async function abrirComentariosMural(id) {
+        if (mural.comentarios[id]) { delete mural.comentarios[id]; return atualizarPostMural(id); }
+        let r = await pedirMural('mural_comentarios_do_post', { p_id: id });
+        let p = postMural(id);
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        if (!p) return;
+        mural.comentarios[id] = r.comentarios;
+        atualizarPostMural(id);
+        buscarFotosMural(r.comentarios.map(c => c.autor));
+    }
+    async function comentarMural(id, btn) {
+        let campo = document.getElementById('mu-c-' + id), p = postMural(id);
+        if (!campo.value.trim()) return campo.focus();
+        btn.disabled = true;
+        let r = await pedirMural('mural_comentar', { p_id: id, p_texto: campo.value });
+        btn.disabled = false;
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        (mural.comentarios[id] = mural.comentarios[id] || []).push(r.comentario);
+        p.comentarios = Number(p.comentarios) + 1;
+        campo.value = '';
+        atualizarPostMural(id);
+    }
+
+    // ---- excluir, denunciar, moderar
+    async function excluirMural(alvo, id, postId) {
+        if (!confirm(alvo === 'post' ? 'Excluir esta publicação e os comentários dela? Não dá para desfazer.' : 'Excluir este comentário? Não dá para desfazer.')) return;
+        let r = await pedirMural('mural_excluir', { p_alvo: alvo, p_id: id });
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        let p = postMural(postId);
+        if (alvo === 'comentario' && p && mural.comentarios[postId]) {
+            mural.comentarios[postId] = mural.comentarios[postId].filter(c => c.id !== id);
+            p.comentarios = Math.max(0, p.comentarios - 1);
+            return atualizarPostMural(postId);
+        }
+        carregarMural();
+    }
+    async function denunciarMural(alvo, id) {
+        let motivo = prompt('Conte rapidamente o problema (ofensa, propaganda, dados pessoais...):');
+        if (motivo === null) return;
+        let r = await pedirMural('mural_denunciar', { p_alvo: alvo, p_id: id, p_motivo: motivo.slice(0, 300) });
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        mostrarToastTatico('Denúncia enviada. Obrigado!', "var(--accent-orange)");
+    }
+    async function moderarMural(alvo, id, acao) {
+        if (acao === 'bloquear' && !confirm('Bloquear este aluno no Mural? Ele continua usando a plataforma e lendo o Mural, mas não publica nem comenta.')) return;
+        let r = await pedirMural('mural_moderar', { p_alvo: alvo, p_id: id, p_acao: acao });
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        mostrarToastTatico({ ocultar: 'Ocultado.', mostrar: 'Visível para todos.', bloquear: 'Aluno bloqueado no Mural.', fixar: 'Aviso fixado.', desafixar: 'Aviso desafixado.' }[acao], "var(--accent-green)");
+        carregarMural();
+        carregarNovidadesMural();
+    }
+    async function carregarDenunciasMural(pedido) {
+        document.getElementById('mu-mais').style.display = 'none';
+        let r = await pedirMural('mural_moderacao');
+        if (pedido !== mural.pedido) return;
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        mural.posts = []; mural.fixados = []; mural.bloqueados = r.bloqueados;
+        let itens = r.itens.map(i => {
+            let alvo = i.alvo === 'post' ? 'post' : 'comentario';
+            return `<article class="${classePostMural(i)}"><div class="mu-autor"><div style="min-width:0;"><b>${escapeHTML(i.autor)}</b>${seloMural(i)}<small>${alvo === 'post' ? 'Publicação' : 'Comentário'}, ${contagemMural(i.total, 'denúncia', 'denúncias')}</small></div></div>
+                <p class="mu-texto">${escapeHTML(i.texto || '(só os números do dia)')}</p>
+                ${i.motivos.length ? `<p class="mu-regras" style="margin:0 0 10px;">Motivos: ${i.motivos.map(escapeHTML).join(' | ')}</p>` : ''}
+                <div class="mu-acoes">${botaoMuralEquipe(alvo, i.id, 'mostrar', 'Manter no Mural')}${botaoMuralEquipe(alvo, i.id, 'ocultar', 'Ocultar')}${botaoMuralEquipe(alvo, i.id, 'bloquear', 'Bloquear aluno')}</div></article>`;
+        }).join('') || '<div class="mu-caixa mu-vazio">Nenhuma denúncia para revisar.</div>';
+        let bloq = r.bloqueados.length ? `<div class="mu-caixa"><b>Alunos bloqueados no Mural</b>${r.bloqueados.map((n, k) => `<div class="mu-linha"><span>${escapeHTML(n)}</span><button type="button" class="btn ea-btn" onclick="desbloquearMural(${k})">Desbloquear</button></div>`).join('')}</div>` : '';
+        document.getElementById('mu-lista').innerHTML = itens + bloq;
+    }
+    async function desbloquearMural(k) {
+        let r = await pedirMural('mural_desbloquear', { p_nick: mural.bloqueados[k] });
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        mostrarToastTatico('Aluno desbloqueado.', "var(--accent-green)");
+        carregarMural();
+    }
+
+    // ---- número no menu: confere ao entrar e a cada 5 minutos com a página aberta
+    function atualizarBadgeMural(novas, denuncias) {
+        mural.den = Number(denuncias) || 0;
+        setSafeText('mu-f-denuncias', mural.den ? `Denúncias (${mural.den})` : 'Denúncias');
+        let el = document.getElementById('mu-badge-nav'), n = (Number(novas) || 0) + mural.den;
+        if (!el) return;
+        el.textContent = n > 98 ? '99+' : n;
+        el.style.display = n ? 'inline-block' : 'none';
+    }
+    async function carregarNovidadesMural() {
+        muralConferidoEm = Date.now();
+        let r = await pedirMural('mural_novidades', { p_desde: Number(localStorage.getItem('pqdtMuralVisto')) || 0 });
+        if (r && r.status === 'sucesso') atualizarBadgeMural(r.novas, r.denuncias);
+    }
+    setInterval(() => { if (loggedUserToken && !document.hidden && Date.now() - muralConferidoEm > 290000) carregarNovidadesMural(); }, 60000);
 
     // ===== COMPARTILHAR MEU DIA: imagem 1080x1920 para story/TikTok (só a conta admin) =====
     function nomeMateriaPorSigla(sigla) {
