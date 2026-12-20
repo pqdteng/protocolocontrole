@@ -212,3 +212,11 @@ Como cadastrar a partir de agora:
 1. SQL Editor: rode fase9_editais_alunos.sql. Deve terminar com **EDITAIS DOS ALUNOS OK** (tabelas = 2).
 2. Rode teste_editais_alunos.sql. Deve terminar com **EDITAIS DOS ALUNOS TESTES OK** (tudo é desfeito).
 3. Depois publique a versão nova do site. Sem o SQL, a seção "Meus editais" fica vazia e salvar dá erro; o resto da plataforma funciona.
+
+## Fase 10: Imagens nos flashcards (v29-107)
+
+1. Rodar `fase10_imagens_cards.sql` no SQL Editor. Esperado: `IMAGENS DOS CARDS OK`, 1 pasta e 3 regras.
+2. Rodar `teste_imagens_cards.sql`. Esperado: `IMAGENS DOS CARDS TESTES OK` (tudo é desfeito no fim).
+3. Só depois publicar o `index.html` da v29-107.
+
+Pasta privada `imagens-cards`: 200 KB por imagem, 4 por card, 300 por aluno (até cerca de 60 MB por aluno).
