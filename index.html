@@ -1054,185 +1054,6 @@
                 grid-template-columns: 1fr;
             }
         }
-		/* SALA DE ESTUDOS - PELOTÃO DE ESTUDOS (LAYOUT ESTILO DISCORD) */
-        .discord-shell {
-            display: grid;
-            grid-template-columns: 270px 1fr;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-top: 4px solid var(--accent-purple);
-            border-radius: 12px;
-            overflow: hidden;
-            min-height: 640px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-        }
-        .discord-shell.theater-active {
-            grid-template-columns: 1fr;
-        }
-        .discord-shell.theater-active .discord-channels-pane {
-            display: none;
-        }
-        .discord-channels-pane {
-            background-color: var(--input-bg);
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .discord-server-header {
-            padding: 16px 18px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-weight: 800;
-            font-size: 14px;
-            color: var(--text-color);
-            letter-spacing: 0.3px;
-        }
-        .discord-category-label {
-            padding: 16px 16px 6px 16px;
-            font-size: 11px;
-            font-weight: 800;
-            color: #8B949E;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .discord-channel-item {
-            margin: 4px 10px;
-            padding: 10px 12px;
-            border-radius: 8px;
-            background-color: var(--hover-bg);
-            border: 1px solid var(--border-color);
-            border-left: 3px solid var(--accent-purple);
-            color: var(--text-color);
-            font-weight: 700;
-            font-size: 13.5px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .discord-channel-item.connected {
-            border-left-color: var(--accent-green);
-            background-color: rgba(35, 134, 54, 0.12);
-        }
-        .discord-live-pill {
-            font-size: 10px;
-            padding: 2px 7px;
-            border-radius: 10px;
-            background-color: var(--border-color);
-            color: #8B949E;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
-        .discord-live-pill.online {
-            background-color: rgba(35, 134, 54, 0.2);
-            color: var(--accent-green);
-            border: 1px solid var(--accent-green);
-        }
-        .discord-progress-box {
-            margin: 12px 10px;
-            padding: 14px;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .discord-progress-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        .discord-mini-stat {
-            background-color: var(--input-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 8px;
-            text-align: center;
-        }
-        .discord-mini-stat span {
-            display: block;
-            font-size: 10px;
-            color: #8B949E;
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-        .discord-mini-stat strong {
-            font-size: 14px;
-            color: var(--text-color);
-            font-family: monospace;
-        }
-        .discord-user-dock {
-            padding: 12px 14px;
-            background-color: var(--card-bg);
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .discord-stage-pane {
-            display: flex;
-            flex-direction: column;
-            background-color: var(--bg-color);
-            position: relative;
-            min-height: 640px;
-        }
-        .discord-stage-topbar {
-            padding: 12px 20px;
-            background-color: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .discord-stage-body {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            width: 100%;
-            min-height: 580px;
-        }
-        .discord-lobby-card {
-            max-width: 480px;
-            width: 90%;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-        }
-        #jitsi-pelotao-container {
-            width: 100%;
-            height: 600px;
-            display: none;
-        }
-        #jitsi-pelotao-container iframe {
-            width: 100% !important;
-            height: 100% !important;
-            border: none;
-        }
-        @media (max-width: 992px) {
-            .discord-shell {
-                grid-template-columns: 1fr;
-            }
-            .discord-channels-pane {
-                border-right: none;
-                border-bottom: 1px solid var(--border-color);
-            }
-        }
         /* ===== CRONOGRAMA SEMANAL (v29-98) ===== */
         .cro-box { padding: 25px; min-height: 0; }
         .cro-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -1498,7 +1319,9 @@
     </style>
 	    <style>
         /* Planos (v29-109): a coroa marca o que é do Premium, só para quem está no plano grátis */
-        body.plano-gratis .so-premium::after { content: "\f521"; font-family: "Font Awesome 5 Free", "Font Awesome 6 Free"; font-weight: 900; font-size: 0.8em; margin-left: 6px; color: var(--accent-gold); }
+        /* Planos ocultos (v29-110): só aparecem com body.planos-visiveis, ver PLANOS_PARA_TODOS */
+        body:not(.planos-visiveis) .info-planos { display: none !important; }
+        body.planos-visiveis.plano-gratis .so-premium::after { content: "\f521"; font-family: "Font Awesome 5 Free", "Font Awesome 6 Free"; font-weight: 900; font-size: 0.8em; margin-left: 6px; color: var(--accent-gold); }
         .pl-motivo { background: var(--input-bg); border-left: 4px solid var(--accent-gold); border-radius: 8px; padding: 12px 14px; margin: 0 0 16px; color: var(--text-color); line-height: 1.5; }
         .pl-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         .pl-caixa { background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; color: var(--text-color); }
@@ -1509,7 +1332,7 @@
         .pl-caixa li { margin: 6px 0; }
         .pl-rodape { margin: 16px 0 0; color: var(--text-color); opacity: 0.85; line-height: 1.5; font-size: 14px; }
         .so-esgotado { display: none; }
-        body.vagas-esgotadas .so-esgotado { display: inline; }
+        body.planos-visiveis.vagas-esgotadas .so-esgotado { display: inline; }
         @media (max-width: 640px) { .pl-grade { grid-template-columns: 1fr; } }
         .vagas-fundador-box {
             background: var(--hover-bg);
@@ -1653,7 +1476,7 @@
                     <div class="ini-item"><b>Flashcards com imagem<span class="so-esgotado"> (Premium)</span></b><p>Anote ao lado da questão, cole diagramas e revise no intervalo certo.</p></div>
                     <div class="ini-item"><b>Cronograma da semana</b><p>Metas por dia, com o assunto escolhido por você ou pelo GPS.</p></div>
                     <div class="ini-item"><b>Relatórios e calendário de estudo</b><p>Veja onde você acerta, onde erra e quanto tempo dedicou a cada matéria.</p></div>
-                    <div class="ini-item"><b>Ranking e sala de estudos</b><p>Estude em companhia de quem também está na preparação.</p></div>
+                    <div class="ini-item"><b>Ranking dos alunos</b><p>Acompanhe o seu ritmo ao lado de quem também está na preparação.</p></div>
                 </div>
             </div></section>
             <section class="ini-bloco ini-fim"><div class="ini-faixa">
@@ -1697,7 +1520,7 @@
             <div class="campo-senha"><input type="password" id="reg-pass" class="login-input" autocomplete="new-password"><button type="button" onclick="alternarSenha(this)">Mostrar</button></div>
             <label class="campo-rotulo" for="reg-nick">Apelido</label>
             <input type="text" id="reg-nick" class="login-input" placeholder="Ex.: Futuro_Auditor" maxlength="15" autocomplete="nickname">
-            <p class="suave" style="font-size:0.85em; margin:-4px 0 14px; text-align:left;">Aparece no ranking e na Sala de Estudos, no lugar do seu nome. De 3 a 15 caracteres, e dá para trocar depois.</p>
+            <p class="suave" style="font-size:0.85em; margin:-4px 0 14px; text-align:left;">Aparece no ranking, no lugar do seu nome. De 3 a 15 caracteres, e dá para trocar depois.</p>
             <button type="submit" class="btn btn-ouro" style="width:100%; padding:14px;">Criar minha conta</button>
             <div class="access-links" style="justify-content:center"><a href="#" onclick="showScreen('login'); return false;">Já tenho conta</a></div>
         </form>
@@ -1758,12 +1581,11 @@
                 <button class="nav-item" onclick="switchView('heatmap-view', this); toggleMobileMenu();"><i class="fas fa-fire-alt"></i> Calendário de estudo</button>
                 <button class="nav-item" onclick="switchView('ranking-view', this); toggleMobileMenu();"><i class="fas fa-trophy"></i> Ranking</button>
                 <div class="nav-grupo">Comunidade e notícias</div>
-                <button class="nav-item" onclick="switchView('sala-view', this); toggleMobileMenu();"><i class="fas fa-headset"></i> Sala de Estudos</button>
                 <button class="nav-item" onclick="switchView('radar-view', this); toggleMobileMenu();"><i class="fas fa-satellite-dish"></i> Radar de Editais</button>
                 <button class="nav-item" onclick="window.open('https://t.me/protocolocontrole', '_blank'); toggleMobileMenu();"><i class="fab fa-telegram-plane"></i> Grupo do Telegram</button>
                 <div class="nav-grupo">Conta e ajuda</div>
                 <button class="nav-item" onclick="openProfileModal(); toggleMobileMenu();"><i class="fas fa-user-circle"></i> Ficha do Aluno</button>
-                <button class="nav-item" onclick="abrirPlanos(); toggleMobileMenu();"><i class="fas fa-crown"></i> Planos</button>
+                <button class="nav-item info-planos" onclick="abrirPlanos(); toggleMobileMenu();"><i class="fas fa-crown"></i> Planos</button>
                 <button class="nav-item" onclick="document.getElementById('platformTutorialModal').style.display='block'; toggleMobileMenu();"><i class="fas fa-laptop-code"></i> Guia da Plataforma</button>
                 <button class="nav-item" onclick="document.getElementById('tutorialModal').style.display='block'; toggleMobileMenu();"><i class="fas fa-book-reader"></i> Metodologias de Estudo</button>
             </div>
@@ -2351,128 +2173,6 @@
                     </div>
                 </div>
             </div>
-			<div id="view-sala-view" class="app-view">
-                <div class="discord-shell" id="pelotao-discord-shell">
-                    <div class="discord-channels-pane">
-                        <div>
-                            <div class="discord-server-header">
-                                <span><i class="fas fa-shield-alt" style="color:var(--accent-purple); margin-right:8px;"></i> PROTOCOLO CONTROLE</span>
-                                <span style="font-size:11px; color:var(--accent-gold); font-family:monospace;">ILIMITADO</span>
-                            </div>
-
-                            <div class="discord-category-label">
-                                <i class="fas fa-chevron-down" style="font-size:9px;"></i> Canais de Voz & Vídeo (1)
-                            </div>
-
-                            <div class="discord-channel-item" id="channel-item-pelotao" onclick="conectarPelotaoJitsi()">
-                                <div style="display:flex; align-items:center; gap:10px;">
-                                    <i class="fas fa-volume-up" id="channel-icon-pelotao" style="color:var(--accent-purple);"></i>
-                                    <span>Sala de Estudos</span>
-                                </div>
-                                <span class="discord-live-pill" id="pelotao-status-pill">Pronto</span>
-                            </div>
-
-                            <div class="discord-category-label" style="margin-top:10px;">
-                                <i class="fas fa-broadcast-tower" style="font-size:9px;"></i> Seu progresso hoje
-                            </div>
-
-                            <div class="discord-progress-box">
-                                <div style="font-size:11.5px; color:#8B949E; line-height:1.4;">
-                                    Compartilhe seu progresso em tempo real no chat da sala para motivar a turma:
-                                </div>
-                                <div class="discord-progress-stats">
-                                    <div class="discord-mini-stat">
-                                        <span>Qs Hoje</span>
-                                        <strong id="pelotao-stat-q" style="color:var(--accent-blue);">0</strong>
-                                    </div>
-                                    <div class="discord-mini-stat">
-                                        <span>Horas Hoje</span>
-                                        <strong id="pelotao-stat-h" style="color:var(--accent-green);">0.0h</strong>
-                                    </div>
-                                    <div class="discord-mini-stat">
-                                        <span>Sequência</span>
-                                        <strong id="pelotao-stat-streak" style="color:var(--accent-orange);">0d 🔥</strong>
-                                    </div>
-                                    <div class="discord-mini-stat">
-                                        <span>Total Geral</span>
-                                        <strong id="pelotao-stat-total" style="color:var(--accent-gold);">0</strong>
-                                    </div>
-                                </div>
-                                <button type="button" class="btn" style="background:var(--hover-bg); border:1px solid var(--accent-blue); color:var(--accent-blue); font-size:12px; width:100%; padding:9px;" onclick="copiarStatusPelotao()">
-                                    <i class="fas fa-share-alt"></i> Copiar Meu Progresso p/ Chat
-                                </button>
-                                <button type="button" class="btn" style="background:rgba(35, 134, 54, 0.12); border:1px solid var(--accent-green); color:var(--text-color); font-size:12px; width:100%; padding:9px;" onclick="openEntryModal()">
-                                    <i class="fas fa-pen-nib" style="color:var(--accent-green);"></i> Registrar estudo agora
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="discord-user-dock">
-                            <div style="display:flex; align-items:center; gap:10px; overflow:hidden;">
-                                <div id="pelotao-user-avatar" class="user-avatar-circle avatar-rank-size">C</div>
-                                <div style="overflow:hidden;">
-                                    <div id="pelotao-user-nick" style="font-weight:800; font-size:13px; color:var(--text-color); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Estudante</div>
-                                    <div id="pelotao-user-rank" style="font-size:11px; color:var(--accent-gold); font-weight:700;">Iniciante</div>
-                                </div>
-                            </div>
-                            <button type="button" class="btn-action-top" onclick="openProfileModal()" title="Configurar Perfil">
-                                <i class="fas fa-cog"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="discord-stage-pane">
-                        <div class="discord-stage-topbar">
-                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                                <i class="fas fa-hashtag" style="color:var(--accent-purple); font-size:1.1em;"></i>
-                                <div>
-                                    <strong style="color:var(--text-color); font-size:15px;">Sala de Estudos</strong>
-                                    <span style="color:var(--accent-green); font-size:11px; margin-left:8px; font-weight:bold;"><i class="fas fa-infinity"></i> Sem limite de tempo</span>
-                                </div>
-                            </div>
-                            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                                <select id="pelotao-server-select" style="background:var(--input-bg); border:1px solid var(--border-color); color:var(--text-color); padding:6px 10px; border-radius:6px; font-size:11.5px; font-weight:bold; outline:none;" onchange="trocarServidorPelotao()" title="Escolha o servidor da sala">
-                                    <option value="p2p_ninja">⚡ Rota 1: WebRTC P2P Direto (Ilimitado / Recomendado)</option>
-                                    <option value="jitsi_riot">🛡️ Rota 2: Jitsi Comunitário Matrix (Sem trava de 5m)</option>
-                                    <option value="jitsi_systemli">🛰️ Rota 3: Jitsi Comunitário Systemli (Backup)</option>
-                                </select>
-                                <button type="button" class="btn-stealth stealth-blue" onclick="toggleTeatroPelotao()" title="Expandir/Recolher Barra Lateral do Canal">
-                                    <i class="fas fa-expand-alt"></i> Modo Teatro
-                                </button>
-                                <button type="button" class="btn-stealth" onclick="abrirPelotaoNovaAba()" title="Abrir em Nova Guia caso o navegador bloqueie câmera/microfone">
-                                    <i class="fas fa-external-link-alt"></i> Abrir Externo
-                                </button>
-                                <button type="button" id="btn-sair-pelotao" class="btn" style="display:none; background:var(--accent-red); padding:6px 12px; font-size:12px;" onclick="desconectarPelotaoJitsi()">
-                                    <i class="fas fa-phone-slash"></i> Desconectar
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="discord-stage-body">
-                            <div class="discord-lobby-card" id="pelotao-lobby-placeholder">
-                                <div style="width:68px; height:68px; border-radius:50%; background:rgba(137, 87, 229, 0.15); border:2px solid var(--accent-purple); display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto; font-size:28px; color:var(--accent-purple);">
-                                    <i class="fas fa-headset"></i>
-                                </div>
-                                <h2 style="margin:0 0 8px 0; color:var(--text-color); font-size:1.4em;">Canal de Voz & Vídeo: Sala de Estudos</h2>
-                                <p style="color:#8B949E; font-size:13.5px; line-height:1.5; margin-bottom:20px;">
-                                    Conexão <strong>WebRTC P2P Ilimitada</strong> (sem quedas de 5 minutos). Você entrará identificado com seu <strong>apelido e patente</strong> e com <strong>microfone/câmera desligados por padrão</strong> para manter o silêncio do estudo.
-                                </p>
-                                <div style="background:var(--input-bg); border:1px solid var(--border-color); border-radius:8px; padding:12px; text-align:left; font-size:12px; color:#8B949E; margin-bottom:22px; line-height:1.6;">
-                                    <div><i class="fas fa-check" style="color:var(--accent-green); margin-right:6px;"></i> <strong>Tempo Ilimitado:</strong> Estude por horas seguidas sem interrupções ou login externo.</div>
-                                    <div><i class="fas fa-check" style="color:var(--accent-green); margin-right:6px;"></i> <strong>Tela Compartilhada & Chat:</strong> Compartilhe seu PDF/Questões ou conte o seu progresso no chat.</div>
-                                    <div><i class="fas fa-random" style="color:var(--accent-blue); margin-right:6px;"></i> <strong>Multi-Rota:</strong> Caso sua rede bloqueie P2P, alterne entre as Rotas 1, 2 e 3 no menu superior.</div>
-                                </div>
-                                <button type="button" class="btn" style="background:var(--accent-green); width:100%; padding:14px; font-size:15px;" onclick="conectarPelotaoJitsi()">
-                                    <i class="fas fa-plug"></i> ENTRAR NA SALA DE ESTUDOS
-                                </button>
-                            </div>
-
-                            <div id="jitsi-pelotao-container"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
         </div>
 	</div>
 
@@ -2671,9 +2371,9 @@
             <div style="background: var(--input-bg); padding: 18px; border-radius: 8px; margin-bottom: 18px; border: 1px solid var(--border-color);">
                 <p style="margin:0 0 5px 0; color:#888; font-size:12px; text-transform:uppercase;">E-mail da Conta</p>
                 <strong id="profile-email" style="color:var(--text-color); font-size:1.05em; display:block; margin-bottom:12px;">--</strong>
-                <p style="margin:0 0 5px 0; color:#888; font-size:12px; text-transform:uppercase;">Vigência do Plano</p>
+                <p style="margin:0 0 5px 0; color:#888; font-size:12px; text-transform:uppercase;">Acesso válido até</p>
                 <strong id="profile-expiration" style="color:var(--accent-green); font-size:1.05em;">--</strong>
-                <a href="#" style="display:inline-block; margin-left:10px; color:var(--accent-blue); font-size:14px;" onclick="document.getElementById('profileModal').style.display='none'; abrirPlanos(); return false;">Ver os planos</a>
+                <a href="#" class="info-planos" style="display:inline-block; margin-left:10px; color:var(--accent-blue); font-size:14px;" onclick="document.getElementById('profileModal').style.display='none'; abrirPlanos(); return false;">Ver os planos</a>
             </div>
             <div style="background: var(--hover-bg); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color);">
                 <label style="display:block; font-size:12px; color:var(--accent-blue); font-weight:bold; margin-bottom:12px; text-transform:uppercase;"><i class="fas fa-camera"></i> Foto de Perfil (Painel & Ranking)</label>
@@ -2711,7 +2411,7 @@
                     <ul>
                         <li>Edital verticalizado, ciclo, GPS e registro de estudo</li>
                         <li>Até <span id="pl-limite">100</span> flashcards de texto, com revisão espaçada</li>
-                        <li>Cronograma, calendário, ranking e Sala de Estudos</li>
+                        <li>Cronograma, calendário e ranking</li>
                         <li>Relatórios do dia e da semana</li>
                         <li>1 edital próprio</li>
                     </ul>
@@ -2998,10 +2698,10 @@
                 </div>
               </details>
 
-              <details>
+              <details class="info-planos">
                 <summary>👑 Plano grátis e Premium</summary>
                 <div class="met-corpo">
-                  <p>O plano grátis cobre o estudo do dia a dia: edital, ciclo, GPS, registro, cronograma, calendário, ranking, Sala de Estudos, flashcards de texto com limite e 1 edital próprio.</p>
+                  <p>O plano grátis cobre o estudo do dia a dia: edital, ciclo, GPS, registro, cronograma, calendário, ranking, flashcards de texto com limite e 1 edital próprio.</p>
                   <p>O Premium acrescenta imagens e desenhos nos flashcards, cards à vontade, relatórios de períodos longos, o comparativo e até 5 editais próprios. Veja a lista completa no menu, em <b>Planos</b>.</p>
                   <ul>
                     <li><b>Fundadores</b>: têm o Premium por 5 anos, sem pagar nada.</li>
@@ -3018,8 +2718,7 @@
                     <li><b>Ranking</b>: o ranking dos alunos e o comparativo do seu desempenho.</li>
                     <li><b>Relatórios Gerais</b>: o histórico completo com filtros. <b>Exportar CSV</b> baixa os seus dados, e <b>Importar</b> traz o histórico de outra plataforma pela planilha padrão.</li>
                     <li><b>Radar de Editais</b>: as últimas notícias de concursos, por área.</li>
-                    <li><b>Sala de Estudos</b>: a sala de voz e vídeo para estudar junto com outros alunos.</li>
-                    <li><b>Ficha do Aluno</b>: o seu apelido no ranking, a sua foto e a vigência do plano.</li>
+                    <li><b>Ficha do Aluno</b>: o seu apelido no ranking, a sua foto e a validade do seu acesso.</li>
                     <li><b>Foco</b> (topo da tela): esconde as distrações. O botão <b>◐</b> alterna entre o tema claro e o escuro.</li>
                   </ul>
                 </div>
@@ -3898,7 +3597,6 @@ Gostaria que fizesse:
         if(viewId === 'radar-view' && feedNoticiasGlobal.length === 0) carregarRadarRSS();
         if(viewId === 'edital-view') atualizarSelectEditaisDisponiveis();
         if(viewId === 'ranking-view') switchLeaderboard(currentRankingTab);
-        if(viewId === 'sala-view') atualizarPainelPelotao();
         if(viewId === 'biblioteca-view') recarregarBiblioteca();
         if(viewId === 'cronograma-view') { renderizarCronograma(); carregarCronograma(); }
         if(viewId === 'flashcards-view') { atualizarBadgesFlashcards(); if (flashcardsGlobal) renderizarListaFlashcards(); carregarFlashcards(); }
@@ -4128,7 +3826,7 @@ Gostaria que fizesse:
         try {
             let data = await chamarAcaoPublica('cadastro', { email: e, senha: s, nickname: n }, 25000);
             if (data.status === "sucesso") {
-                alert((data.plano === 'gratis' ? "As vagas de fundador já foram preenchidas, então a sua conta começa no plano grátis. " : "") + (data.confirmar
+                alert((data.plano === 'gratis' ? "As vagas de fundador já foram preenchidas, então a sua conta começa com alguns limites de uso. " : "") + (data.confirmar
                     ? "Conta criada! Enviamos um link de confirmação para " + e + ". Clique nele (confira também o spam) e depois entre no painel."
                     : "Conta ativada! Agora é só entrar no painel."));
                 showScreen('login');
@@ -4772,7 +4470,7 @@ Gostaria que fizesse:
     let currentCompPerfilMode = 'radar';
 
         function switchLeaderboard(type) {
-        if (type === 'comparativo' && soPremium('O comparativo com os outros alunos faz parte do Premium.')) return;
+        if (type === 'comparativo' && soPremium('O comparativo com os outros alunos não está disponível na sua conta.')) return;
         currentRankingTab = type;
         document.querySelectorAll('#view-ranking-view .rank-tab-btn').forEach(b => b.classList.remove('active'));
         
@@ -5178,19 +4876,25 @@ Gostaria que fizesse:
     }
 
     // ----- Planos (v29-109). Quem decide é o servidor; aqui a tela só avisa antes. Sem a informação, vale o acesso completo. -----
+    // PLANOS_PARA_TODOS = false: tudo o que fala de planos fica oculto e só a conta admin vê. Para mostrar a todos, troque por true.
+    const PLANOS_PARA_TODOS = false;
+    function planosVisiveis() { return PLANOS_PARA_TODOS || isCommanderAdmin(); }
+    function atualizarVisibilidadePlanos() { document.body.classList.toggle('planos-visiveis', planosVisiveis()); }
     var planoGratis = false, planoLimiteCards = 100, planoVenceu = '';
     function aplicarPlano(data) {
         planoGratis = data.plano === 'gratis';
         planoLimiteCards = Number(data.limiteCards) || 100;
         planoVenceu = data.premiumVenceu || '';
         document.body.classList.toggle('plano-gratis', planoGratis);
+        atualizarVisibilidadePlanos();
         if (planoGratis && currentRankingTab === 'comparativo') currentRankingTab = 'diario';
         if (planoGratis && ['mensal', 'anual', 'geral'].includes(currentReportMode)) switchReport('semanal');
     }
-    // Devolve true (e abre os planos) quando o recurso não está no plano do aluno
+    // Devolve true (e avisa o aluno) quando o recurso não está disponível na conta
     function soPremium(motivo) {
         if (!planoGratis) return false;
-        abrirPlanos(motivo);
+        if (planosVisiveis()) abrirPlanos(motivo);
+        else mostrarToastTatico(motivo, "var(--accent-orange)");
         return true;
     }
     function abrirPlanos(motivo) {
@@ -5209,7 +4913,7 @@ Gostaria que fizesse:
     }
 
     function openProfileModal() { 
-        setSafeText('profile-expiration', globalExpiration); 
+        setSafeText('profile-expiration', planoGratis && !planosVisiveis() ? 'Sem prazo' : globalExpiration); 
         let inp = document.getElementById('input-nickname'); 
         if (inp) inp.value = globalNickname; 
         tempAvatarBase64 = globalAvatar || "";
@@ -6135,7 +5839,7 @@ Gostaria que fizesse:
 
     function abrirMontarEdital(id, copia) {
         let e = id ? editaisAlunosGlobal.meus.find(x => String(x.id) === String(id)) : null;
-        if (!e && editaisAlunosGlobal.meus.length >= 1 && soPremium('O plano grátis permite 1 edital próprio. Você pode editar o que já tem, ou excluir para montar outro.')) return;
+        if (!e && editaisAlunosGlobal.meus.length >= 1 && soPremium('A sua conta permite 1 edital próprio. Você pode editar o que já tem, ou excluir para montar outro.')) return;
         if (!e && !copia && editaisAlunosGlobal.meus.length >= 5) return alert("Você já tem 5 editais próprios. Exclua um para montar outro.");
         let base = e || copia || null;
         meEstado = { id: e ? e.id : null, chaveAntiga: e ? e.chave : null, compartilhado: e ? !!e.compartilhado : false,
@@ -6897,6 +6601,7 @@ Gostaria que fizesse:
             adminEmailVerificado = em;
             adminVerificando = null;
             if (!adminConfirmado) return;
+            atualizarVisibilidadePlanos();
             sincronizarPermissaoRadarUI();
             let btnShareDia = document.getElementById('btn-compartilhar-dia');
             if (btnShareDia) btnShareDia.style.display = 'inline-flex';
@@ -7827,7 +7532,7 @@ Gostaria que fizesse:
     }
 
     function switchReport(m) { 
-        if (['mensal', 'anual', 'geral'].includes(m) && soPremium('Os relatórios do mês, do ano e de todo o período fazem parte do Premium. No grátis você acompanha o dia e a semana.')) return;
+        if (['mensal', 'anual', 'geral'].includes(m) && soPremium('A sua conta mostra os relatórios do dia e da semana.')) return;
         currentReportMode = m;
         reportOffset = 0;
         let mapBtns = {
@@ -9261,7 +8966,7 @@ Gostaria que fizesse:
     function abrirNovoFlashcard(dados, opcoes) {
         if (BACKEND !== 'supabase') return alert('Os flashcards funcionam só no servidor novo. Abra a plataforma sem ?backend=sheets no endereço.');
         dados = dados || {};
-        if (!dados.id && resumoFlashcards.total >= planoLimiteCards && soPremium(`Você chegou aos ${planoLimiteCards} flashcards do plano grátis. Os seus cards continuam na revisão. Para criar outro, exclua um que você já domina ou passe para o Premium.`)) return;
+        if (!dados.id && resumoFlashcards.total >= planoLimiteCards && soPremium(`Você chegou aos ${planoLimiteCards} flashcards da sua conta. Os seus cards continuam na revisão. Para criar outro, exclua um que você já domina.`)) return;
         let lateral = !!(opcoes && opcoes.lateral);
         document.getElementById('flashcardModal').classList.toggle('fc-lateral', lateral);
         document.body.classList.toggle('fc-ao-lado', lateral);
@@ -9910,7 +9615,7 @@ Gostaria que fizesse:
         let cheia = fcImagens.lista.length + fcImagens.preparando >= FC_MAX_IMAGENS;
         area.innerHTML = fcImagens.lista.map((i, n) => `<div class="fc-mini"><img alt="Imagem ${n + 1}" data-mini="${n}">${i.blob ? `<span>${Math.max(1, Math.round(i.blob.size / 1024))} KB</span>` : ''}<button type="button" onclick="removerImagemCard(${n})" aria-label="Tirar imagem ${n + 1}">&times;</button></div>`).join('')
             + (fcImagens.preparando ? '<span class="fc-desenho-carregando"><i class="fas fa-spinner fa-spin"></i> Preparando...</span>' : '')
-            + (cheia ? '' : `<button type="button" class="btn fc-img-add" onclick="if (!soPremium('Imagens nos flashcards fazem parte do Premium.')) document.getElementById('fc-imagens-arquivo').click()"><i class="fas fa-image"></i> <span class="so-premium">Adicionar imagem</span></button>`)
+            + (cheia ? '' : `<button type="button" class="btn fc-img-add" onclick="if (!soPremium('Imagens nos flashcards não estão disponíveis na sua conta.')) document.getElementById('fc-imagens-arquivo').click()"><i class="fas fa-image"></i> <span class="so-premium">Adicionar imagem</span></button>`)
             + `<small>${cheia ? `Máximo de ${FC_MAX_IMAGENS} imagens por card.` : `Copie a imagem (ou um recorte da tela) e cole com <b>Ctrl+V</b>. Até ${FC_MAX_IMAGENS}, reduzidas sozinhas para 200 KB. Aparecem junto com a resposta.`}</small>`;
         area.querySelectorAll('[data-mini]').forEach(el => {
             let i = fcImagens.lista[+el.dataset.mini];
@@ -9942,7 +9647,7 @@ Gostaria que fizesse:
         throw new Error('Não consegui reduzir esta imagem para 200 KB. Recorte só a parte importante.');
     }
     async function adicionarImagensCard(arquivos) {
-        if (soPremium('Imagens nos flashcards fazem parte do Premium. O texto do card continua aqui, é só fechar esta janela.')) return;
+        if (soPremium('Imagens nos flashcards não estão disponíveis na sua conta. O texto do card continua aqui, é só fechar esta janela.')) return;
         let vez = fcImagens.vez;
         for (let arq of arquivos) {
             if (fcImagens.vez !== vez) return; // o formulário já é de outro card
@@ -10041,7 +9746,7 @@ Gostaria que fizesse:
         } else obterDesenho(fcDesenho.original).then(d => { img.src = d.url; }).catch(() => { img.alt = 'Não foi possível abrir o desenho'; });
     }
     async function desenharNoCardForm() {
-        if (soPremium('Desenhos nos flashcards fazem parte do Premium.')) return;
+        if (soPremium('Desenhos nos flashcards não estão disponíveis na sua conta.')) return;
         let fundo = fcDesenho.novo;
         if (!fundo && fcDesenho.original && !fcDesenho.remover) {
             try { fundo = (await obterDesenho(fcDesenho.original)).blob; }
@@ -10074,7 +9779,7 @@ Gostaria que fizesse:
     function abrirQuadroRevisao() {
         let r = revisaoFC;
         if (!r || r.parcial || r.idx >= r.fila.length || quadro) return;
-        if (soPremium('O quadro de desenho dos flashcards faz parte do Premium.')) return;
+        if (soPremium('O quadro de desenho dos flashcards não está disponível na sua conta.')) return;
         let c = r.fila[r.idx];
         if (!r.rascunho || r.rascunho.id !== c.id) r.rascunho = { id: c.id, tracos: [] };
         let abrir = fundo => abrirQuadro({ fundo: fundo, tracos: r.rascunho.tracos, rotuloSalvar: 'Salvar no card',
@@ -10315,9 +10020,6 @@ Gostaria que fizesse:
         });
     }
     
-		let pelotaoConectado = false;
-    const JITSI_ROOM_NAME = "ProtocoloControle_PelotaoDeEstudos_QG";
-
     function obterPatenteAtualTexto() {
         let pat = GAMER_RANKS[0].title;
         for (let i = 0; i < GAMER_RANKS.length; i++) {
@@ -10328,138 +10030,6 @@ Gostaria que fizesse:
         return pat;
     }
 
-    function atualizarPainelPelotao() {
-        let patente = obterPatenteAtualTexto();
-        setSafeText('pelotao-user-nick', globalNickname || 'Estudante');
-        setSafeText('pelotao-user-rank', patente);
-        renderAvatarInsideElement('pelotao-user-avatar', globalAvatar, globalNickname);
-
-        setSafeText('pelotao-stat-q', dailyQ.toLocaleString('pt-BR'));
-        setSafeText('pelotao-stat-h', (dailyMins / 60).toFixed(1) + 'h');
-        setSafeText('pelotao-stat-streak', calcularDiasOfensiva() + 'd 🔥');
-        setSafeText('pelotao-stat-total', totalQHistory.toLocaleString('pt-BR'));
-    }
-
-    function construirUrlSalaPelotao() {
-        let selectRota = document.getElementById('pelotao-server-select');
-        let rota = selectRota ? selectRota.value : 'p2p_ninja';
-
-        let patente = obterPatenteAtualTexto();
-        let displayTag = `${globalNickname || 'Aluno'} [${patente}]`;
-        let encodedTag = encodeURIComponent(displayTag);
-
-        if (rota === 'p2p_ninja') {
-            // Motor WebRTC P2P Mesh (VDO.Ninja) - 100% Gratuito, Sem limite de tempo, Auto-join, Mudo e Câmera desligada por padrão, com Chat e ScreenShare ativos
-            return `https://vdo.ninja/?room=${JITSI_ROOM_NAME}&label=${encodedTag}&autostart&muted&webcam=0&chatbutton&screensharebutton&cleanish&darkmode`;
-        } else if (rota === 'jitsi_riot') {
-            // Servidor Jitsi Comunitário (Matrix/Riot) sem limite de 5 minutos
-            return `https://jitsi.riot.im/${JITSI_ROOM_NAME}#userInfo.displayName="${encodedTag}"&config.prejoinPageEnabled=false&config.startWithAudioMuted=true&config.startWithVideoMuted=true&config.disableDeepLinking=true`;
-        } else {
-            // Servidor Jitsi Comunitário (Systemli) sem limite de 5 minutos
-            return `https://meet.systemli.org/${JITSI_ROOM_NAME}#userInfo.displayName="${encodedTag}"&config.prejoinPageEnabled=false&config.startWithAudioMuted=true&config.startWithVideoMuted=true&config.disableDeepLinking=true`;
-        }
-    }
-
-    function conectarPelotaoJitsi() {
-        atualizarPainelPelotao();
-
-        let lobby = document.getElementById('pelotao-lobby-placeholder');
-        let mountNode = document.getElementById('jitsi-pelotao-container');
-        let btnSair = document.getElementById('btn-sair-pelotao');
-        let channelItem = document.getElementById('channel-item-pelotao');
-        let statusPill = document.getElementById('pelotao-status-pill');
-        let channelIcon = document.getElementById('channel-icon-pelotao');
-
-        if (lobby) lobby.style.display = 'none';
-        if (mountNode) {
-            mountNode.style.display = 'block';
-            mountNode.innerHTML = '';
-        }
-        if (btnSair) btnSair.style.display = 'inline-flex';
-        if (channelItem) channelItem.classList.add('connected');
-        if (statusPill) {
-            statusPill.innerText = 'Ao Vivo';
-            statusPill.classList.add('online');
-        }
-        if (channelIcon) channelIcon.style.color = 'var(--accent-green)';
-
-        let roomUrl = construirUrlSalaPelotao();
-
-        let iframe = document.createElement('iframe');
-        iframe.src = roomUrl;
-        iframe.allow = "camera; microphone; fullscreen; display-capture; autoplay; clipboard-read; clipboard-write; speaker-selection";
-        iframe.style.width = "100%";
-        iframe.style.height = "100%";
-        iframe.style.border = "none";
-        iframe.setAttribute("allowfullscreen", "true");
-
-        if (mountNode) {
-            mountNode.appendChild(iframe);
-        }
-
-        pelotaoConectado = true;
-        mostrarToastTatico("Você entrou na Sala de Estudos. Bons estudos!", "var(--accent-green)");
-    }
-
-    function trocarServidorPelotao() {
-        if (pelotaoConectado) {
-            conectarPelotaoJitsi();
-            mostrarToastTatico("Servidor da sala alterado.", "var(--accent-blue)");
-        }
-    }
-
-    function desconectarPelotaoJitsi() {
-        pelotaoConectado = false;
-
-        let lobby = document.getElementById('pelotao-lobby-placeholder');
-        let mountNode = document.getElementById('jitsi-pelotao-container');
-        let btnSair = document.getElementById('btn-sair-pelotao');
-        let channelItem = document.getElementById('channel-item-pelotao');
-        let statusPill = document.getElementById('pelotao-status-pill');
-        let channelIcon = document.getElementById('channel-icon-pelotao');
-
-        if (mountNode) {
-            mountNode.innerHTML = '';
-            mountNode.style.display = 'none';
-        }
-        if (lobby) lobby.style.display = 'block';
-        if (btnSair) btnSair.style.display = 'none';
-        if (channelItem) channelItem.classList.remove('connected');
-        if (statusPill) {
-            statusPill.innerText = 'Pronto';
-            statusPill.classList.remove('online');
-        }
-        if (channelIcon) channelIcon.style.color = 'var(--accent-purple)';
-        mostrarToastTatico("Você saiu do canal de voz.", "var(--accent-orange)");
-    }
-
-    function toggleTeatroPelotao() {
-        let shell = document.getElementById('pelotao-discord-shell');
-        if (shell) shell.classList.toggle('theater-active');
-    }
-
-    function abrirPelotaoNovaAba() {
-        let url = construirUrlSalaPelotao();
-        window.open(url, '_blank');
-    }
-
-    function copiarStatusPelotao() {
-        atualizarPainelPelotao();
-        let patente = obterPatenteAtualTexto();
-        let hrsHoje = (dailyMins / 60).toFixed(1);
-        let ofensiva = calcularDiasOfensiva();
-        let alvo = editalAtivoGlobal ? editalAtivoGlobal : "Área de Controle / Engenharia";
-
-        let msg = `🎖️ Meu progresso na Sala de Estudos\n` +
-                  `👤 ${globalNickname} (${patente})\n` +
-                  `🎯 Concurso: ${alvo}\n` +
-                  `⚡ Hoje: ${dailyQ} questões | ${hrsHoje}h líquidas\n` +
-                  `🔥 Sequência: ${ofensiva} dias seguidos | Acumulado: ${totalQHistory.toLocaleString('pt-BR')} Qs`;
-
-        navigator.clipboard.writeText(msg).then(() => {
-            mostrarToastTatico("Progresso copiado! Cole (Ctrl+V) no chat da Sala de Estudos.", "var(--accent-blue)");
-        });
-    }
     // ===== COMPARTILHAR MEU DIA: imagem 1080x1920 para story/TikTok (só a conta admin) =====
     function nomeMateriaPorSigla(sigla) {
         let m = TODAS_MATERIAS.find(x => x.chaves.includes(sigla));
@@ -10698,7 +10268,7 @@ Gostaria que fizesse:
 
             let html = restantes > 0
                 ? `<i class="fas fa-fire"></i> <strong>${restantes}</strong> de ${limite} vagas de fundador restantes <span>• ${anos} anos de acesso</span>`
-                : `<i class="fas fa-check"></i> <strong>Plano grátis</strong> aberto <span>• as ${limite} vagas de fundador já foram preenchidas</span>`;
+                : `<i class="fas fa-check"></i> <strong>Cadastro aberto</strong> <span>• as ${limite} vagas de fundador já foram preenchidas</span>`;
             caixas.forEach(c => {
                 c.innerHTML = html;
                 c.style.display = 'block';
