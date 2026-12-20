@@ -1345,6 +1345,11 @@
         body.light-mode .mu-selo.ruim { color: #A40E26; }
         body.light-mode .mu-topo h3, body.light-mode .mu-regras summary, body.light-mode .mu-filtro.ativo { color: #0969DA; }
         .mu-texto { margin: 0 0 12px; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .mu-noticias { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+        .mu-noticias a { display: block; background: var(--hover-bg); border-radius: 8px; padding: 10px 12px; color: var(--text-color); text-decoration: none; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+        .mu-noticias a:hover { outline: 1px solid var(--accent-blue); }
+        .mu-noticias small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--accent-blue); }
+        body.light-mode .mu-noticias small { color: #0969DA; }
         .mu-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
         .mu-nums div { background: var(--hover-bg); border-radius: 8px; padding: 9px 11px; font-size: 13px; }
         .mu-nums strong { display: block; font-size: 19px; }
@@ -2220,6 +2225,7 @@
                         <button type="button" class="mu-filtro ativo" data-f="tudo" onclick="filtrarMural('tudo')">Tudo</button>
                         <button type="button" class="mu-filtro" data-f="dia" onclick="filtrarMural('dia')">Dia a dia</button>
                         <button type="button" class="mu-filtro" data-f="conversa" onclick="filtrarMural('conversa')">Conversas</button>
+                        <button type="button" class="mu-filtro" data-f="noticia" onclick="filtrarMural('noticia')">Notícias</button>
                         <button type="button" class="mu-filtro" data-f="aviso" onclick="filtrarMural('aviso')">Avisos</button>
                         <button type="button" class="mu-filtro" data-f="denuncias" id="mu-f-denuncias" style="display:none;" onclick="filtrarMural('denuncias')">Denúncias</button>
                     </div>
@@ -2254,7 +2260,7 @@
                     </div>
                     <p id="radar-subtitle-text" style="color:#888; font-size:14px; margin-bottom:20px;">Últimas notícias de concursos, com crédito e link para a fonte original. Mantenha-se informado sem perder o foco no estudo.</p>
                     <div id="radar-cards-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
-                        <p style="color:#888; text-align:center; grid-column: 1 / -1;"><i class="fas fa-satellite fa-spin"></i> Aguardando conexão com satélite...</p>
+                        <p style="color:#888; text-align:center; grid-column: 1 / -1;"><i class="fas fa-satellite fa-spin"></i> Buscando as notícias...</p>
                     </div>
                 </div>
             </div>
@@ -2803,6 +2809,7 @@
                     <li><b>Postar meu dia</b>: a plataforma preenche as questões, o acerto e o tempo de hoje. Escreva algo se quiser e toque em <b>Publicar meu dia</b>. Estudou mais depois? Poste de novo e os números são atualizados.</li>
                     <li><b>Conversas</b>: escreva no campo de texto e toque em <b>Publicar</b>. São até 5 publicações por dia.</li>
                     <li><b>Apoiar e comentar</b>: os botões ficam embaixo de cada publicação.</li>
+                    <li><b>Notícias</b>: uma vez por dia, o Radar de Editais publica as principais notícias de concursos, com o link da fonte.</li>
                     <li><b>Avisos</b>: novidades da equipe, fixadas no topo.</li>
                     <li><b>Privacidade</b>: os outros veem só o seu apelido e a sua foto, nunca o e-mail. Nada é publicado sem você confirmar, e dá para excluir quando quiser.</li>
                     <li><b>Denunciar</b>: use se vir ofensa, propaganda ou dados pessoais. A equipe revisa.</li>
@@ -6592,7 +6599,7 @@ Gostaria que fizesse:
         let container = document.getElementById('radar-cards-container');
         if (!container) return;
 
-        container.innerHTML = '<p style="color:#888; text-align:center; grid-column: 1 / -1;"><i class="fas fa-satellite fa-spin"></i> Acionando servidor militar próprio...</p>';
+        container.innerHTML = '<p style="color:#888; text-align:center; grid-column: 1 / -1;"><i class="fas fa-satellite fa-spin"></i> Buscando as notícias...</p>';
 
         fetch(`${WEBHOOK_URL}?acao=radar`)
         .then(res => res.json())
@@ -6600,7 +6607,7 @@ Gostaria que fizesse:
             if (data.status !== "sucesso") throw new Error(data.mensagem || 'Falha na ponte HTTP.');
 
             if (!data.noticias || data.noticias.length === 0) {
-                container.innerHTML = '<p style="color:#888; grid-column: 1 / -1; text-align:center;">Nenhum edital encontrado no satélite no momento.</p>';
+                container.innerHTML = '<p style="color:#888; grid-column: 1 / -1; text-align:center;">Nenhuma notícia encontrada no momento.</p>';
                 return;
             }
 
@@ -10198,7 +10205,7 @@ Gostaria que fizesse:
             atualizarBadgeMural(0, mural.den);
         }
         renderMural();
-        buscarFotosMural(r.posts.concat(r.fixados).map(p => p.autor));
+        buscarFotosMural(r.posts.concat(r.fixados).filter(p => p.tipo !== 'noticia').map(p => p.autor));
     }
 
     async function buscarFotosMural(nicks) {
@@ -10239,20 +10246,22 @@ Gostaria que fizesse:
     function botoesEquipeMural(alvo, x) {
         let h = '';
         if (alvo === 'post' && x.tipo === 'aviso') h += botaoMuralEquipe(alvo, x.id, x.fixado ? 'desafixar' : 'fixar', x.fixado ? 'Desafixar' : 'Fixar');
-        if (!x.meu) h += botaoMuralEquipe(alvo, x.id, x.oculto ? 'mostrar' : 'ocultar', x.oculto ? 'Mostrar' : 'Ocultar') + (x.equipe ? '' : botaoMuralEquipe(alvo, x.id, 'bloquear', 'Bloquear aluno'));
+        if (!x.meu) h += botaoMuralEquipe(alvo, x.id, x.oculto ? 'mostrar' : 'ocultar', x.oculto ? 'Mostrar' : 'Ocultar') + (x.equipe || x.tipo === 'noticia' ? '' : botaoMuralEquipe(alvo, x.id, 'bloquear', 'Bloquear aluno'));
         return h;
     }
     function htmlPostMural(p) {
         let id = Number(p.id), coms = mural.comentarios[id];
-        let rotulo = p.tipo === 'dia' ? `Dia de estudo ${escapeHTML(p.dia)}` : p.tipo === 'aviso' ? (p.fixado ? 'Aviso fixado' : 'Aviso') : 'Conversa';
+        let rotulo = p.tipo === 'dia' ? `Dia de estudo ${escapeHTML(p.dia)}` : p.tipo === 'noticia' ? `Publicação automática ${escapeHTML(p.dia)}` : p.tipo === 'aviso' ? (p.fixado ? 'Aviso fixado' : 'Aviso') : 'Conversa';
         let acoes = `<button type="button" class="mu-ac${p.apoiei ? ' sim' : ''}" aria-pressed="${!!p.apoiei}" onclick="apoiarMural(${id})"><i class="fas fa-fire"></i> ${contagemMural(p.apoios, 'apoio', 'apoios')}</button>
             <button type="button" class="mu-ac" aria-expanded="${!!coms}" onclick="abrirComentariosMural(${id})"><i class="fas fa-comment"></i> ${contagemMural(p.comentarios, 'comentário', 'comentários')}</button>`;
         if (p.meu) acoes += `<button type="button" class="mu-ac dir" onclick="excluirMural('post', ${id})"><i class="fas fa-trash"></i> Excluir</button>`;
-        else if (!mural.admin) acoes += `<button type="button" class="mu-ac dir" onclick="denunciarMural('post', ${id})"><i class="fas fa-flag"></i> Denunciar</button>`;
+        else if (!mural.admin && p.tipo !== 'noticia') acoes += `<button type="button" class="mu-ac dir" onclick="denunciarMural('post', ${id})"><i class="fas fa-flag"></i> Denunciar</button>`;
         if (mural.admin) acoes += botoesEquipeMural('post', p);
-        return `<div class="mu-autor"><div data-nick="${escapeHTML(p.autor)}">${fotoMural(p.autor)}</div><div style="min-width:0;"><b>${escapeHTML(p.autor)}</b>${seloMural(p)}<small>${rotulo}, ${tempoMural(p.em)}</small></div></div>
+        let foto = p.tipo === 'noticia' ? '<div class="user-avatar-circle mu-foto"><i class="fas fa-satellite-dish"></i></div>' : `<div data-nick="${escapeHTML(p.autor)}">${fotoMural(p.autor)}</div>`;
+        return `<div class="mu-autor">${foto}<div style="min-width:0;"><b>${escapeHTML(p.autor)}</b>${seloMural(p)}<small>${rotulo}, ${tempoMural(p.em)}</small></div></div>
             ${p.texto ? `<p class="mu-texto">${escapeHTML(p.texto)}</p>` : ''}
             ${p.tipo === 'dia' ? numerosMural(p.questoes, p.acertos, p.minutos) : ''}
+            ${p.tipo === 'noticia' && Array.isArray(p.noticias) ? `<ul class="mu-noticias">${p.noticias.map(n => `<li><a href="${escapeHTML(linkSeguro(n.link))}" target="_blank" rel="noopener noreferrer">${escapeHTML(n.titulo)}<small>Ler em ${escapeHTML(n.fonte || 'site da notícia')} <i class="fas fa-external-link-alt"></i></small></a></li>`).join('')}</ul>` : ''}
             <div class="mu-acoes">${acoes}</div>
             ${coms ? htmlComentariosMural(p, coms) : ''}`;
     }
@@ -10394,7 +10403,19 @@ Gostaria que fizesse:
     async function carregarNovidadesMural() {
         muralConferidoEm = Date.now();
         let r = await pedirMural('mural_novidades', { p_desde: Number(localStorage.getItem('pqdtMuralVisto')) || 0 });
-        if (r && r.status === 'sucesso') atualizarBadgeMural(r.novas, r.denuncias);
+        if (!r || r.status !== 'sucesso') return;
+        atualizarBadgeMural(r.novas, r.denuncias);
+        if (r.noticiasHoje === false) pedirNoticiasDoDia();
+    }
+    // As notícias do dia entram quando o primeiro aluno abre a plataforma, a partir das 6h: a função "radar" escolhe e publica.
+    async function pedirNoticiasDoDia() {
+        let hoje = new Date().toLocaleDateString('pt-BR');
+        if (new Date().getHours() < 6 || localStorage.getItem('pqdtNoticiasPedidas') === hoje) return;
+        localStorage.setItem('pqdtNoticiasPedidas', hoje);
+        try { await fetch(`${WEBHOOK_URL}?acao=radar`); } catch (e) { return; }
+        await carregarNovidadesMural();
+        let aberto = document.querySelector('#view-mural-view.active-view');
+        if (aberto && !Object.keys(mural.comentarios).length) carregarMural(); // com comentários abertos, espera o próximo toque
     }
     setInterval(() => { if (loggedUserToken && !document.hidden && Date.now() - muralConferidoEm > 290000) carregarNovidadesMural(); }, 60000);
 

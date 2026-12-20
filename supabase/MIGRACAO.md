@@ -238,3 +238,12 @@ Se a fase 8 ou a fase 10 for rodada de novo, rodar a fase 11 em seguida (as trê
 3. Só depois publicar o `index.html` da v29-111.
 
 Limites por aluno: 5 publicações e 40 comentários por dia. Com 3 denúncias, a publicação some até a equipe revisar.
+
+## Fase 13: Notícias do Radar no Mural (v29-113)
+
+1. Rodar `teste_noticias_mural.sql` (ensaio, desfaz tudo). Esperado: `NOTICIAS DO MURAL TESTES OK`.
+2. Rodar `fase13_noticias_mural.sql`. Esperado: `NOTICIAS DO MURAL OK`.
+3. Em **Edge Functions**, abrir `radar`, trocar todo o código por `functions/radar/index.ts` e clicar em **Deploy**. "Verify JWT" continua ligado.
+4. Só depois publicar o `index.html` da v29-113.
+
+Quem publica é a função `radar`, uma vez por dia, quando alguém abre a plataforma a partir das 6h. Se a fase 12 for rodada de novo, rodar a 13 em seguida.
