@@ -112,7 +112,7 @@ reset role;
 update perfis set expira_em = now() - interval '1 day' where email = 'b@ex.com';
 set role authenticated;
 set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
-select t_erro('select carregar_painel()', 'Sua assinatura expirou.');
+select t_ok(carregar_painel() ->> 'plano' = 'gratis', 'vencido continua no plano grátis');
 select t_ok(apagar_historico() ->> 'status' = 'sucesso', 'vencido ainda pode apagar os dados');
 reset role;
 

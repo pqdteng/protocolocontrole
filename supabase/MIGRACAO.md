@@ -220,3 +220,13 @@ Como cadastrar a partir de agora:
 3. Só depois publicar o `index.html` da v29-107.
 
 Pasta privada `imagens-cards`: 200 KB por imagem, 4 por card, 300 por aluno (até cerca de 60 MB por aluno).
+
+## Fase 11: Plano grátis (v29-109)
+
+1. Rodar primeiro `teste_plano_gratis.sql`: é um ensaio completo, que aplica a mudança, confere e desfaz tudo. Esperado: `PLANO GRATIS TESTES OK`.
+2. Rodar `fase11_plano_gratis.sql`. Esperado: `PLANO GRATIS OK`, com a contagem de contas premium e grátis.
+3. Só depois publicar o `index.html` da v29-109.
+
+Quem tem validade vazia ou futura é premium. Validade vencida = plano grátis (a conta não é mais bloqueada).
+Para dar premium a alguém: em `perfis`, mudar `expira_em` para a data final. Limite de cards do grátis: função `limite_cards_gratis()`.
+Se a fase 8 ou a fase 10 for rodada de novo, rodar a fase 11 em seguida (as três definem regras das pastas de imagens).

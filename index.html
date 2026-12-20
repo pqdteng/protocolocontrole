@@ -1497,6 +1497,20 @@
         }
     </style>
 	    <style>
+        /* Planos (v29-109): a coroa marca o que é do Premium, só para quem está no plano grátis */
+        body.plano-gratis .so-premium::after { content: "\f521"; font-family: "Font Awesome 5 Free", "Font Awesome 6 Free"; font-weight: 900; font-size: 0.8em; margin-left: 6px; color: var(--accent-gold); }
+        .pl-motivo { background: var(--input-bg); border-left: 4px solid var(--accent-gold); border-radius: 8px; padding: 12px 14px; margin: 0 0 16px; color: var(--text-color); line-height: 1.5; }
+        .pl-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .pl-caixa { background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; color: var(--text-color); }
+        .pl-caixa.premium { border-color: var(--accent-gold); }
+        .pl-caixa h3 { margin: 0 0 4px; font-size: 18px; }
+        .pl-caixa .pl-seu { font-size: 13px; font-weight: 600; color: var(--accent-green); min-height: 20px; }
+        .pl-caixa ul { margin: 10px 0 0; padding-left: 18px; line-height: 1.5; }
+        .pl-caixa li { margin: 6px 0; }
+        .pl-rodape { margin: 16px 0 0; color: var(--text-color); opacity: 0.85; line-height: 1.5; font-size: 14px; }
+        .so-esgotado { display: none; }
+        body.vagas-esgotadas .so-esgotado { display: inline; }
+        @media (max-width: 640px) { .pl-grade { grid-template-columns: 1fr; } }
         .vagas-fundador-box {
             background: var(--hover-bg);
             border: 1px solid var(--accent-gold);
@@ -1510,7 +1524,6 @@
         }
         .vagas-fundador-box strong { font-size: 1.15em; }
         .vagas-fundador-box span { color: var(--text-color); opacity: 0.8; }
-        .vagas-fundador-box.esgotado { border-color: var(--accent-red); color: var(--accent-red); }
     </style>
     <style>
         /* ===== ENTRADA E PRIMEIROS PASSOS (v29-107) ===== */
@@ -1637,7 +1650,7 @@
                 <div class="ini-itens">
                     <div class="ini-item"><b>Edital verticalizado</b><p>Cada assunto com o seu progresso e o link do caderno.</p></div>
                     <div class="ini-item"><b>Avanço pelo seu acerto</b><p>São quatro fases por assunto. Você só consolida quando o desempenho mostra que aprendeu.</p></div>
-                    <div class="ini-item"><b>Flashcards com imagem</b><p>Anote ao lado da questão, cole diagramas e revise no intervalo certo.</p></div>
+                    <div class="ini-item"><b>Flashcards com imagem<span class="so-esgotado"> (Premium)</span></b><p>Anote ao lado da questão, cole diagramas e revise no intervalo certo.</p></div>
                     <div class="ini-item"><b>Cronograma da semana</b><p>Metas por dia, com o assunto escolhido por você ou pelo GPS.</p></div>
                     <div class="ini-item"><b>Relatórios e calendário de estudo</b><p>Veja onde você acerta, onde erra e quanto tempo dedicou a cada matéria.</p></div>
                     <div class="ini-item"><b>Ranking e sala de estudos</b><p>Estude em companhia de quem também está na preparação.</p></div>
@@ -1750,6 +1763,7 @@
                 <button class="nav-item" onclick="window.open('https://t.me/protocolocontrole', '_blank'); toggleMobileMenu();"><i class="fab fa-telegram-plane"></i> Grupo do Telegram</button>
                 <div class="nav-grupo">Conta e ajuda</div>
                 <button class="nav-item" onclick="openProfileModal(); toggleMobileMenu();"><i class="fas fa-user-circle"></i> Ficha do Aluno</button>
+                <button class="nav-item" onclick="abrirPlanos(); toggleMobileMenu();"><i class="fas fa-crown"></i> Planos</button>
                 <button class="nav-item" onclick="document.getElementById('platformTutorialModal').style.display='block'; toggleMobileMenu();"><i class="fas fa-laptop-code"></i> Guia da Plataforma</button>
                 <button class="nav-item" onclick="document.getElementById('tutorialModal').style.display='block'; toggleMobileMenu();"><i class="fas fa-book-reader"></i> Metodologias de Estudo</button>
             </div>
@@ -1989,7 +2003,7 @@
                             <button class="rank-tab-btn" id="tab-semana" onclick="switchLeaderboard('semanal')">SEMANAL</button>
                             <button class="rank-tab-btn" id="tab-mes" onclick="switchLeaderboard('mensal')">MENSAL</button>
                             <button class="rank-tab-btn" id="tab-geral" onclick="switchLeaderboard('geral')">GERAL</button>
-                            <button class="rank-tab-btn" id="tab-comparativo" onclick="switchLeaderboard('comparativo')" style="color:var(--accent-blue);"><i class="fas fa-chart-pie"></i> COMPARATIVO</button>
+                            <button class="rank-tab-btn so-premium" id="tab-comparativo" onclick="switchLeaderboard('comparativo')" style="color:var(--accent-blue);"><i class="fas fa-chart-pie"></i> COMPARATIVO</button>
                         </div>
 
                         <div id="leaderboard-table-wrap" style="overflow-x: auto;">
@@ -2100,9 +2114,9 @@
                     <div class="raiox-pills-bar">
                         <button type="button" class="raiox-pill active" id="btnDiario" onclick="switchReport('diario')">Dia</button>
                         <button type="button" class="raiox-pill" id="btnSemanal" onclick="switchReport('semanal')">Semana</button>
-                        <button type="button" class="raiox-pill" id="btnMensal" onclick="switchReport('mensal')">Mês</button>
-                        <button type="button" class="raiox-pill" id="btnAnual" onclick="switchReport('anual')">Ano</button>
-                        <button type="button" class="raiox-pill" id="btnGeral" onclick="switchReport('geral')">Tudo</button>
+                        <button type="button" class="raiox-pill so-premium" id="btnMensal" onclick="switchReport('mensal')">Mês</button>
+                        <button type="button" class="raiox-pill so-premium" id="btnAnual" onclick="switchReport('anual')">Ano</button>
+                        <button type="button" class="raiox-pill so-premium" id="btnGeral" onclick="switchReport('geral')">Tudo</button>
                     </div>
 
                     <div class="raiox-chart-container">
@@ -2659,6 +2673,7 @@
                 <strong id="profile-email" style="color:var(--text-color); font-size:1.05em; display:block; margin-bottom:12px;">--</strong>
                 <p style="margin:0 0 5px 0; color:#888; font-size:12px; text-transform:uppercase;">Vigência do Plano</p>
                 <strong id="profile-expiration" style="color:var(--accent-green); font-size:1.05em;">--</strong>
+                <a href="#" style="display:inline-block; margin-left:10px; color:var(--accent-blue); font-size:14px;" onclick="document.getElementById('profileModal').style.display='none'; abrirPlanos(); return false;">Ver os planos</a>
             </div>
             <div style="background: var(--hover-bg); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color);">
                 <label style="display:block; font-size:12px; color:var(--accent-blue); font-weight:bold; margin-bottom:12px; text-transform:uppercase;"><i class="fas fa-camera"></i> Foto de Perfil (Painel & Ranking)</label>
@@ -2681,6 +2696,40 @@
                 <input type="text" id="input-nickname" class="login-input" placeholder="Ex: Pqdt_Engenheiro" maxlength="15">
                 <button class="btn" id="btn-save-profile" style="background:var(--accent-orange); color:black; width:100%;" onclick="saveNickname()">SALVAR PERFIL NA NUVEM</button>
             </div>
+        </div>
+    </div>
+
+    <div id="planosModal" class="modal">
+        <div class="modal-content" style="max-width: 720px;">
+            <span class="close-btn" onclick="document.getElementById('planosModal').style.display='none'">&times;</span>
+            <h2 style="margin-top:0; color:var(--text-color);"><i class="fas fa-crown" style="color:var(--accent-gold)"></i> Planos</h2>
+            <p class="pl-motivo" id="pl-motivo" style="display:none;"></p>
+            <div class="pl-grade">
+                <div class="pl-caixa">
+                    <h3>Grátis</h3>
+                    <div class="pl-seu" id="pl-seu-gratis"></div>
+                    <ul>
+                        <li>Edital verticalizado, ciclo, GPS e registro de estudo</li>
+                        <li>Até <span id="pl-limite">100</span> flashcards de texto, com revisão espaçada</li>
+                        <li>Cronograma, calendário, ranking e Sala de Estudos</li>
+                        <li>Relatórios do dia e da semana</li>
+                        <li>1 edital próprio</li>
+                    </ul>
+                </div>
+                <div class="pl-caixa premium">
+                    <h3>Premium</h3>
+                    <div class="pl-seu" id="pl-seu-premium"></div>
+                    <ul>
+                        <li>Tudo do plano grátis</li>
+                        <li>Imagens e desenhos nos flashcards</li>
+                        <li>Flashcards à vontade (até 5.000)</li>
+                        <li>Relatórios do mês, do ano e de todo o período</li>
+                        <li>Comparativo do seu desempenho com o dos outros alunos</li>
+                        <li>Até 5 editais próprios</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="pl-rodape" id="pl-rodape"></p>
         </div>
     </div>
 
@@ -2945,6 +2994,18 @@
                     <li><b>Moedas 🪙</b>: cada dia com 100+ questões vale 50 moedas, e cada dia com 2h+ de estudo vale mais 50.</li>
                     <li><b>Escudo da sequência 🛡️</b>: clique nas moedas para abrir a loja. Cada escudo custa 300 moedas, e você guarda até 2. Num dia sem estudo, o escudo é usado <b>sozinho</b> e mantém a sua sequência. O dia protegido não soma à sequência, só evita perdê-la.</li>
                     <li><b>Patentes 🏅</b>: sobem com o total de questões resolvidas, de Iniciante até Lenda.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary>👑 Plano grátis e Premium</summary>
+                <div class="met-corpo">
+                  <p>O plano grátis cobre o estudo do dia a dia: edital, ciclo, GPS, registro, cronograma, calendário, ranking, Sala de Estudos, flashcards de texto com limite e 1 edital próprio.</p>
+                  <p>O Premium acrescenta imagens e desenhos nos flashcards, cards à vontade, relatórios de períodos longos, o comparativo e até 5 editais próprios. Veja a lista completa no menu, em <b>Planos</b>.</p>
+                  <ul>
+                    <li><b>Fundadores</b>: têm o Premium por 5 anos, sem pagar nada.</li>
+                    <li><b>Se o Premium acabar</b>: nada é apagado. Os cards, as imagens e os editais continuam abertos, e você segue no plano grátis.</li>
                   </ul>
                 </div>
               </details>
@@ -3482,7 +3543,7 @@ Gostaria que fizesse:
             const r = await auth('signup', { email: email, password: senha, data: { nickname: pre.nickname || nickname } });
             if (!r.ok) return { status: 'erro', mensagem: mensagemAuth(r) };
             // Sem sessão = o Supabase pede confirmação por e-mail antes do primeiro login
-            return r.j.access_token ? { status: 'sucesso' } : { status: 'sucesso', confirmar: true };
+            return { status: 'sucesso', confirmar: !r.j.access_token, plano: pre.plano };
         }
 
         async function trocarSenha(email, codigo, novaSenha) {
@@ -4067,9 +4128,9 @@ Gostaria que fizesse:
         try {
             let data = await chamarAcaoPublica('cadastro', { email: e, senha: s, nickname: n }, 25000);
             if (data.status === "sucesso") {
-                alert(data.confirmar
+                alert((data.plano === 'gratis' ? "As vagas de fundador já foram preenchidas, então a sua conta começa no plano grátis. " : "") + (data.confirmar
                     ? "Conta criada! Enviamos um link de confirmação para " + e + ". Clique nele (confira também o spam) e depois entre no painel."
-                    : "Conta ativada! Agora é só entrar no painel.");
+                    : "Conta ativada! Agora é só entrar no painel."));
                 showScreen('login');
             } else {
                 alert(trocarCodinome(data.mensagem) || "Não foi possível concluir o cadastro.");
@@ -4330,6 +4391,7 @@ Gostaria que fizesse:
 
             globalExpiration= data.expiration || "Vitalício"; 
             globalNickname = data.nickname || "Aluno"; 
+            aplicarPlano(data);
             if (typeof data.avatar !== "undefined") {
                 globalAvatar = data.avatar || "";
                 localStorage.setItem('pqdtAvatar', globalAvatar);
@@ -4710,6 +4772,7 @@ Gostaria que fizesse:
     let currentCompPerfilMode = 'radar';
 
         function switchLeaderboard(type) {
+        if (type === 'comparativo' && soPremium('O comparativo com os outros alunos faz parte do Premium.')) return;
         currentRankingTab = type;
         document.querySelectorAll('#view-ranking-view .rank-tab-btn').forEach(b => b.classList.remove('active'));
         
@@ -5112,6 +5175,37 @@ Gostaria que fizesse:
         let fileInput = document.getElementById('input-avatar-file');
         if (fileInput) fileInput.value = "";
         renderAvatarInsideElement('profile-modal-avatar-preview', "", globalNickname);
+    }
+
+    // ----- Planos (v29-109). Quem decide é o servidor; aqui a tela só avisa antes. Sem a informação, vale o acesso completo. -----
+    var planoGratis = false, planoLimiteCards = 100, planoVenceu = '';
+    function aplicarPlano(data) {
+        planoGratis = data.plano === 'gratis';
+        planoLimiteCards = Number(data.limiteCards) || 100;
+        planoVenceu = data.premiumVenceu || '';
+        document.body.classList.toggle('plano-gratis', planoGratis);
+        if (planoGratis && currentRankingTab === 'comparativo') currentRankingTab = 'diario';
+        if (planoGratis && ['mensal', 'anual', 'geral'].includes(currentReportMode)) switchReport('semanal');
+    }
+    // Devolve true (e abre os planos) quando o recurso não está no plano do aluno
+    function soPremium(motivo) {
+        if (!planoGratis) return false;
+        abrirPlanos(motivo);
+        return true;
+    }
+    function abrirPlanos(motivo) {
+        let m = document.getElementById('pl-motivo');
+        m.textContent = motivo || '';
+        m.style.display = motivo ? 'block' : 'none';
+        setSafeText('pl-limite', planoLimiteCards);
+        setSafeText('pl-seu-gratis', planoGratis ? 'Seu plano atual' : '');
+        setSafeText('pl-seu-premium', planoGratis ? '' : (globalExpiration === 'Vitalício' ? 'Seu plano atual, sem data para acabar' : 'Seu plano atual, até ' + globalExpiration));
+        setSafeText('pl-rodape', planoGratis
+            ? (planoVenceu ? `O seu Premium terminou em ${planoVenceu}. Tudo o que você criou continua guardado e aberto para consulta. ` : '') + 'A assinatura do Premium ainda não está à venda. Quando abrir, o aviso sai no grupo do Telegram.'
+            : 'Você já tem todos os recursos. Se o período acabar, nada do que você criou é apagado: a conta continua no plano grátis.');
+        let j = document.getElementById('planosModal');
+        if (j.parentElement !== document.body || j.nextElementSibling) document.body.appendChild(j); // por cima da janela que estiver aberta
+        j.style.display = 'block';
     }
 
     function openProfileModal() { 
@@ -6041,6 +6135,7 @@ Gostaria que fizesse:
 
     function abrirMontarEdital(id, copia) {
         let e = id ? editaisAlunosGlobal.meus.find(x => String(x.id) === String(id)) : null;
+        if (!e && editaisAlunosGlobal.meus.length >= 1 && soPremium('O plano grátis permite 1 edital próprio. Você pode editar o que já tem, ou excluir para montar outro.')) return;
         if (!e && !copia && editaisAlunosGlobal.meus.length >= 5) return alert("Você já tem 5 editais próprios. Exclua um para montar outro.");
         let base = e || copia || null;
         meEstado = { id: e ? e.id : null, chaveAntiga: e ? e.chave : null, compartilhado: e ? !!e.compartilhado : false,
@@ -7732,6 +7827,7 @@ Gostaria que fizesse:
     }
 
     function switchReport(m) { 
+        if (['mensal', 'anual', 'geral'].includes(m) && soPremium('Os relatórios do mês, do ano e de todo o período fazem parte do Premium. No grátis você acompanha o dia e a semana.')) return;
         currentReportMode = m;
         reportOffset = 0;
         let mapBtns = {
@@ -9050,7 +9146,7 @@ Gostaria que fizesse:
         if (st) {
             let materias = flashcardsGlobal ? new Set(flashcardsGlobal.map(c => c.materia || '—')).size : '–';
             st.innerHTML = `
-                <div class="fc-stat"><strong>${resumoFlashcards.total}</strong><span>Cards</span></div>
+                <div class="fc-stat"><strong>${resumoFlashcards.total}</strong><span>${planoGratis ? 'de ' + planoLimiteCards + ' cards' : 'Cards'}</span></div>
                 <div class="fc-stat"><strong style="color:var(--accent-orange)">${n}</strong><span>Para hoje</span></div>
                 <div class="fc-stat"><strong style="color:var(--accent-green)">${resumoFlashcards.revisadosHoje}</strong><span>Revisados hoje</span></div>
                 <div class="fc-stat"><strong>${materias}</strong><span>Matérias</span></div>`;
@@ -9165,6 +9261,7 @@ Gostaria que fizesse:
     function abrirNovoFlashcard(dados, opcoes) {
         if (BACKEND !== 'supabase') return alert('Os flashcards funcionam só no servidor novo. Abra a plataforma sem ?backend=sheets no endereço.');
         dados = dados || {};
+        if (!dados.id && resumoFlashcards.total >= planoLimiteCards && soPremium(`Você chegou aos ${planoLimiteCards} flashcards do plano grátis. Os seus cards continuam na revisão. Para criar outro, exclua um que você já domina ou passe para o Premium.`)) return;
         let lateral = !!(opcoes && opcoes.lateral);
         document.getElementById('flashcardModal').classList.toggle('fc-lateral', lateral);
         document.body.classList.toggle('fc-ao-lado', lateral);
@@ -9813,7 +9910,7 @@ Gostaria que fizesse:
         let cheia = fcImagens.lista.length + fcImagens.preparando >= FC_MAX_IMAGENS;
         area.innerHTML = fcImagens.lista.map((i, n) => `<div class="fc-mini"><img alt="Imagem ${n + 1}" data-mini="${n}">${i.blob ? `<span>${Math.max(1, Math.round(i.blob.size / 1024))} KB</span>` : ''}<button type="button" onclick="removerImagemCard(${n})" aria-label="Tirar imagem ${n + 1}">&times;</button></div>`).join('')
             + (fcImagens.preparando ? '<span class="fc-desenho-carregando"><i class="fas fa-spinner fa-spin"></i> Preparando...</span>' : '')
-            + (cheia ? '' : `<button type="button" class="btn fc-img-add" onclick="document.getElementById('fc-imagens-arquivo').click()"><i class="fas fa-image"></i> Adicionar imagem</button>`)
+            + (cheia ? '' : `<button type="button" class="btn fc-img-add" onclick="if (!soPremium('Imagens nos flashcards fazem parte do Premium.')) document.getElementById('fc-imagens-arquivo').click()"><i class="fas fa-image"></i> <span class="so-premium">Adicionar imagem</span></button>`)
             + `<small>${cheia ? `Máximo de ${FC_MAX_IMAGENS} imagens por card.` : `Copie a imagem (ou um recorte da tela) e cole com <b>Ctrl+V</b>. Até ${FC_MAX_IMAGENS}, reduzidas sozinhas para 200 KB. Aparecem junto com a resposta.`}</small>`;
         area.querySelectorAll('[data-mini]').forEach(el => {
             let i = fcImagens.lista[+el.dataset.mini];
@@ -9845,6 +9942,7 @@ Gostaria que fizesse:
         throw new Error('Não consegui reduzir esta imagem para 200 KB. Recorte só a parte importante.');
     }
     async function adicionarImagensCard(arquivos) {
+        if (soPremium('Imagens nos flashcards fazem parte do Premium. O texto do card continua aqui, é só fechar esta janela.')) return;
         let vez = fcImagens.vez;
         for (let arq of arquivos) {
             if (fcImagens.vez !== vez) return; // o formulário já é de outro card
@@ -9928,7 +10026,7 @@ Gostaria que fizesse:
         if (!area) return;
         let tem = fcDesenho.novo || (fcDesenho.original && !fcDesenho.remover);
         if (!tem) {
-            area.innerHTML = `<button type="button" class="btn" style="background:transparent; color:var(--accent-purple); border:1px dashed var(--accent-purple);" onclick="desenharNoCardForm()"><i class="fas fa-signature"></i> Desenhar no card</button>
+            area.innerHTML = `<button type="button" class="btn" style="background:transparent; color:var(--accent-purple); border:1px dashed var(--accent-purple);" onclick="desenharNoCardForm()"><i class="fas fa-signature"></i> <span class="so-premium">Desenhar no card</span></button>
                 <small>Mesa digitalizadora, mouse ou dedo. O desenho aparece junto com a resposta, na revisão.</small>`;
             return;
         }
@@ -9943,6 +10041,7 @@ Gostaria que fizesse:
         } else obterDesenho(fcDesenho.original).then(d => { img.src = d.url; }).catch(() => { img.alt = 'Não foi possível abrir o desenho'; });
     }
     async function desenharNoCardForm() {
+        if (soPremium('Desenhos nos flashcards fazem parte do Premium.')) return;
         let fundo = fcDesenho.novo;
         if (!fundo && fcDesenho.original && !fcDesenho.remover) {
             try { fundo = (await obterDesenho(fcDesenho.original)).blob; }
@@ -9975,6 +10074,7 @@ Gostaria que fizesse:
     function abrirQuadroRevisao() {
         let r = revisaoFC;
         if (!r || r.parcial || r.idx >= r.fila.length || quadro) return;
+        if (soPremium('O quadro de desenho dos flashcards faz parte do Premium.')) return;
         let c = r.fila[r.idx];
         if (!r.rascunho || r.rascunho.id !== c.id) r.rascunho = { id: c.id, tracos: [] };
         let abrir = fundo => abrirQuadro({ fundo: fundo, tracos: r.rascunho.tracos, rotuloSalvar: 'Salvar no card',
@@ -10598,12 +10698,12 @@ Gostaria que fizesse:
 
             let html = restantes > 0
                 ? `<i class="fas fa-fire"></i> <strong>${restantes}</strong> de ${limite} vagas de fundador restantes <span>• ${anos} anos de acesso</span>`
-                : `<i class="fas fa-lock"></i> Vagas de fundador esgotadas <span>• novos e-mails entram na lista de espera</span>`;
+                : `<i class="fas fa-check"></i> <strong>Plano grátis</strong> aberto <span>• as ${limite} vagas de fundador já foram preenchidas</span>`;
             caixas.forEach(c => {
                 c.innerHTML = html;
                 c.style.display = 'block';
-                c.classList.toggle('esgotado', restantes <= 0);
             });
+            document.body.classList.toggle('vagas-esgotadas', restantes <= 0);
         } catch (err) {
             clearTimeout(timeoutId); // falha silenciosa: a faixa simplesmente não aparece
         }
