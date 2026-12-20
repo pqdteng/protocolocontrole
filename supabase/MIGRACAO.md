@@ -247,3 +247,11 @@ Limites por aluno: 5 publicações e 40 comentários por dia. Com 3 denúncias, 
 4. Só depois publicar o `index.html` da v29-113.
 
 Quem publica é a função `radar`, uma vez por dia, quando alguém abre a plataforma a partir das 6h. Se a fase 12 for rodada de novo, rodar a 13 em seguida.
+
+## Fase 14: Dúvidas por matéria e aviso de resposta (v29-114)
+
+1. Rodar `teste_duvidas_mural.sql` (ensaio, desfaz tudo). Esperado: `DUVIDAS DO MURAL TESTES OK`.
+2. Rodar `fase14_duvidas_mural.sql`. Esperado: `DUVIDAS DO MURAL OK`.
+3. Só depois publicar o `index.html` da v29-114.
+
+Se a fase 12 ou a 13 for rodada de novo, rodar a 14 em seguida.

@@ -1345,6 +1345,15 @@
         body.light-mode .mu-selo.ruim { color: #A40E26; }
         body.light-mode .mu-topo h3, body.light-mode .mu-regras summary, body.light-mode .mu-filtro.ativo { color: #0969DA; }
         .mu-texto { margin: 0 0 12px; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .mu-materia { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 10px; padding: 3px 10px; margin: 0 6px 8px 0; background: rgba(88, 166, 255, 0.14); color: var(--accent-blue); overflow-wrap: anywhere; }
+        .mu-materia.ok { background: rgba(63, 185, 80, 0.16); color: #56D364; }
+        body.light-mode .mu-materia { color: #0550AE; }
+        body.light-mode .mu-materia.ok { color: #116329; }
+        .mu select { max-width: 100%; box-sizing: border-box; background: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-color); border-radius: 8px; padding: 10px 12px; font-size: 16px; }
+        .mu-resposta { display: block; width: 100%; text-align: left; font: inherit; color: var(--text-color); cursor: pointer; }
+        .mu-resposta.nova { border-color: var(--accent-blue); }
+        .mu-resposta:hover { background: var(--hover-bg); }
+        .mu-resposta .mu-texto { margin: 6px 0 0; }
         .mu-noticias { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
         .mu-noticias a { display: block; background: var(--hover-bg); border-radius: 8px; padding: 10px 12px; color: var(--text-color); text-decoration: none; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
         .mu-noticias a:hover { outline: 1px solid var(--accent-blue); }
@@ -2201,11 +2210,16 @@
                         </div>
                         <div id="mu-escrever">
                             <div id="mu-meu-dia" style="display:none; margin-top:14px;"></div>
+                            <div id="mu-campo-materia" style="display:none; margin-top:14px;">
+                                <label for="mu-materia" style="display:block; margin-bottom:6px; font-size:14px; font-weight:600;">Matéria da dúvida</label>
+                                <select id="mu-materia" style="width:100%;"></select>
+                            </div>
                             <label for="mu-texto" id="mu-rotulo" style="display:block; margin:14px 0 6px; font-size:14px; font-weight:600;">Escreva para a turma</label>
                             <textarea id="mu-texto" rows="3" maxlength="1000" placeholder="Conte como foi o estudo, peça uma dica ou ajude alguém" oninput="contarTextoMural()"></textarea>
                             <div class="mu-linha">
                                 <button type="button" class="btn" id="mu-publicar" style="background:var(--accent-green); color:#fff; padding:10px 16px; font-size:14px;" onclick="publicarMural()">Publicar</button>
                                 <button type="button" class="btn ea-btn" id="mu-btn-dia" style="padding:10px 14px; font-size:14px;" onclick="prepararMeuDia()"><i class="fas fa-chart-bar"></i> Postar meu dia</button>
+                                <button type="button" class="btn ea-btn" id="mu-btn-duvida" style="padding:10px 14px; font-size:14px;" onclick="modoMural(mural.modo === 'duvida' ? '' : 'duvida')"><i class="fas fa-question-circle"></i> Tirar uma dúvida</button>
                                 <label id="mu-aviso-linha" style="display:none; font-size:14px;"><input type="checkbox" id="mu-aviso"> Aviso fixado no topo</label>
                                 <span class="mu-conta" id="mu-conta">0/1000</span>
                             </div>
@@ -2217,6 +2231,7 @@
                                 <li>Trate todo mundo com respeito. Ofensa, assédio e preconceito resultam em bloqueio.</li>
                                 <li>Não divulgue telefone, endereço, documentos nem dados de outras pessoas.</li>
                                 <li>Nada de propaganda, venda, pedido de dinheiro ou material pirata.</li>
+                                <li>Nas dúvidas, explique com as suas palavras. Não copie trechos de cursos ou livros.</li>
                                 <li>Viu algo errado? Use <b>Denunciar</b>. A equipe revisa.</li>
                             </ul>
                         </details>
@@ -2225,10 +2240,17 @@
                         <button type="button" class="mu-filtro ativo" data-f="tudo" onclick="filtrarMural('tudo')">Tudo</button>
                         <button type="button" class="mu-filtro" data-f="dia" onclick="filtrarMural('dia')">Dia a dia</button>
                         <button type="button" class="mu-filtro" data-f="conversa" onclick="filtrarMural('conversa')">Conversas</button>
+                        <button type="button" class="mu-filtro" data-f="duvida" onclick="filtrarMural('duvida')">Dúvidas</button>
+                        <button type="button" class="mu-filtro" data-f="respostas" id="mu-f-respostas" onclick="filtrarMural('respostas')">Respostas para mim</button>
                         <button type="button" class="mu-filtro" data-f="noticia" onclick="filtrarMural('noticia')">Notícias</button>
                         <button type="button" class="mu-filtro" data-f="aviso" onclick="filtrarMural('aviso')">Avisos</button>
                         <button type="button" class="mu-filtro" data-f="denuncias" id="mu-f-denuncias" style="display:none;" onclick="filtrarMural('denuncias')">Denúncias</button>
                     </div>
+                    <div id="mu-sub-duvida" class="mu-linha" style="display:none; margin-top:0;">
+                        <select id="mu-sub-materia" aria-label="Filtrar por matéria" onchange="carregarMural()"></select>
+                        <label style="font-size:14px;"><input type="checkbox" id="mu-sub-abertas" onchange="carregarMural()"> Só as não resolvidas</label>
+                    </div>
+                    <button type="button" class="btn ea-btn" id="mu-voltar" style="display:none; padding:10px 14px; font-size:14px; justify-self:start;" onclick="filtrarMural('respostas')"><i class="fas fa-arrow-left"></i> Voltar às respostas</button>
                     <div id="mu-lista" style="display:grid; grid-template-columns:minmax(0, 1fr); gap:14px;"></div>
                     <button type="button" class="btn ea-btn" id="mu-mais" style="display:none; padding:12px; font-size:14px;" onclick="carregarMural(true)">Ver publicações mais antigas</button>
                 </div>
@@ -2808,6 +2830,8 @@
                   <ul>
                     <li><b>Postar meu dia</b>: a plataforma preenche as questões, o acerto e o tempo de hoje. Escreva algo se quiser e toque em <b>Publicar meu dia</b>. Estudou mais depois? Poste de novo e os números são atualizados.</li>
                     <li><b>Conversas</b>: escreva no campo de texto e toque em <b>Publicar</b>. São até 5 publicações por dia.</li>
+                    <li><b>Dúvidas</b>: toque em <b>Tirar uma dúvida</b>, escolha a matéria e pergunte. No filtro <b>Dúvidas</b> dá para ver só uma matéria. Quando entender, toque em <b>Marcar como resolvida</b>.</li>
+                    <li><b>Respostas para mim</b>: mostra quem comentou no que você publicou e quem respondeu às dúvidas em que você ajudou. O número no menu avisa quando chega uma nova.</li>
                     <li><b>Apoiar e comentar</b>: os botões ficam embaixo de cada publicação.</li>
                     <li><b>Notícias</b>: uma vez por dia, o Radar de Editais publica as principais notícias de concursos, com o link da fonte.</li>
                     <li><b>Avisos</b>: novidades da equipe, fixadas no topo.</li>
@@ -10140,9 +10164,9 @@ Gostaria que fizesse:
         return pat;
     }
 
-    // ===== MURAL DOS ALUNOS (v29-111, fase12_mural.sql) =====
+    // ===== MURAL DOS ALUNOS (v29-111 a v29-114: fase12_mural.sql, fase13_noticias_mural.sql e fase14_duvidas_mural.sql) =====
     // Todo texto de aluno passa por escapeHTML. Os botões recebem só números (id), nunca texto.
-    let mural = { filtro: 'tudo', posts: [], fixados: [], comentarios: {}, fotos: {}, admin: false, mais: false, modoDia: false, pedido: 0, den: 0, bloqueados: [] };
+    let mural = { filtro: 'tudo', posts: [], fixados: [], comentarios: {}, fotos: {}, admin: false, mais: false, modo: '', pedido: 0, den: 0, resp: 0, novas: 0, bloqueados: [] };
     let muralConferidoEm = 0;
 
     function tempoMural(ms) {
@@ -10181,10 +10205,15 @@ Gostaria que fizesse:
     async function carregarMural(maisAntigas) {
         let lista = document.getElementById('mu-lista');
         let pedido = ++mural.pedido; // só vale a resposta do último clique
+        document.getElementById('mu-sub-duvida').style.display = mural.filtro === 'duvida' ? 'flex' : 'none';
+        document.getElementById('mu-voltar').style.display = 'none';
         if (mural.filtro === 'denuncias') return carregarDenunciasMural(pedido);
+        if (mural.filtro === 'respostas') return carregarRespostasMural(pedido);
         if (!maisAntigas && !mural.posts.length) lista.innerHTML = '<div class="mu-caixa mu-vazio"><i class="fas fa-spinner fa-spin"></i> Carregando o Mural...</div>';
         let antes = maisAntigas && mural.posts.length ? mural.posts[mural.posts.length - 1].id : null;
-        let r = await pedirMural('mural_feed', { p_filtro: mural.filtro, p_antes: antes });
+        let r = mural.filtro === 'duvida'
+            ? await pedirMural('mural_duvidas', { p_materia: document.getElementById('mu-sub-materia').value || null, p_abertas: document.getElementById('mu-sub-abertas').checked, p_antes: antes })
+            : await pedirMural('mural_feed', { p_filtro: mural.filtro, p_antes: antes });
         if (pedido !== mural.pedido) return;
         if (!r || r.status !== 'sucesso') {
             if (maisAntigas || mural.posts.length) return erroMural(r);
@@ -10197,15 +10226,69 @@ Gostaria que fizesse:
         else { mural.posts = r.posts; mural.fixados = r.fixados; mural.comentarios = {}; }
         document.getElementById('mu-escrever').style.display = r.bloqueado ? 'none' : 'block';
         document.getElementById('mu-bloqueado').style.display = r.bloqueado ? 'block' : 'none';
-        document.getElementById('mu-aviso-linha').style.display = r.admin ? 'inline-block' : 'none';
+        document.getElementById('mu-aviso-linha').style.display = r.admin && !mural.modo ? 'inline-block' : 'none';
         document.getElementById('mu-f-denuncias').style.display = r.admin ? 'inline-block' : 'none';
+        if (mural.filtro === 'duvida' && !antes) preencherMateriasMural(r.materias || []);
         if (mural.filtro === 'tudo' && !antes) {
             let ultimo = Math.max(0, ...r.posts.concat(r.fixados).map(p => p.id));
             localStorage.setItem('pqdtMuralVisto', String(ultimo));
-            atualizarBadgeMural(0, mural.den);
+            atualizarBadgeMural(0, mural.den, mural.resp);
         }
         renderMural();
         buscarFotosMural(r.posts.concat(r.fixados).filter(p => p.tipo !== 'noticia').map(p => p.autor));
+    }
+
+    // Matérias com dúvida no filtro; a escolhida continua na lista mesmo sem dúvida aberta
+    function preencherMateriasMural(materias) {
+        let sel = document.getElementById('mu-sub-materia'), atual = sel.value;
+        if (atual && !materias.some(m => m.nome === atual)) materias = materias.concat({ nome: atual, abertas: 0 });
+        sel.innerHTML = '<option value="">Todas as matérias</option>' + materias.map(m => `<option value="${escapeHTML(m.nome)}">${escapeHTML(m.nome)}${Number(m.abertas) ? ` (${Number(m.abertas)})` : ''}</option>`).join('');
+        sel.value = atual;
+    }
+    // Matérias para perguntar: as do edital ativo primeiro, depois o catálogo
+    function opcoesMateriaMural() {
+        let doEdital = materiasDoEditalAtivo().map(m => m.nome), ja = new Set(doEdital.map(n => n.toLowerCase()));
+        let outras = [...new Set(TODAS_MATERIAS.map(m => m.nome))].filter(n => !ja.has(n.toLowerCase())).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        let op = l => l.map(n => `<option value="${escapeHTML(n.slice(0, 120))}">${escapeHTML(n)}</option>`).join('');
+        return '<option value="">Escolha a matéria</option>' + (doEdital.length ? `<optgroup label="Do seu edital">${op(doEdital)}</optgroup>` : '') + `<optgroup label="${doEdital.length ? 'Outras matérias' : 'Matérias'}">${op(outras)}</optgroup>`;
+    }
+
+    // ---- respostas para mim
+    async function carregarRespostasMural(pedido) {
+        let lista = document.getElementById('mu-lista');
+        document.getElementById('mu-mais').style.display = 'none';
+        let r = await pedirMural('mural_respostas');
+        if (pedido !== mural.pedido) return;
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        mural.posts = []; mural.fixados = []; mural.comentarios = {};
+        lista.innerHTML = r.respostas.map(x => {
+            let onde = x.tipo === 'duvida' ? (x.minha ? 'respondeu à sua dúvida' : 'também respondeu a uma dúvida') + (x.materia ? ` de ${escapeHTML(x.materia)}` : '') : 'comentou na sua publicação';
+            return `<button type="button" class="mu-caixa mu-resposta${x.nova ? ' nova' : ''}" onclick="abrirPostMural(${Number(x.post)})"><b>${escapeHTML(x.autor)}</b> ${onde}${x.nova ? '<span class="mu-selo">Nova</span>' : ''}
+                <small style="display:block; opacity:0.75;">${tempoMural(x.em)}</small><p class="mu-texto">${escapeHTML(x.texto)}${x.texto.length >= 200 ? '...' : ''}</p></button>`;
+        }).join('') || '<div class="mu-caixa mu-vazio">Nenhuma resposta ainda. Quando alguém comentar no que você publicou, aparece aqui.</div>';
+        if (!r.respostas.some(x => x.nova)) return atualizarBadgeMural(mural.novas, mural.den, 0);
+        let v = await pedirMural('mural_respostas_vistas', { p_ate: Number(r.respostas[0].id) });
+        if (v && v.status === 'sucesso') atualizarBadgeMural(mural.novas, mural.den, 0);
+    }
+    async function abrirPostMural(id) {
+        let pedido = ++mural.pedido;
+        let r = await pedirMural('mural_post', { p_id: id });
+        if (pedido !== mural.pedido) return;
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        mural.admin = !!r.admin; mural.mais = false;
+        mural.posts = [r.post]; mural.fixados = []; mural.comentarios = {};
+        document.getElementById('mu-voltar').style.display = 'inline-block';
+        renderMural();
+        document.getElementById('mu-voltar').scrollIntoView({ block: 'start' });
+        if (r.post.tipo !== 'noticia') buscarFotosMural([r.post.autor]);
+        abrirComentariosMural(id);
+    }
+    async function resolverMural(id, resolvida) {
+        let r = await pedirMural('mural_resolver', { p_id: id, p_resolvida: resolvida }), p = postMural(id);
+        if (!r || r.status !== 'sucesso') return erroMural(r);
+        if (p) p.resolvida = r.resolvida;
+        atualizarPostMural(id);
+        mostrarToastTatico(r.resolvida ? 'Dúvida marcada como resolvida.' : 'Dúvida reaberta.', "var(--accent-green)");
     }
 
     async function buscarFotosMural(nicks) {
@@ -10225,7 +10308,7 @@ Gostaria que fizesse:
         let todos = mural.fixados.concat(mural.posts);
         document.getElementById('mu-lista').innerHTML = todos.length
             ? todos.map(p => `<article class="${classePostMural(p)}" id="mu-p-${Number(p.id)}">${htmlPostMural(p)}</article>`).join('')
-            : `<div class="mu-caixa mu-vazio">${mural.filtro === 'aviso' ? 'Nenhum aviso por enquanto.' : 'Ainda não há publicações aqui. Que tal começar contando como foi o seu dia?'}</div>`;
+            : `<div class="mu-caixa mu-vazio">${mural.filtro === 'aviso' ? 'Nenhum aviso por enquanto.' : mural.filtro === 'duvida' ? 'Nenhuma dúvida por aqui. Para perguntar, toque em <b>Tirar uma dúvida</b>.' : 'Ainda não há publicações aqui. Que tal começar contando como foi o seu dia?'}</div>`;
         document.getElementById('mu-mais').style.display = mural.mais ? 'block' : 'none';
     }
     function atualizarPostMural(id) { // redesenha só uma publicação e guarda o comentário que estava sendo escrito
@@ -10251,14 +10334,17 @@ Gostaria que fizesse:
     }
     function htmlPostMural(p) {
         let id = Number(p.id), coms = mural.comentarios[id];
-        let rotulo = p.tipo === 'dia' ? `Dia de estudo ${escapeHTML(p.dia)}` : p.tipo === 'noticia' ? `Publicação automática ${escapeHTML(p.dia)}` : p.tipo === 'aviso' ? (p.fixado ? 'Aviso fixado' : 'Aviso') : 'Conversa';
+        let rotulo = p.tipo === 'dia' ? `Dia de estudo ${escapeHTML(p.dia)}` : p.tipo === 'noticia' ? `Publicação automática ${escapeHTML(p.dia)}` : p.tipo === 'aviso' ? (p.fixado ? 'Aviso fixado' : 'Aviso') : p.tipo === 'duvida' ? 'Dúvida' : 'Conversa';
+        let duv = p.tipo === 'duvida';
         let acoes = `<button type="button" class="mu-ac${p.apoiei ? ' sim' : ''}" aria-pressed="${!!p.apoiei}" onclick="apoiarMural(${id})"><i class="fas fa-fire"></i> ${contagemMural(p.apoios, 'apoio', 'apoios')}</button>
-            <button type="button" class="mu-ac" aria-expanded="${!!coms}" onclick="abrirComentariosMural(${id})"><i class="fas fa-comment"></i> ${contagemMural(p.comentarios, 'comentário', 'comentários')}</button>`;
+            <button type="button" class="mu-ac" aria-expanded="${!!coms}" onclick="abrirComentariosMural(${id})"><i class="fas fa-comment"></i> ${duv ? contagemMural(p.comentarios, 'resposta', 'respostas') : contagemMural(p.comentarios, 'comentário', 'comentários')}</button>`;
+        if (duv && (p.meu || mural.admin)) acoes += `<button type="button" class="mu-ac" onclick="resolverMural(${id}, ${!p.resolvida})"><i class="fas fa-${p.resolvida ? 'undo' : 'check'}"></i> ${p.resolvida ? 'Reabrir' : 'Marcar como resolvida'}</button>`;
         if (p.meu) acoes += `<button type="button" class="mu-ac dir" onclick="excluirMural('post', ${id})"><i class="fas fa-trash"></i> Excluir</button>`;
         else if (!mural.admin && p.tipo !== 'noticia') acoes += `<button type="button" class="mu-ac dir" onclick="denunciarMural('post', ${id})"><i class="fas fa-flag"></i> Denunciar</button>`;
         if (mural.admin) acoes += botoesEquipeMural('post', p);
         let foto = p.tipo === 'noticia' ? '<div class="user-avatar-circle mu-foto"><i class="fas fa-satellite-dish"></i></div>' : `<div data-nick="${escapeHTML(p.autor)}">${fotoMural(p.autor)}</div>`;
         return `<div class="mu-autor">${foto}<div style="min-width:0;"><b>${escapeHTML(p.autor)}</b>${seloMural(p)}<small>${rotulo}, ${tempoMural(p.em)}</small></div></div>
+            ${duv ? `<span class="mu-materia">${escapeHTML(p.materia)}</span>${p.resolvida ? '<span class="mu-materia ok"><i class="fas fa-check"></i> Resolvida</span>' : ''}` : ''}
             ${p.texto ? `<p class="mu-texto">${escapeHTML(p.texto)}</p>` : ''}
             ${p.tipo === 'dia' ? numerosMural(p.questoes, p.acertos, p.minutos) : ''}
             ${p.tipo === 'noticia' && Array.isArray(p.noticias) ? `<ul class="mu-noticias">${p.noticias.map(n => `<li><a href="${escapeHTML(linkSeguro(n.link))}" target="_blank" rel="noopener noreferrer">${escapeHTML(n.titulo)}<small>Ler em ${escapeHTML(n.fonte || 'site da notícia')} <i class="fas fa-external-link-alt"></i></small></a></li>`).join('')}</ul>` : ''}
@@ -10266,7 +10352,7 @@ Gostaria que fizesse:
             ${coms ? htmlComentariosMural(p, coms) : ''}`;
     }
     function htmlComentariosMural(p, coms) {
-        let id = Number(p.id);
+        let id = Number(p.id), duv = p.tipo === 'duvida';
         let linhas = coms.map(c => {
             let cid = Number(c.id);
             let ac = c.meu ? `<button type="button" class="mu-ac" onclick="excluirMural('comentario', ${cid}, ${id})">Excluir</button>`
@@ -10275,35 +10361,49 @@ Gostaria que fizesse:
             return `<div class="mu-com"><div data-nick="${escapeHTML(c.autor)}" data-p="1">${fotoMural(c.autor, true)}</div><div><b>${escapeHTML(c.autor)}</b>${seloMural(c)} <small style="opacity:0.75;">${tempoMural(c.em)}</small><p class="mu-texto">${escapeHTML(c.texto)}</p>${ac}</div></div>`;
         }).join('');
         let podeEscrever = !p.oculto && document.getElementById('mu-escrever').style.display !== 'none';
-        return `<div class="mu-coments">${linhas || '<div style="font-size:14px; opacity:0.8;">Nenhum comentário ainda.</div>'}
-            ${podeEscrever ? `<div><textarea rows="2" maxlength="500" id="mu-c-${id}" aria-label="Escrever comentário" placeholder="Escreva um comentário"></textarea>
-            <button type="button" class="btn ea-btn" style="margin-top:6px; padding:9px 14px; font-size:14px;" onclick="comentarMural(${id}, this)">Comentar</button></div>` : ''}</div>`;
+        return `<div class="mu-coments">${linhas || '<div style="font-size:14px; opacity:0.8;">' + (duv ? 'Ninguém respondeu ainda.' : 'Nenhum comentário ainda.') + '</div>'}
+            ${podeEscrever ? `<div><textarea rows="${duv ? 3 : 2}" maxlength="${duv ? 1500 : 500}" id="mu-c-${id}" aria-label="${duv ? 'Escrever resposta' : 'Escrever comentário'}" placeholder="${duv ? 'Explique com as suas palavras. Se souber, cite a lei ou a fonte' : 'Escreva um comentário'}"></textarea>
+            <button type="button" class="btn ea-btn" style="margin-top:6px; padding:9px 14px; font-size:14px;" onclick="comentarMural(${id}, this)">${duv ? 'Responder' : 'Comentar'}</button></div>` : ''}</div>`;
     }
 
     // ---- escrever
     function contarTextoMural() { setSafeText('mu-conta', document.getElementById('mu-texto').value.length + '/1000'); }
+    // modo: '' (conversa), 'dia' ou 'duvida'. O texto digitado fica ao trocar de modo.
+    function modoMural(modo) {
+        let dia = modo === 'dia', duv = modo === 'duvida', box = document.getElementById('mu-meu-dia'), texto = document.getElementById('mu-texto');
+        mural.modo = modo;
+        box.style.display = dia ? 'block' : 'none';
+        if (dia) { let d = dadosDoDiaParaCompartilhar(); box.innerHTML = numerosMural(d.q, d.a, d.mins); }
+        document.getElementById('mu-campo-materia').style.display = duv ? 'block' : 'none';
+        if (duv) document.getElementById('mu-materia').innerHTML = opcoesMateriaMural();
+        setSafeText('mu-rotulo', dia ? 'Quer contar mais alguma coisa? (opcional)' : duv ? 'Qual é a sua dúvida?' : 'Escreva para a turma');
+        texto.placeholder = duv ? 'Diga o assunto e o que você não entendeu' : 'Conte como foi o estudo, peça uma dica ou ajude alguém';
+        setSafeText('mu-publicar', dia ? 'Publicar meu dia' : duv ? 'Publicar dúvida' : 'Publicar');
+        document.getElementById('mu-btn-dia').innerHTML = dia ? 'Cancelar' : '<i class="fas fa-chart-bar"></i> Postar meu dia';
+        document.getElementById('mu-btn-duvida').innerHTML = duv ? 'Cancelar' : '<i class="fas fa-question-circle"></i> Tirar uma dúvida';
+        document.getElementById('mu-aviso-linha').style.display = mural.admin && !modo ? 'inline-block' : 'none';
+    }
     function prepararMeuDia() {
-        let d = dadosDoDiaParaCompartilhar(), box = document.getElementById('mu-meu-dia');
-        if (!mural.modoDia && !d.q && !d.mins) return mostrarToastTatico('Registre um estudo de hoje para poder postar o seu dia.', "var(--accent-orange)");
-        mural.modoDia = !mural.modoDia;
-        box.style.display = mural.modoDia ? 'block' : 'none';
-        box.innerHTML = mural.modoDia ? numerosMural(d.q, d.a, d.mins) : '';
-        setSafeText('mu-rotulo', mural.modoDia ? 'Quer contar mais alguma coisa? (opcional)' : 'Escreva para a turma');
-        setSafeText('mu-publicar', mural.modoDia ? 'Publicar meu dia' : 'Publicar');
-        document.getElementById('mu-btn-dia').innerHTML = mural.modoDia ? 'Cancelar' : '<i class="fas fa-chart-bar"></i> Postar meu dia';
+        let d = dadosDoDiaParaCompartilhar();
+        if (mural.modo !== 'dia' && !d.q && !d.mins) return mostrarToastTatico('Registre um estudo de hoje para poder postar o seu dia.', "var(--accent-orange)");
+        modoMural(mural.modo === 'dia' ? '' : 'dia');
     }
     async function publicarMural() {
         let campo = document.getElementById('mu-texto'), btn = document.getElementById('mu-publicar'), aviso = document.getElementById('mu-aviso');
-        let tipo = mural.modoDia ? 'dia' : (mural.admin && aviso.checked ? 'aviso' : 'conversa');
+        let tipo = mural.modo ? mural.modo : (mural.admin && aviso.checked ? 'aviso' : 'conversa');
         if (tipo !== 'dia' && campo.value.trim().length < 2) { campo.focus(); return mostrarToastTatico('Escreva algo antes de publicar.', "var(--accent-orange)"); }
+        let materia = document.getElementById('mu-materia');
+        if (tipo === 'duvida' && !materia.value) { materia.focus(); return mostrarToastTatico('Escolha a matéria da dúvida.', "var(--accent-orange)"); }
         btn.disabled = true;
-        let r = await pedirMural('mural_publicar', { p_tipo: tipo, p_texto: campo.value });
+        let r = tipo === 'duvida' ? await pedirMural('mural_perguntar', { p_materia: materia.value, p_texto: campo.value })
+            : await pedirMural('mural_publicar', { p_tipo: tipo, p_texto: campo.value });
         btn.disabled = false;
         if (!r || r.status !== 'sucesso') return erroMural(r);
         campo.value = ''; contarTextoMural(); aviso.checked = false;
-        if (mural.modoDia) prepararMeuDia();
-        mostrarToastTatico(r.atualizado ? 'O seu dia foi atualizado no Mural.' : 'Publicado no Mural.', "var(--accent-green)");
-        filtrarMural('tudo');
+        if (mural.modo) modoMural('');
+        mostrarToastTatico(r.atualizado ? 'O seu dia foi atualizado no Mural.' : tipo === 'duvida' ? 'Dúvida publicada. Você recebe um aviso aqui quando alguém responder.' : 'Publicado no Mural.', "var(--accent-green)");
+        if (tipo === 'duvida') { document.getElementById('mu-sub-materia').value = ''; document.getElementById('mu-sub-abertas').checked = false; }
+        filtrarMural(tipo === 'duvida' ? 'duvida' : 'tudo');
     }
 
     // ---- apoiar e comentar
@@ -10392,10 +10492,13 @@ Gostaria que fizesse:
     }
 
     // ---- número no menu: confere ao entrar e a cada 5 minutos com a página aberta
-    function atualizarBadgeMural(novas, denuncias) {
+    function atualizarBadgeMural(novas, denuncias, respostas) {
+        mural.novas = Number(novas) || 0;
         mural.den = Number(denuncias) || 0;
+        mural.resp = Number(respostas) || 0;
+        setSafeText('mu-f-respostas', mural.resp ? `Respostas para mim (${mural.resp > 98 ? '99+' : mural.resp})` : 'Respostas para mim');
         setSafeText('mu-f-denuncias', mural.den ? `Denúncias (${mural.den})` : 'Denúncias');
-        let el = document.getElementById('mu-badge-nav'), n = (Number(novas) || 0) + mural.den;
+        let el = document.getElementById('mu-badge-nav'), n = mural.novas + mural.den + mural.resp;
         if (!el) return;
         el.textContent = n > 98 ? '99+' : n;
         el.style.display = n ? 'inline-block' : 'none';
@@ -10404,7 +10507,7 @@ Gostaria que fizesse:
         muralConferidoEm = Date.now();
         let r = await pedirMural('mural_novidades', { p_desde: Number(localStorage.getItem('pqdtMuralVisto')) || 0 });
         if (!r || r.status !== 'sucesso') return;
-        atualizarBadgeMural(r.novas, r.denuncias);
+        atualizarBadgeMural(r.novas, r.denuncias, r.respostas);
         if (r.noticiasHoje === false) pedirNoticiasDoDia();
     }
     // As notícias do dia entram quando o primeiro aluno abre a plataforma, a partir das 6h: a função "radar" escolhe e publica.
