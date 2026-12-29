@@ -255,3 +255,11 @@ Quem publica é a função `radar`, uma vez por dia, quando alguém abre a plata
 3. Só depois publicar o `index.html` da v29-114.
 
 Se a fase 12 ou a 13 for rodada de novo, rodar a 14 em seguida.
+
+## Fase 15: Importar flashcards do Anki (v29-115)
+
+1. Rodar `teste_importar_anki.sql` (ensaio, desfaz tudo). Esperado: `IMPORTAR DO ANKI TESTES OK`.
+2. Rodar `fase15_importar_anki.sql`. Esperado: `IMPORTAR DO ANKI OK`, com a quantidade de cards que já existiam, todos intactos.
+3. Só depois publicar o `index.html` da v29-115 **junto com o `anki-leitor.js`** (é ele que lê o arquivo no navegador).
+
+Se a fase 3 for rodada de novo, rodar a 15 em seguida (ela corrige o "Fácil" para não encurtar intervalos acima de 120 dias).

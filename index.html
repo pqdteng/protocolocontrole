@@ -1212,6 +1212,27 @@
         .fc-item-acoes button { background: none; border: 1px solid var(--border-color); color: var(--text-color); border-radius: 5px; padding: 3px 8px; cursor: pointer; font-size: 11px; font-family: inherit; }
         .fc-item-acoes button:hover { background: var(--hover-bg); }
         .fc-item-acoes .fc-desempenho { margin-left: auto; }
+        .ak-caixa { background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; margin-bottom: 14px; font-size: 13px; line-height: 1.5; color: var(--text-color); }
+        .ak-caixa h4 { margin: 0 0 8px; font-size: 14px; }
+        .ak-caixa ol { margin: 0; padding-left: 20px; }
+        .ak-caixa input[type=file] { width: 100%; box-sizing: border-box; color: var(--text-color); font-size: 13px; }
+        .ak-aviso { border-left: 4px solid var(--accent-orange); }
+        .ak-erro { border-left: 4px solid var(--accent-red); }
+        .ak-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+        .ak-baralho { border-top: 1px solid var(--border-color); padding: 10px 0; }
+        .ak-baralho:first-of-type { border-top: none; }
+        .ak-linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; }
+        .ak-linha label, .ak-sub { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; overflow-wrap: anywhere; min-width: 0; }
+        .ak-caixa input[type=text], .ak-caixa input[type=number] { background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+        .ak-linha input[type=text] { width: 100%; box-sizing: border-box; margin: 0; }
+        .ak-caixa summary { cursor: pointer; color: var(--accent-purple); font-size: 12px; margin-top: 6px; }
+        .ak-sub { font-size: 12px; margin: 6px 0 0 14px; }
+        .ak-qtd { color: #8B949E; font-size: 12px; }
+        .ak-exemplo { border-top: 1px dashed var(--border-color); padding: 8px 0; overflow-wrap: anywhere; max-height: 180px; overflow-y: auto; }
+        .ak-lista { margin: 6px 0 0; padding-left: 18px; font-size: 12px; max-height: 200px; overflow-y: auto; overflow-wrap: anywhere; }
+        .ak-barra { height: 10px; background: var(--hover-bg); border-radius: 5px; overflow: hidden; margin: 12px 0; }
+        .ak-barra div { height: 100%; width: 0; background: var(--accent-purple); transition: width 0.2s; }
+        @media (max-width: 600px) { .ak-linha { grid-template-columns: 1fr; } .ak-stats { grid-template-columns: 1fr 1fr; } }
         .fc-vazio { text-align: center; color: #8B949E; padding: 35px 10px; line-height: 1.6; }
         .fc-gabarito { display: inline-block; font-weight: bold; font-size: 12px; padding: 1px 8px; border-radius: 4px; margin-bottom: 4px; }
         .fc-gabarito.certo { color: var(--accent-green); border: 1px solid var(--accent-green); }
@@ -2130,6 +2151,7 @@
                         <div class="fc-acoes-topo">
                             <button type="button" class="btn fc-btn-revisar" id="fc-btn-revisar" onclick="iniciarRevisaoFlashcards()"><i class="fas fa-play"></i> Revisar agora (<span id="fc-qtd-hoje">0</span>)</button>
                             <button type="button" class="btn fc-btn-novo" onclick="abrirNovoFlashcard()"><i class="fas fa-plus"></i> Novo card</button>
+                            <button type="button" class="btn fc-btn-novo" onclick="abrirImportarAnki()"><i class="fas fa-file-import"></i> Importar do Anki</button>
                         </div>
                     </div>
                     <div class="fc-stats" id="fc-stats"></div>
@@ -2780,6 +2802,13 @@
                     <li>Os cards do dia aparecem no painel e na aba. <b>Revisar os cards do dia conta para a sua sequência.</b></li>
                     <li>Escreva com as suas palavras: não copie enunciados nem comentários de sites de questões.</li>
                   </ul>
+                  <p><b>📥 Já usa o Anki? Traga os seus cards</b></p>
+                  <ol>
+                    <li>No Anki do computador, abra <b>Arquivo → Exportar</b>, escolha <b>.apkg</b> e <b>marque a opção de incluir o agendamento</b>.</li>
+                    <li>Aqui, na aba <b>Flashcards</b>, clique em <b>Importar do Anki</b> e escolha o arquivo.</li>
+                    <li>Na prévia, escolha os baralhos, confira a matéria de cada um e confirme. Os sub-baralhos viram os assuntos.</li>
+                  </ol>
+                  <p>O que você já revisou continua de onde parou: um card marcado para daqui a 45 dias continua para daqui a 45 dias. Os atrasados entram para hoje, e os que você nunca estudou são distribuídos em <b>20 por dia</b> (você pode mudar). Depois disso, vale a agenda da plataforma. Por enquanto entra só o texto, sem imagem nem áudio. As revisões feitas no Anki <b>não contam</b> para a sequência, o ranking nem as horas. Importar o mesmo arquivo de novo não duplica nada, e dá para <b>desfazer</b> a última importação.</p>
                   <p><b>⏱️ Tempo da revisão no seu estudo</b></p>
                   <ol>
                     <li>A plataforma mede o tempo da revisão sozinha, do primeiro ao último card. Ficou <b>mais de 2 minutos parado</b>, sem mexer o mouse, a caneta ou o teclado? Aquele trecho não conta.</li>
@@ -3194,6 +3223,14 @@ Gostaria que fizesse:
         </div>
     </div>
 
+    <div id="ankiModal" class="modal">
+        <div class="modal-content" style="max-width: 680px; border-top: 4px solid var(--accent-purple);">
+            <span class="close-btn" onclick="fecharImportarAnki()">&times;</span>
+            <h2 style="color: var(--text-color); margin-top: 0; margin-bottom: 14px;"><i class="fas fa-file-import" style="color:var(--accent-purple)"></i> Importar do Anki</h2>
+            <div id="ak-corpo"></div>
+        </div>
+    </div>
+
     <div id="revisaoFlashcardModal" class="modal">
         <div class="modal-content" style="max-width: 640px; border-top: 4px solid var(--accent-purple);">
             <span class="close-btn" onclick="encerrarRevisaoFlashcards()">&times;</span>
@@ -3462,6 +3499,9 @@ Gostaria que fizesse:
                 case 'flashcard_revisar': return rpc('revisar_flashcard', { p_id: Number(p.id), p_resposta: p.resposta });
                 case 'flashcard_desenho': return rpc('definir_desenho_flashcard', { p_id: Number(p.id), p_desenho: String(p.desenho || '') });
                 case 'flashcard_imagens': return rpc('definir_imagens_flashcard', { p_id: Number(p.id), p_imagens: (p.imagens || []).map(String) });
+                case 'anki_situacao': return rpc('situacao_importacao_cards');
+                case 'anki_importar': return rpc('importar_flashcards', { p_importacao: p.importacao, p_itens: p.itens || [] });
+                case 'anki_desfazer': return rpc('desfazer_importacao_cards', { p_importacao: p.importacao });
                 case 'editais_alunos': return rpc('editais_dos_alunos');
                 case 'edital_comunidade': return rpc('edital_da_comunidade', { p_id: Number(p.id) });
                 case 'edital_aluno_salvar': return rpc('salvar_edital_aluno', { d: p.edital || {} });
@@ -9232,11 +9272,322 @@ Gostaria que fizesse:
         }
     }
 
+    // ===== IMPORTAR DO ANKI (v29-115) =====
+    // O arquivo é lido no navegador por anki-leitor.js (Web Worker, sem acesso à página nem à sessão).
+    // Nada é gravado antes da confirmação. A gravação vai em lotes; repetir um lote não duplica cards.
+    let ankiImp = null, ankiLeitor = null;
+    const ANKI_MOTIVOS = { // [um card, vários]
+        imagem: ['depende só da imagem (por enquanto, só o texto é importado)', 'dependem só da imagem (por enquanto, só o texto é importado)'],
+        audio: ['depende só do áudio', 'dependem só do áudio'],
+        frente_longa: ['tem a pergunta com mais de 1.000 caracteres', 'têm a pergunta com mais de 1.000 caracteres'],
+        verso_longo: ['tem a resposta com mais de 2.000 caracteres', 'têm a resposta com mais de 2.000 caracteres'],
+        sem_frente: ['está sem pergunta', 'estão sem pergunta'], sem_verso: ['está sem resposta', 'estão sem resposta'],
+        sem_lacuna: ['é de lacuna, mas a lacuna não existe mais no texto', 'são de lacuna, mas a lacuna não existe mais no texto'],
+        danificado: ['está incompleto no arquivo', 'estão incompletos no arquivo']
+    };
+    function numeroBR(n) { return Number(n || 0).toLocaleString('pt-BR'); }
+    function qtdCards(n) { return numeroBR(n) + (n === 1 ? ' card' : ' cards'); }
+
+    async function abrirImportarAnki() {
+        if (BACKEND !== 'supabase') return alert('Os flashcards funcionam só no servidor novo. Abra a plataforma sem ?backend=sheets no endereço.');
+        if (ankiImp && ankiImp.enviando) { document.getElementById('ankiModal').style.display = 'block'; return; }
+        let minha = ankiImp = {};
+        document.getElementById('ankiModal').style.display = 'block';
+        document.getElementById('ak-corpo').innerHTML = '<div class="fc-vazio"><i class="fas fa-spinner fa-spin"></i> Carregando...</div>';
+        try {
+            if (!flashcardsGlobal) await carregarFlashcards();
+            let s = await enviarAcao({ acao: 'anki_situacao' });
+            if (ankiImp !== minha) return;
+            if (s.status !== 'sucesso') throw new Error(s.mensagem || 'erro no servidor');
+            ankiImp.situacao = s;
+            telaEscolherAnki();
+        } catch (err) {
+            if (ankiImp === minha) telaErroAnki('Não foi possível abrir a importação. ' + mensagemFalhaRede(err));
+        }
+    }
+
+    function fecharImportarAnki() {
+        if (ankiImp && ankiImp.enviando) return mostrarToastTatico('Aguarde: os cards ainda estão sendo gravados.', 'var(--accent-orange)');
+        if (ankiLeitor) { ankiLeitor.terminate(); ankiLeitor = null; }
+        ankiImp = null;
+        document.getElementById('ak-corpo').innerHTML = '';
+        document.getElementById('ankiModal').style.display = 'none';
+    }
+
+    function telaErroAnki(msg) {
+        document.getElementById('ak-corpo').innerHTML = `<div class="ak-caixa ak-erro">${escapeHTML(msg)}</div>
+            <button type="button" class="btn" style="background:var(--accent-purple); width:100%;" onclick="abrirImportarAnki()">Voltar</button>`;
+    }
+
+    function telaEscolherAnki() {
+        let u = ankiImp.situacao.ultima;
+        document.getElementById('ak-corpo').innerHTML = `
+            <p class="fc-aviso">Traga os seus cards com o andamento das revisões. O que você já revisou no Anki não volta para o começo.</p>
+            <div class="ak-caixa"><h4>1. No Anki do computador</h4>
+                <ol>
+                    <li>Abra <b>Arquivo → Exportar</b>.</li>
+                    <li>Em formato, escolha <b>Pacote de baralho do Anki (.apkg)</b> e selecione o baralho (ou todos).</li>
+                    <li><b>Marque a opção de incluir o agendamento.</b> É ela que traz o andamento. A opção de mídia pode ficar desmarcada.</li>
+                    <li>Clique em <b>Exportar</b> e salve o arquivo.</li>
+                </ol>
+                <p style="margin:8px 0 0;" class="ak-qtd">Também aceitamos o arquivo de texto do Anki (.txt), mas ele traz só o texto, sem o andamento.</p>
+            </div>
+            <div class="ak-caixa"><h4>2. Escolha o arquivo aqui</h4>
+                <input type="file" id="ak-arquivo" aria-label="Arquivo do Anki" onchange="lerArquivoDoAnki(this.files[0])">
+                <p style="margin:8px 0 0;" class="ak-qtd">Primeiro você vê uma prévia. Nada é gravado antes de você confirmar, e só você vê os seus cards.</p>
+            </div>
+            ${u ? `<div class="ak-caixa"><h4>Última importação</h4>${qtdCards(u.cards)}, em ${escapeHTML(u.em)}.
+                <div style="margin-top:10px;"><button type="button" class="btn" id="ak-btn-desfazer" style="background:transparent; color:var(--accent-red); border:1px solid var(--accent-red);" onclick="desfazerImportacaoAnki()"><i class="fas fa-undo"></i> Desfazer esta importação</button></div></div>` : ''}`;
+    }
+
+    function lerArquivoDoAnki(arquivo) {
+        if (!arquivo) return;
+        if (ankiLeitor) ankiLeitor.terminate();
+        document.getElementById('ak-corpo').innerHTML = '<div class="fc-vazio"><i class="fas fa-spinner fa-spin"></i> Lendo o arquivo... Arquivos grandes podem levar alguns segundos.</div>';
+        let leitor = ankiLeitor = new Worker('anki-leitor.js?v=29-115');
+        let fim = () => { leitor.terminate(); if (ankiLeitor === leitor) ankiLeitor = null; };
+        leitor.onmessage = e => { fim(); if (!ankiImp) return; if (!e.data.ok) return telaErroAnki(e.data.mensagem); prepararPreviaAnki(e.data); };
+        leitor.onerror = () => { fim(); if (ankiImp) telaErroAnki('Não foi possível ler o arquivo neste navegador. Atualize a página e tente de novo.'); };
+        leitor.postMessage({ arquivo: arquivo });
+    }
+
+    // Matéria sugerida pelo nome do baralho: igual, sigla ou abreviação ("Dir. Const." → Direito Constitucional)
+    function sugerirMateriaAnki(nome, materias) {
+        let limpar = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        let palavras = t => limpar(t).split(' ').filter(p => p && ['de', 'da', 'do', 'das', 'dos', 'e', 'em', 'a', 'o'].indexOf(p) === -1);
+        let alvo = limpar(nome), pa = palavras(nome);
+        if (!alvo) return '';
+        let igual = materias.find(m => limpar(m) === alvo);
+        if (igual) return igual;
+        let sigla = TODAS_MATERIAS.find(m => m.chaves.some(c => limpar(c) === alvo));
+        if (sigla) return sigla.nome;
+        let bate = materias.filter(m => { let pm = palavras(m); return pa.length > 0 && pa.length <= pm.length && pa.every((p, i) => p.length >= 3 && pm[i].startsWith(p)); });
+        if (bate.length === 1) return bate[0];
+        return bate.find(m => palavras(m).length === pa.length) || '';
+    }
+
+    function prepararPreviaAnki(res) {
+        preencherListaMateriasFlashcard();
+        let materias = Array.from(document.getElementById('fc-lista-materias').options).map(o => o.value);
+        TODAS_MATERIAS.forEach(m => { if (materias.indexOf(m.nome) === -1) materias.push(m.nome); });
+        let chaves = new Set(ankiImp.situacao.chaves || []);
+        let textos = new Set((flashcardsGlobal || []).map(c => c.frente + '\u0000' + c.verso));
+        let grupos = new Map(), sugestoes = new Map();
+        let sugerir = n => { if (!sugestoes.has(n)) sugestoes.set(n, sugerirMateriaAnki(n, materias)); return sugestoes.get(n); };
+        res.cards.forEach(c => {
+            let texto = c.f + '\u0000' + c.v;
+            c.repetido = chaves.has(c.k) || textos.has(texto);
+            chaves.add(c.k); textos.add(texto);
+            let i = c.b.findIndex(n => sugerir(n)), corte = i === -1 ? 0 : i;
+            let id = c.b.slice(0, corte + 1).join('::'), g = grupos.get(id);
+            if (!g) {
+                let padrao = /^(default|padrão|sem baralho)$/i.test(c.b[corte].trim());
+                grupos.set(id, g = { nome: c.b.slice(0, corte + 1).join(' › '), materia: i === -1 ? (padrao ? '' : c.b[corte].trim().slice(0, 120)) : sugerir(c.b[i]), subs: new Map() });
+            }
+            // "AFO::AFO-Créditos" → assunto "Créditos": tira a sigla do baralho repetida no começo do sub-baralho
+            let resto = c.b.slice(corte + 1), pai = c.b[corte].trim().toLowerCase();
+            if (resto.length && resto[0].trim().toLowerCase().startsWith(pai)) resto[0] = resto[0].trim().slice(pai.length).replace(/^\s*[-–—:|]\s*(?=\S)/, '\u0000');
+            if (resto.length) resto[0] = resto[0][0] === '\u0000' ? resto[0].slice(1) : c.b[corte + 1];
+            let assunto = resto.join(' - ').slice(0, 500);
+            if (!g.subs.has(assunto)) g.subs.set(assunto, { assunto: assunto, marcado: true, cards: [] });
+            g.subs.get(assunto).cards.push(c);
+        });
+        ankiImp.res = res;
+        ankiImp.id = uuidAnki();
+        ankiImp.porDia = 20;
+        ankiImp.suspensos = false;
+        ankiImp.grupos = [...grupos.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+        ankiImp.grupos.forEach(g => { g.subs = [...g.subs.values()].sort((a, b) => a.assunto.localeCompare(b.assunto, 'pt-BR')); });
+        telaPreviaAnki();
+    }
+    function uuidAnki() {
+        let b = crypto.getRandomValues(new Uint8Array(16));
+        b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+        return Array.from(b, x => x.toString(16).padStart(2, '0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-');
+    }
+
+    function telaPreviaAnki() {
+        let r = ankiImp.res, comMidia = r.cards.filter(c => c.img || c.som).length, susp = r.cards.filter(c => c.s).length;
+        let porMotivo = {};
+        r.recusados.forEach(x => { (porMotivo[x.motivo] = porMotivo[x.motivo] || []).push(x); });
+        let exemplos = r.cards.filter(c => !c.novo).slice(0, 2).concat(r.cards.filter(c => c.novo)).slice(0, 3);
+        document.getElementById('ak-corpo').innerHTML = `
+            ${r.tipo === 'txt' ? '<div class="ak-caixa ak-aviso">O arquivo de texto não guarda o andamento: todos os cards entram como novos. Para não perder as suas revisões, exporte em <b>.apkg</b> com o agendamento.</div>'
+              : !r.comAndamento ? '<div class="ak-caixa ak-aviso">Nenhum card deste arquivo tem revisões. Se você já estudava por ele, exporte de novo e <b>marque a opção de incluir o agendamento</b>.</div>' : ''}
+            <div class="ak-stats" id="ak-stats"></div>
+            <div class="ak-caixa"><h4>Quais baralhos trazer?</h4>
+                <p class="ak-qtd" style="margin:0 0 6px;">Confira a matéria de cada baralho. Os sub-baralhos viram os assuntos.</p>
+                ${ankiImp.grupos.map((g, i) => {
+                    let n = g.subs.reduce((s, x) => s + x.cards.length, 0), varios = g.subs.length > 1 || g.subs[0].assunto;
+                    return `<div class="ak-baralho"><div class="ak-linha">
+                        <label><input type="checkbox" id="ak-g-${i}" checked onchange="marcarBaralhoAnki(${i}, -1, this.checked)"> <span>${escapeHTML(g.nome)}<br><span class="ak-qtd">${qtdCards(n)}</span></span></label>
+                        <input type="text" maxlength="120" list="fc-lista-materias" value="${escapeHTML(g.materia)}" placeholder="Matéria (opcional)" aria-label="Matéria do baralho ${escapeHTML(g.nome)}" oninput="ankiImp.grupos[${i}].materia = this.value">
+                        </div>${varios ? `<details><summary>${g.subs.length === 1 ? 'Ver o assunto' : 'Escolher entre ' + g.subs.length + ' assuntos'}</summary>${g.subs.map((x, j) =>
+                            `<label class="ak-sub"><input type="checkbox" id="ak-s-${i}-${j}" checked onchange="marcarBaralhoAnki(${i}, ${j}, this.checked)"> <span>${escapeHTML(x.assunto || 'Sem assunto')} <span class="ak-qtd">(${numeroBR(x.cards.length)})</span></span></label>`).join('')}</details>` : ''}
+                    </div>`;
+                }).join('') || '<p style="margin:0;">Nenhum card deste arquivo pode ser importado.</p>'}
+            </div>
+            <div class="ak-caixa"><h4>Cards que você ainda não estudou</h4>
+                <label>Começar <input type="number" id="ak-por-dia" min="5" max="500" value="${ankiImp.porDia}" style="width:80px; display:inline-block; margin:0 4px;" oninput="mudarPorDiaAnki(this.value)"> cards novos por dia</label>
+                <div class="ak-qtd" id="ak-novos-info" style="margin-top:6px;"></div>
+                ${susp ? `<label class="ak-sub" style="margin-left:0;"><input type="checkbox" onchange="ankiImp.suspensos = this.checked; atualizarPreviaAnki()"> <span>Trazer também ${susp === 1 ? '1 card suspenso' : numeroBR(susp) + ' cards suspensos'} no Anki</span></label>` : ''}
+            </div>
+            ${exemplos.length ? `<div class="ak-caixa"><h4>Exemplos de como vão ficar</h4>${exemplos.map(c => `<div class="ak-exemplo"><b>${textoCard(c.f)}</b><br>${textoCard(c.v)}</div>`).join('')}</div>` : ''}
+            ${comMidia ? `<div class="ak-caixa ak-aviso">${qtdCards(comMidia)} ${comMidia === 1 ? 'tem' : 'têm'} imagem ou áudio e ${comMidia === 1 ? 'entra' : 'entram'} só com o texto. Você pode colar a imagem depois, editando o card.
+                <details><summary>Ver quais são</summary>${listaCardsAnki(r.cards.filter(c => c.img || c.som))}</details></div>` : ''}
+            ${r.recusados.length ? `<div class="ak-caixa ak-aviso"><h4>Não vão entrar: ${qtdCards(r.recusados.length)}</h4>${Object.keys(porMotivo).map(m =>
+                `<details><summary>${numeroBR(porMotivo[m].length)} ${ANKI_MOTIVOS[m][porMotivo[m].length === 1 ? 0 : 1]}</summary>${listaCardsAnki(porMotivo[m])}</details>`).join('')}</div>` : ''}
+            <div class="ak-caixa ak-qtd">Depois de importados, os cards seguem a agenda da plataforma: Errei, Difícil e Fácil. As revisões feitas no Anki não contam para a sequência de dias, o ranking nem as horas de estudo.</div>
+            <div id="ak-alerta"></div>
+            <div class="fc-botoes-salvar">
+                <button type="button" class="btn" style="background: var(--hover-bg); color: var(--text-color); border: 1px solid var(--border-color);" onclick="telaEscolherAnki()">Escolher outro arquivo</button>
+                <button type="button" class="btn" id="ak-btn-importar" style="background: var(--accent-purple);" onclick="gravarImportacaoAnki()"></button>
+            </div>`;
+        atualizarPreviaAnki();
+    }
+    function listaCardsAnki(lista) {
+        return `<ul class="ak-lista">${lista.slice(0, 100).map(c => `<li>${escapeHTML((c.f || '(sem texto)').slice(0, 160))} <span class="ak-qtd">· ${escapeHTML(c.b.join(' › '))}</span></li>`).join('')}</ul>` +
+            (lista.length > 100 ? `<p class="ak-qtd">e mais ${numeroBR(lista.length - 100)}.</p>` : '');
+    }
+
+    function marcarBaralhoAnki(i, j, marcado) {
+        let g = ankiImp.grupos[i];
+        g.subs.forEach((x, k) => {
+            if (j === -1 || j === k) x.marcado = marcado;
+            let el = document.getElementById(`ak-s-${i}-${k}`);
+            if (el) el.checked = x.marcado;
+        });
+        let el = document.getElementById('ak-g-' + i), n = g.subs.filter(x => x.marcado).length;
+        el.checked = n > 0; el.indeterminate = n > 0 && n < g.subs.length;
+        atualizarPreviaAnki();
+    }
+    function mudarPorDiaAnki(valor) {
+        ankiImp.porDia = Math.min(500, Math.max(5, parseInt(valor, 10) || 20));
+        atualizarPreviaAnki();
+    }
+
+    // Cards escolhidos que ainda não estão na plataforma, já com matéria, assunto e data
+    function selecaoAnki() {
+        let itens = [], repetidos = 0, suspensos = 0;
+        ankiImp.grupos.forEach(g => g.subs.forEach(x => {
+            if (!x.marcado) return;
+            x.cards.forEach(c => {
+                if (c.repetido) repetidos++;
+                else if (c.s && !ankiImp.suspensos) suspensos++;
+                else itens.push({ c: c, m: g.materia.trim(), t: x.assunto });
+            });
+        }));
+        let hoje = hojeISO(), novos = itens.filter(i => i.c.novo).sort((a, b) => a.c.o - b.c.o);
+        novos.forEach((i, n) => { i.p = somarDiasISOAnki(hoje, Math.floor(n / ankiImp.porDia)); });
+        return { itens: itens, novos: novos.length, atrasados: itens.filter(i => i.c.atrasado).length, repetidos: repetidos, suspensos: suspensos };
+    }
+    function somarDiasISOAnki(iso, n) { let d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return chaveDiaISO(d); }
+
+    function atualizarPreviaAnki() {
+        let s = selecaoAnki(), n = s.itens.length, cabem = Math.max(0, ankiImp.situacao.limite - ankiImp.situacao.total);
+        document.getElementById('ak-stats').innerHTML = `
+            <div class="fc-stat"><strong>${numeroBR(n)}</strong><span>Vão entrar</span></div>
+            <div class="fc-stat"><strong style="color:var(--accent-green)">${numeroBR(n - s.novos)}</strong><span>Já em revisão</span></div>
+            <div class="fc-stat"><strong style="color:var(--accent-orange)">${numeroBR(s.atrasados)}</strong><span>Atrasados (hoje)</span></div>
+            <div class="fc-stat"><strong>${numeroBR(s.novos)}</strong><span>Novos</span></div>`;
+        let dias = Math.ceil(s.novos / ankiImp.porDia);
+        document.getElementById('ak-novos-info').textContent = s.novos === 0 ? 'Nenhum card novo nesta seleção.'
+            : dias === 1 ? `${qtdCards(s.novos)} para hoje.` : `${qtdCards(s.novos)}, distribuídos em ${numeroBR(dias)} dias, a partir de hoje.`;
+        let avisos = [];
+        if (s.repetidos) avisos.push(`<div class="ak-caixa">${qtdCards(s.repetidos)} já ${s.repetidos === 1 ? 'está' : 'estão'} na plataforma e não ${s.repetidos === 1 ? 'será alterado' : 'serão alterados'}.</div>`);
+        if (s.suspensos) avisos.push(`<div class="ak-caixa">${qtdCards(s.suspensos)} ${s.suspensos === 1 ? 'está suspenso' : 'estão suspensos'} no Anki e não ${s.suspensos === 1 ? 'entra' : 'entram'}, a menos que você marque a opção acima.</div>`);
+        if (n > cabem) avisos.push(`<div class="ak-caixa ak-erro">A sua conta vai até ${qtdCards(ankiImp.situacao.limite)} e você já tem ${numeroBR(ankiImp.situacao.total)}. Cabem mais ${numeroBR(cabem)}: desmarque alguns baralhos para continuar.</div>`);
+        document.getElementById('ak-alerta').innerHTML = avisos.join('');
+        let btn = document.getElementById('ak-btn-importar');
+        btn.disabled = n === 0 || n > cabem;
+        btn.innerHTML = `<i class="fas fa-check"></i> ${n ? 'Importar ' + qtdCards(n) : 'Nada para importar'}`;
+    }
+
+    async function gravarImportacaoAnki() {
+        if (!ankiImp || ankiImp.enviando) return;
+        if (!ankiImp.lotes) {
+            let s = selecaoAnki(), lote = [], tam = 0;
+            ankiImp.lotes = []; ankiImp.feitos = 0; ankiImp.enviados = 0; ankiImp.recusadosServidor = 0;
+            ankiImp.totalAntes = ankiImp.totalAgora = ankiImp.situacao.total; ankiImp.qtd = s.itens.length; ankiImp.repetidosPrevia = s.repetidos; ankiImp.suspensosFora = s.suspensos;
+            s.itens.forEach(i => {
+                let c = i.c, item = { k: c.k, f: c.f, v: c.v, m: i.m, t: i.t, p: c.novo ? i.p : c.p };
+                if (!c.novo) { item.i = c.i; item.r = c.r; item.a = c.a; }
+                let t = c.f.length + c.v.length + 200;
+                if (lote.length >= 200 || tam + t > 250000) { ankiImp.lotes.push(lote); lote = []; tam = 0; }
+                lote.push(item); tam += t;
+            });
+            if (lote.length) ankiImp.lotes.push(lote);
+        }
+        ankiImp.enviando = true;
+        document.getElementById('ak-corpo').innerHTML = `<div class="ak-caixa"><h4>Gravando os seus cards...</h4><div class="ak-barra"><div id="ak-progresso"></div></div>
+            <span id="ak-progresso-txt"></span><p class="ak-qtd" style="margin:8px 0 0;">Não feche esta página até terminar.</p></div>`;
+        let progresso = () => {
+            document.getElementById('ak-progresso').style.width = Math.round(100 * ankiImp.enviados / ankiImp.qtd) + '%';
+            setSafeText('ak-progresso-txt', `${numeroBR(ankiImp.enviados)} de ${qtdCards(ankiImp.qtd)}`);
+        };
+        progresso();
+        let erro = '';
+        while (ankiImp.feitos < ankiImp.lotes.length && !erro) {
+            let lote = ankiImp.lotes[ankiImp.feitos], r = null;
+            for (let tentativa = 1; tentativa <= 3 && !r; tentativa++) {   // repetir o mesmo lote é seguro: o que já entrou não duplica
+                try { r = await enviarAcao({ acao: 'anki_importar', importacao: ankiImp.id, itens: lote }, 60000); }
+                catch (e) { if (tentativa === 3) erro = mensagemFalhaRede(e); else await new Promise(ok => setTimeout(ok, 1500 * tentativa)); }
+            }
+            if (erro) break;
+            if (r.status !== 'sucesso') { erro = r.mensagem || 'Erro no servidor.'; break; }
+            ankiImp.totalAgora = r.total;
+            ankiImp.recusadosServidor += r.recusados || 0;
+            ankiImp.enviados += lote.length;
+            ankiImp.feitos++;
+            progresso();
+        }
+        ankiImp.enviando = false;
+        await carregarFlashcards();
+        let entraram = Math.max(0, ankiImp.totalAgora - ankiImp.totalAntes);
+        if (erro) {
+            document.getElementById('ak-corpo').innerHTML = `<div class="ak-caixa ak-erro"><h4>A importação parou no meio</h4>${escapeHTML(erro)}<br><br>
+                ${qtdCards(entraram)} já ${entraram === 1 ? 'foi gravado' : 'foram gravados'}. Continue de onde parou: nada será duplicado.</div>
+                <button type="button" class="btn" style="background:var(--accent-purple); width:100%;" onclick="gravarImportacaoAnki()"><i class="fas fa-redo"></i> Continuar a importação</button>`;
+            return;
+        }
+        let repetidos = ankiImp.repetidosPrevia + Math.max(0, ankiImp.qtd - entraram - ankiImp.recusadosServidor), recusados = ankiImp.res.recusados.length + ankiImp.recusadosServidor;
+        document.getElementById('ak-corpo').innerHTML = `<div class="fc-rev-fim"><i class="fas fa-check-circle fa-3x" style="color:var(--accent-green)"></i>
+            <h3 style="color:var(--text-color);">Importação concluída</h3></div>
+            <div class="ak-stats" style="grid-template-columns:repeat(3,1fr);">
+                <div class="fc-stat"><strong style="color:var(--accent-green)">${numeroBR(entraram)}</strong><span>Importados</span></div>
+                <div class="fc-stat"><strong>${numeroBR(repetidos)}</strong><span>Já estavam aqui</span></div>
+                <div class="fc-stat"><strong>${numeroBR(recusados)}</strong><span>Não entraram</span></div></div>
+            ${ankiImp.suspensosFora ? `<p class="fc-aviso">${qtdCards(ankiImp.suspensosFora)} ${ankiImp.suspensosFora === 1 ? 'suspenso ficou' : 'suspensos ficaram'} de fora.</p>` : ''}
+            <p class="fc-aviso">Para hoje: <b>${qtdCards(resumoFlashcards.hoje)}</b>. Se algo não ficou como você queria, abra <b>Importar do Anki</b> de novo e clique em <b>Desfazer esta importação</b>.</p>
+            <button type="button" class="btn" style="background:var(--accent-purple); width:100%;" onclick="fecharImportarAnki()">Ver meus flashcards</button>`;
+    }
+
+    async function desfazerImportacaoAnki() {
+        let u = ankiImp && ankiImp.situacao && ankiImp.situacao.ultima;
+        if (!u) return;
+        if (!confirm(`Desfazer a importação de ${u.em}?\n\n${u.cards === 1 ? 'O card dela será apagado' : 'Os ' + numeroBR(u.cards) + ' cards dela serão apagados'}` +
+            (u.revisados ? `, inclusive ${numeroBR(u.revisados)} que você já revisou aqui` : '') + '. Não dá para voltar atrás, mas você pode importar o arquivo de novo.\n\nOs outros cards não mudam.')) return;
+        let btn = document.getElementById('ak-btn-desfazer');
+        btn.disabled = true;
+        try {
+            let r = await enviarAcao({ acao: 'anki_desfazer', importacao: u.id }, 60000);
+            if (r.status !== 'sucesso') { btn.disabled = false; return alert(r.mensagem || 'Não foi possível desfazer.'); }
+            (r.desenhos || []).forEach(d => { window.armazemDesenhos.apagar(d); cacheDesenhos.delete(d); });
+            (r.imagens || []).flat().forEach(i => { window.armazemImagens.apagar(i); cacheDesenhos.delete(i); });
+            await carregarFlashcards();
+            mostrarToastTatico(qtdCards(r.apagados) + (r.apagados === 1 ? ' apagado.' : ' apagados.'), 'var(--accent-purple)');
+            abrirImportarAnki();
+        } catch (err) {
+            btn.disabled = false;
+            alert('Erro ao desfazer. ' + mensagemFalhaRede(err) + ' Abra a importação de novo para conferir.');
+        }
+    }
+
     // ----- Revisão -----
     function proximoIntervaloFC(c, resposta) {
         if (resposta === 'errei') return 1;
         if (resposta === 'dificil') return Math.max(3, Math.floor((c.intervalo || 0) / 2));
-        return [7, 15, 30, 60, 120].find(x => x > (c.intervalo || 0)) || 120;
+        return [7, 15, 30, 60, 120].find(x => x > (c.intervalo || 0)) || Math.max(120, c.intervalo || 0); // nunca encurta (cards do Anki)
     }
     function textoDias(n) { return n === 1 ? 'amanhã' : `${n} dias`; }
 
