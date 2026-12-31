@@ -71,7 +71,7 @@ O código já está no repositório:
 - [`fase2.sql`](fase2.sql): pequenos ajustes no banco já criado.
 - [`functions/login-legado`](functions/login-legado/index.ts): login com a senha da planilha. Confere o hash antigo e passa a senha para o Supabase Auth.
 - [`functions/radar`](functions/radar/index.ts): Radar de Editais (RSS) fora do Apps Script.
-- [`../apps-script/MigrarSupabase.gs`](../apps-script/MigrarSupabase.gs): cópia da planilha para o Supabase.
+- [`../apps-script/MigrarSupabase.gs`](../apps-script/MigrarSupabase.gs): cópia da planilha para o Supabase. **Só histórico: não recolocar no Apps Script nem rodar.** Apagaria os lançamentos atuais.
 - Adaptador no `index.html`:
   - com `?backend=supabase`, o navegador passa a usar o banco novo;
   - aparece o selo verde **SUPABASE · TESTE** no canto da tela;
@@ -271,3 +271,13 @@ Se a fase 3 for rodada de novo, rodar a 15 em seguida (ela corrige o "Fácil" pa
 3. Só depois publicar o `index.html` da v29-116. O `anki-leitor.js` não mudou.
 
 Se a fase 15 for rodada de novo, rodar a 16 em seguida (a 15 volta a gravar tudo como pergunta e resposta).
+
+## Fase 17: sistema antigo desligado e ajustes de segurança (v29-117)
+
+1. Rodar `teste_cadastro_neutro.sql` (ensaio, desfaz tudo). Esperado: `CADASTRO NEUTRO TESTES OK`.
+2. Rodar `fase17_cadastro_neutro.sql`. Esperado: `CADASTRO NEUTRO OK`.
+3. Logo depois, publicar o `index.html` da v29-117 **junto com a pasta `libs`** (gráficos e ícones).
+
+- O plano B (`?backend=sheets`) não existe mais, e o Web App do Google foi arquivado em 30/12/2026.
+- O `BackupSupabase.gs` não depende mais do `MigrarSupabase.gs`.
+- Se a fase 11 for rodada de novo, rodar a 17 em seguida.

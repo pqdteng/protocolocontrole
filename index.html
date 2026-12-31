@@ -18,8 +18,8 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="libs/chart-4.6.4.umd.min.js"></script>
+    <link href="libs/fontawesome/css/all.min.css" rel="stylesheet">
     
     <style>
         :root {
@@ -3292,34 +3292,20 @@ Gostaria que fizesse:
     </div>
 
     <script>
-    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby2wgtlQzCiHf4vMPqjHjNGTcRxqoeBTjkfUjUFZOhDo_gfM3dCoF6KslhKr2hmJNNl/exec";
+    // Endereço interno: não existe na internet (".invalid" é reservado). As chamadas a ele são atendidas
+    // aqui no navegador, por instalarBackendSupabase, que conversa com o Supabase.
+    const API_INTERNA = "https://protocolo.invalid/api";
 
-    // ===== BACKEND: SUPABASE (padrão desde a virada de 22/11/2026) =====
-    // Plano B, só em emergência: ?backend=sheets faz ESTE navegador voltar ao Google Sheets
-    // (fica gravado neste navegador; ?backend=supabase volta ao padrão).
-    // No modo Supabase, as chamadas ao WEBHOOK_URL são atendidas aqui e devolvem o MESMO formato
-    // de resposta do Apps Script — o resto da plataforma não percebe a troca.
+    // ===== BACKEND: SUPABASE =====
     const SUPABASE_URL = "https://nydspkbnbahclgkjfotc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_3xGuVODisx4WGrvovHTFGA_3TNe1n-C"; // chave pública (as regras ficam no banco)
-    (function escolherBackend() {
-        try {
-            const pedido = new URLSearchParams(location.search).get('backend');
-            const atual = localStorage.getItem('pqdtBackend') === 'sheets' ? 'sheets' : 'supabase';
-            if (pedido === 'supabase' || pedido === 'sheets') {
-                if (pedido !== atual) { // trocou de servidor: a sessão do outro não vale aqui
-                    localStorage.removeItem('pqdtToken'); localStorage.removeItem('pqdtSb');
-                }
-                if (pedido === 'sheets') localStorage.setItem('pqdtBackend', 'sheets');
-                else localStorage.removeItem('pqdtBackend');
-            } else if (atual === 'supabase' && localStorage.getItem('pqdtToken') && localStorage.getItem('pqdtToken') !== 'supabase') {
-                // Sessão da planilha, de antes da virada: pede o login de novo (mesma senha), já no Supabase
-                localStorage.removeItem('pqdtToken');
-            }
-        } catch (e) {}
-    })();
-    const BACKEND = (function() { try { return localStorage.getItem('pqdtBackend') === 'sheets' ? 'sheets' : 'supabase'; } catch (e) { return 'supabase'; } })();
+    // Limpa o que sobrou do sistema antigo (planilha, desligada em 30/12/2026)
+    try {
+        localStorage.removeItem('pqdtBackend');
+        if (localStorage.getItem('pqdtToken') && localStorage.getItem('pqdtToken') !== 'supabase') localStorage.removeItem('pqdtToken');
+    } catch (e) {}
 
-    if (BACKEND === 'supabase') (function instalarBackendSupabase() {
+    (function instalarBackendSupabase() {
         const fetchNativo = window.fetch.bind(window);
         const cabecalhos = (token) => Object.assign({ apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {});
         const lerJSON = async (r) => { try { return await r.json(); } catch (e) { return null; } };
@@ -3341,11 +3327,15 @@ Gostaria que fizesse:
             const cod = r.j.error_code || r.j.code || '';
             const txt = r.j.msg || r.j.message || r.j.error_description || '';
             if (cod === 'weak_password' || /password/i.test(txt) && /least|characters/i.test(txt)) return "A senha precisa ter ao menos 6 caracteres.";
-            if (cod === 'user_already_exists' || cod === 'email_exists') return "Conta já ativada!";
             if (r.status === 429 || /rate limit/i.test(txt)) return "Muitos pedidos seguidos. Aguarde alguns minutos e tente novamente.";
             if (/Database error saving new user/i.test(txt)) return "Não foi possível concluir o cadastro: apelido em uso ou vagas encerradas.";
             return txt || ("Erro " + r.status + " no servidor.");
         }
+
+        window.encerrarSessaoServidor = async function() {
+            const token = await tokenValido();
+            if (token) await auth('logout?scope=local', {}, token);
+        };
 
         let renovando = null; // uma renovação por vez
         async function tokenValido() {
@@ -3408,6 +3398,8 @@ Gostaria que fizesse:
             const pre = await rpc('preparar_cadastro', { p_email: email, p_nickname: nickname }, true);
             if (!pre || pre.status !== 'sucesso') return pre || { status: 'erro', mensagem: "Falha ao conferir o cadastro." };
             const r = await auth('signup', { email: email, password: senha, data: { nickname: pre.nickname || nickname } });
+            // Já tem conta: a tela mostra o mesmo aviso de um e-mail novo, para não revelar quem usa a plataforma
+            if (!r.ok && /^(user_already_exists|email_exists)$/.test(r.j.error_code || r.j.code || '')) return { status: 'sucesso', confirmar: true, plano: pre.plano };
             if (!r.ok) return { status: 'erro', mensagem: mensagemAuth(r) };
             // Sem sessão = o Supabase pede confirmação por e-mail antes do primeiro login
             return { status: 'sucesso', confirmar: !r.j.access_token, plano: pre.plano };
@@ -3548,7 +3540,7 @@ Gostaria que fizesse:
         window.armazemImagens = criarArmazem('imagens-cards', 'a imagem'); // fase10_imagens_cards.sql
 
         window.fetch = function(url, opts) {
-            if (typeof url === 'string' && url.indexOf(WEBHOOK_URL) === 0) {
+            if (typeof url === 'string' && url.indexOf(API_INTERNA) === 0) {
                 return atender(url, opts || {}).then(obj => new Response(JSON.stringify(obj || { status: 'erro', mensagem: "Resposta vazia do servidor." }),
                     { status: 200, headers: { 'Content-Type': 'application/json' } }));
             }
@@ -3557,16 +3549,6 @@ Gostaria que fizesse:
 
     })();
 
-    // Plano B ativo neste navegador: selo para lembrar (e voltar ao padrão com um clique)
-    if (BACKEND === 'sheets') document.addEventListener('DOMContentLoaded', () => {
-        const selo = document.createElement('a');
-        selo.href = '?backend=supabase';
-        selo.title = 'Este navegador está usando a planilha antiga (plano B). Clique para voltar ao padrão.';
-        selo.textContent = 'PLANILHA · PLANO B';
-        selo.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;background:#f0b429;color:#1a1300;font:700 10px/1 sans-serif;letter-spacing:1px;padding:5px 8px;border-radius:6px;text-decoration:none;opacity:.85';
-        document.body.appendChild(selo);
-    });
-    
     let loggedUserEmail = localStorage.getItem('pqdtEmail') || "";
     let loggedUserToken = localStorage.getItem('pqdtToken') || "";
     localStorage.removeItem('pqdtSenha'); // apaga senha em texto puro de sessões antigas
@@ -3576,7 +3558,7 @@ Gostaria que fizesse:
         const fetchOriginal = window.fetch.bind(window);
         window.fetch = function(url, opts) {
             try {
-                if (typeof url === 'string' && url.indexOf(WEBHOOK_URL) === 0 && loggedUserToken) {
+                if (typeof url === 'string' && url.indexOf(API_INTERNA) === 0 && loggedUserToken) {
                     if (opts && opts.method === 'POST' && typeof opts.body === 'string') {
                         let payload = JSON.parse(opts.body);
                         if (['login', 'cadastro', 'ping', 'solicitar_codigo', 'trocarSenhaSegura'].indexOf(payload.acao) === -1) {
@@ -3845,7 +3827,7 @@ Gostaria que fizesse:
         const ctrl = new AbortController();
         const tId = setTimeout(() => ctrl.abort(), 10000);
         try {
-            let r = await fetch(WEBHOOK_URL, {
+            let r = await fetch(API_INTERNA, {
                 method: 'POST', redirect: 'follow',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ acao: 'ping' }),
@@ -3867,7 +3849,7 @@ Gostaria que fizesse:
         try {
             let res;
             if (await testarPostLegivel()) {
-                res = await fetch(WEBHOOK_URL, {
+                res = await fetch(API_INTERNA, {
                     method: 'POST', redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(Object.assign({ acao: acao }, campos)),
@@ -3876,11 +3858,11 @@ Gostaria que fizesse:
             } else {
                 console.warn("POST ilegível neste navegador: usando GET temporário para '" + acao + "'.");
                 let qs = Object.keys(campos).map(k => `${k}=${encodeURIComponent(campos[k])}`).join('&');
-                res = await fetch(`${WEBHOOK_URL}?acao=${acao}&${qs}&_t=${Date.now()}`, { method: 'GET', redirect: 'follow', signal: controller.signal });
+                res = await fetch(`${API_INTERNA}?acao=${acao}&${qs}&_t=${Date.now()}`, { method: 'GET', redirect: 'follow', signal: controller.signal });
             }
             let text = await res.text();
             if (text.trim().startsWith('<')) {
-                throw new Error("O Google interceptou a resposta (Verifique se a implantação do Apps Script está como 'Qualquer pessoa').");
+                throw new Error("O servidor respondeu em um formato inesperado. Tente novamente.");
             }
             return JSON.parse(text);
         } finally {
@@ -3896,17 +3878,17 @@ Gostaria que fizesse:
         escritasPendentes++;
         try {
             if (!(await testarPostLegivel())) {
-                await fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload), signal: controller.signal });
+                await fetch(API_INTERNA, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload), signal: controller.signal });
                 return { status: 'sucesso', semConfirmacao: true };
             }
-            let res = await fetch(WEBHOOK_URL, {
+            let res = await fetch(API_INTERNA, {
                 method: 'POST', redirect: 'follow',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload),
                 signal: controller.signal
             });
             let text = await res.text();
-            if (text.trim().startsWith('<')) throw new Error("O Google interceptou a resposta. Tente novamente.");
+            if (text.trim().startsWith('<')) throw new Error("O servidor respondeu em um formato inesperado. Tente novamente.");
             let data = JSON.parse(text);
             if (data && data.sessao === false) {
                 alert("Sua sessão expirou. Faça login novamente.");
@@ -3999,8 +3981,8 @@ Gostaria que fizesse:
         try {
             let data = await chamarAcaoPublica('cadastro', { email: e, senha: s, nickname: n }, 25000);
             if (data.status === "sucesso") {
-                alert((data.plano === 'gratis' ? "As vagas de fundador já foram preenchidas, então a sua conta começa com alguns limites de uso. " : "") + (data.confirmar
-                    ? "Conta criada! Enviamos um link de confirmação para " + e + ". Clique nele (confira também o spam) e depois entre no painel."
+                alert((data.plano === 'gratis' ? "As vagas de fundador já foram preenchidas, então contas novas começam com alguns limites de uso.\n\n" : "") + (data.confirmar
+                    ? "Quase lá! Se " + e + " ainda não tem conta, enviamos um link de confirmação para ele. Clique no link (confira também o spam) e depois entre no painel.\n\nSe você já tem conta, entre com a sua senha ou use \"Esqueci a senha\"."
                     : "Conta ativada! Agora é só entrar no painel."));
                 showScreen('login');
             } else {
@@ -4058,11 +4040,14 @@ Gostaria que fizesse:
         btn.innerText = oldTxt; btn.disabled = false;
     }
 
-    function logout() {
-        let backend = localStorage.getItem('pqdtBackend'); // o modo de teste sobrevive ao "Sair"
+    let saindo = false;
+    async function logout() {
+        if (saindo) return;
+        saindo = true;
+        // Encerra a sessão no servidor (só a deste aparelho); se ele demorar, sai do mesmo jeito
+        try { await Promise.race([window.encerrarSessaoServidor(), new Promise(ok => setTimeout(ok, 3000))]); } catch (e) {}
         localStorage.clear();
         localStorage.setItem('pqdtJaEntrou', '1'); // da próxima vez abre direto no login
-        if (backend) localStorage.setItem('pqdtBackend', backend);
         location.reload();
     }
 
@@ -4195,7 +4180,7 @@ Gostaria que fizesse:
     // aberta ou tem gravação em andamento, para não mexer na tela no meio do uso.
     let escritasPendentes = 0, ultimaEscrita = 0;
     let _leituraEmCurso = null, _assinaturaDados = "", _ultimaLeitura = 0, _falhasSilenciosas = 0;
-    const INTERVALO_ATUALIZACAO_MS = BACKEND === 'supabase' ? 120000 : 300000;
+    const INTERVALO_ATUALIZACAO_MS = 120000;
 
     function usuarioOcupado() {
         if (escritasPendentes > 0 || Date.now() - ultimaEscrita < 5000) return true;
@@ -4228,7 +4213,7 @@ Gostaria que fizesse:
         const timeoutId = setTimeout(() => controller.abort(), 20000);
 
         try {
-            let urlSemCache = `${WEBHOOK_URL}?email=${encodeURIComponent(loggedUserEmail)}&token=${encodeURIComponent(loggedUserToken)}&_t=${Date.now()}`;
+            let urlSemCache = `${API_INTERNA}?email=${encodeURIComponent(loggedUserEmail)}&token=${encodeURIComponent(loggedUserToken)}&_t=${Date.now()}`;
             
             let response = await fetch(urlSemCache, { 
                 method: 'GET',
@@ -6565,7 +6550,7 @@ Gostaria que fizesse:
         if (!el) return;
         el.innerHTML = '<p style="color:#888; font-size:12px; text-align:center;"><i class="fas fa-spinner fa-spin"></i> Carregando seus pedidos...</p>';
         try {
-            let res = await fetch(`${WEBHOOK_URL}?acao=meus_pedidos&_t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
+            let res = await fetch(`${API_INTERNA}?acao=meus_pedidos&_t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
             let data = JSON.parse(await res.text());
             if (data.status !== 'sucesso') throw new Error(data.mensagem || 'erro');
             renderMeusPedidos(data.pedidos || []);
@@ -6589,7 +6574,7 @@ Gostaria que fizesse:
     function atualizarSinoPedidos(resumo) {
         pedidosAdminGlobal = resumo || null;
         let btnBib = document.getElementById('btn-biblioteca-admin');
-        if (btnBib) btnBib.style.display = (pedidosAdminGlobal && BACKEND === 'supabase') ? 'inline-flex' : 'none';
+        if (btnBib) btnBib.style.display = pedidosAdminGlobal ? 'inline-flex' : 'none';
         let btn = document.getElementById('btn-pedidos-admin');
         if (!btn) return;
         if (!pedidosAdminGlobal) { btn.style.display = 'none'; return; }
@@ -6665,7 +6650,7 @@ Gostaria que fizesse:
 
         container.innerHTML = '<p style="color:#888; text-align:center; grid-column: 1 / -1;"><i class="fas fa-satellite fa-spin"></i> Buscando as notícias...</p>';
 
-        fetch(`${WEBHOOK_URL}?acao=radar`)
+        fetch(`${API_INTERNA}?acao=radar`)
         .then(res => res.json())
         .then(data => {
             if (data.status !== "sucesso") throw new Error(data.mensagem || 'Falha na ponte HTTP.');
@@ -6913,13 +6898,13 @@ Gostaria que fizesse:
                                 <span class="badge" style="background:rgba(88,166,255,0.1); color:var(--accent-blue); font-size:10px; border:1px solid var(--accent-blue); padding: 3px 6px; border-radius: 4px;">
                                     <i class="fas fa-rss"></i> Fonte: ${escapeHTML(noticia.fonte || fonteDoLinkRadar(noticia.link))}
                                 </span>
-                                <span style="color:#888; font-size:11px;"><i class="far fa-calendar-alt"></i> ${noticia.data}</span>
+                                <span style="color:#888; font-size:11px;"><i class="far fa-calendar-alt"></i> ${escapeHTML(noticia.data)}</span>
                             </div>
                             <h4 style="margin: 0 0 15px 0; color:var(--text-color); font-size:14px; line-height: 1.4;">
                                 ${escapeHTML(noticia.titulo)}
                             </h4>
                         </div>
-                        <a href="${noticia.link}" target="_blank" class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--text-color); font-size:12px; width:100%; text-decoration:none;">
+                        <a href="${escapeHTML(linkSeguro(noticia.link))}" target="_blank" rel="noopener noreferrer" class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--text-color); font-size:12px; width:100%; text-decoration:none;">
                             LER NA FONTE <i class="fas fa-external-link-alt" style="margin-left:5px;"></i>
                         </a>
                     </div>
@@ -6940,7 +6925,7 @@ Gostaria que fizesse:
                                 <i class="fas fa-rss"></i> Fonte: ${escapeHTML(noticia.fonte || fonteDoLinkRadar(noticia.link))}
                             </span>
                             <div style="display:flex; align-items:center; gap:6px;">
-                                <span style="color:#888; font-size:11px;"><i class="far fa-calendar-alt"></i> ${noticia.data}</span>
+                                <span style="color:#888; font-size:11px;"><i class="far fa-calendar-alt"></i> ${escapeHTML(noticia.data)}</span>
                                 <button type="button" class="radar-select-btn ${isSel ? 'selected' : ''}" onclick="toggleSelecionarNoticiaRadar('${linkEnc}')" title="Incluir no Carrossel">
                                     <i class="fas ${isSel ? 'fa-check-square' : 'fa-plus-square'}"></i> ${isSel ? '#' + ordemSel : 'Carrossel'}
                                 </button>
@@ -6951,7 +6936,7 @@ Gostaria que fizesse:
                         </h4>
                     </div>
                     <div style="display:flex; gap:8px;">
-                        <a href="${noticia.link}" target="_blank" class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--text-color); font-size:11.5px; flex:1; text-decoration:none;">
+                        <a href="${escapeHTML(linkSeguro(noticia.link))}" target="_blank" rel="noopener noreferrer" class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--text-color); font-size:11.5px; flex:1; text-decoration:none;">
                             LER NA FONTE <i class="fas fa-external-link-alt"></i>
                         </a>
                         <button type="button" class="btn" style="background:rgba(242, 201, 76, 0.14); border:1px solid var(--accent-gold); color:var(--accent-gold); font-size:11.5px; padding:8px 10px;" onclick="gerarCardUnicoRadar('${linkEnc}')" title="Gerar Post desta notícia">
@@ -7589,7 +7574,7 @@ Gostaria que fizesse:
         });
         setSafeText('carousel-titulo-original', 'Título original: ' + slide.noticia.titulo);
         let ln = document.getElementById('carousel-ed-link');
-        if (ln) ln.href = slide.noticia.link;
+        if (ln) ln.href = linkSeguro(slide.noticia.link);
     }
 
     function editarCampoSlideRadar(campo, valor) {
@@ -8527,7 +8512,6 @@ Gostaria que fizesse:
     }
 
     async function carregarCronograma() {
-        if (BACKEND !== 'supabase') return;
         let per = periodoPadraoMetas();
         if (!croSemana) croSemana = segundaDeISO(hojeISO());
         let fim = somarDiasISO(croSemana, 6);
@@ -8571,10 +8555,6 @@ Gostaria que fizesse:
     function renderizarCronograma() {
         let grade = document.getElementById('cro-grade');
         if (!grade) return;
-        if (BACKEND !== 'supabase') {
-            grade.innerHTML = '<div class="cro-vazio" style="grid-column:1/-1">O cronograma funciona só no servidor novo. Abra a plataforma sem <code>?backend=sheets</code> no endereço.</div>';
-            return;
-        }
         let hoje = hojeISO();
         if (!croSemana) croSemana = segundaDeISO(hoje);
         let dias = DIAS_SEMANA_CRO.map((_, i) => somarDiasISO(croSemana, i));
@@ -8740,7 +8720,6 @@ Gostaria que fizesse:
     }
 
     function abrirModalMeta(m, diaInicial) {
-        if (BACKEND !== 'supabase') return;
         let hoje = hojeISO();
         document.getElementById('meta-id').value = m ? m.id : '';
         document.getElementById('meta-titulo').textContent = m ? 'Editar meta' : 'Nova meta';
@@ -8833,7 +8812,6 @@ Gostaria que fizesse:
     async function carregarBiblioteca() {
         let el = document.getElementById('bib-lista');
         if (!el) return;
-        if (BACKEND !== 'supabase') { el.innerHTML = '<div class="bib-vazio">A biblioteca só funciona com o Supabase.</div>'; return; }
         el.innerHTML = '<div class="bib-vazio"><i class="fas fa-spinner fa-spin"></i> Carregando...</div>';
         document.getElementById('bib-pag').innerHTML = '';
         try {
@@ -8934,7 +8912,6 @@ Gostaria que fizesse:
     async function carregarDuplicadosBiblioteca() {
         let el = document.getElementById('bib-dup-lista');
         if (!el) return;
-        if (BACKEND !== 'supabase') { el.innerHTML = '<div class="bib-vazio">A biblioteca só funciona com o Supabase.</div>'; return; }
         el.innerHTML = '<div class="bib-vazio"><i class="fas fa-spinner fa-spin"></i> Procurando duplicados...</div>';
         try {
             let d = await enviarAcao({ acao: 'biblioteca_duplicados' });
@@ -9038,11 +9015,6 @@ Gostaria que fizesse:
     }
 
     async function carregarFlashcards() {
-        if (BACKEND !== 'supabase') {
-            let lista = document.getElementById('fc-lista');
-            if (lista) lista.innerHTML = '<div class="fc-vazio">Os flashcards funcionam só no servidor novo. Abra a plataforma sem <code>?backend=sheets</code> no endereço.</div>';
-            return;
-        }
         try {
             let data = await enviarAcao({ acao: 'flashcards_listar' });
             if (data.status !== 'sucesso') throw new Error(data.mensagem || 'erro no servidor');
@@ -9062,7 +9034,6 @@ Gostaria que fizesse:
     function renderizarListaFlashcards() {
         let lista = document.getElementById('fc-lista');
         if (!lista) return;
-        if (BACKEND !== 'supabase') return carregarFlashcards();
         if (!flashcardsGlobal) { lista.innerHTML = '<div class="fc-vazio">Carregando...</div>'; return; }
 
         // Filtro de matérias
@@ -9138,7 +9109,6 @@ Gostaria que fizesse:
     }
 
     function abrirNovoFlashcard(dados, opcoes) {
-        if (BACKEND !== 'supabase') return alert('Os flashcards funcionam só no servidor novo. Abra a plataforma sem ?backend=sheets no endereço.');
         dados = dados || {};
         if (!dados.id && resumoFlashcards.total >= planoLimiteCards && soPremium(`Você chegou aos ${planoLimiteCards} flashcards da sua conta. Os seus cards continuam na revisão. Para criar outro, exclua um que você já domina.`)) return;
         let lateral = !!(opcoes && opcoes.lateral);
@@ -9289,7 +9259,6 @@ Gostaria que fizesse:
     function qtdCards(n) { return numeroBR(n) + (n === 1 ? ' card' : ' cards'); }
 
     async function abrirImportarAnki() {
-        if (BACKEND !== 'supabase') return alert('Os flashcards funcionam só no servidor novo. Abra a plataforma sem ?backend=sheets no endereço.');
         if (ankiImp && ankiImp.enviando) { document.getElementById('ankiModal').style.display = 'block'; return; }
         let minha = ankiImp = {};
         document.getElementById('ankiModal').style.display = 'block';
@@ -9637,7 +9606,6 @@ Gostaria que fizesse:
     function textoDias(n) { return n === 1 ? 'amanhã' : `${n} dias`; }
 
     async function iniciarRevisaoFlashcards() {
-        if (BACKEND !== 'supabase') return alert('Os flashcards funcionam só no servidor novo.');
         if (!flashcardsGlobal) await carregarFlashcards();
         if (!flashcardsGlobal) return;
         let hoje = hojeISO();
@@ -10911,7 +10879,7 @@ Gostaria que fizesse:
         let hoje = new Date().toLocaleDateString('pt-BR');
         if (new Date().getHours() < 6 || localStorage.getItem('pqdtNoticiasPedidas') === hoje) return;
         localStorage.setItem('pqdtNoticiasPedidas', hoje);
-        try { await fetch(`${WEBHOOK_URL}?acao=radar`); } catch (e) { return; }
+        try { await fetch(`${API_INTERNA}?acao=radar`); } catch (e) { return; }
         await carregarNovidadesMural();
         let aberto = document.querySelector('#view-mural-view.active-view');
         if (aberto && !Object.keys(mural.comentarios).length) carregarMural(); // com comentários abertos, espera o próximo toque
@@ -11142,7 +11110,7 @@ Gostaria que fizesse:
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 8000);
         try {
-            let res = await fetch(`${WEBHOOK_URL}?acao=vagas&_t=${Date.now()}`, { method: 'GET', redirect: 'follow', signal: controller.signal });
+            let res = await fetch(`${API_INTERNA}?acao=vagas&_t=${Date.now()}`, { method: 'GET', redirect: 'follow', signal: controller.signal });
             clearTimeout(timeoutId);
             let text = await res.text();
             if (text.trim().startsWith('<')) return;

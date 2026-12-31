@@ -1,6 +1,5 @@
 // ===== BACKUP SEMANAL: SUPABASE → GOOGLE DRIVE =====
-// Arquivo separado no mesmo projeto do Apps Script. Usa sbConfig_ e sbReq_ do MigrarSupabase.gs
-// (mesmas Propriedades do script: SUPABASE_URL e SUPABASE_SECRET).
+// Não depende de nenhum outro arquivo. Usa as Propriedades do script SUPABASE_URL e SUPABASE_SECRET.
 //
 // Cada execução cria, na pasta "Backups Protocolo Controle" do seu Drive:
 //   • backup_AAAA-MM-DD.json  → cópia completa e exata (é o arquivo que serve para restaurar)
@@ -102,4 +101,25 @@ function celulaBackup_(v) {
     if (s.length > 49000) s = s.substring(0, 49000) + " …[cortado: valor completo no arquivo .json]";
   }
   return s;
+}
+
+// ===== Conexão com o Supabase =====
+function sbConfig_() {
+  var p = PropertiesService.getScriptProperties();
+  var url = String(p.getProperty("SUPABASE_URL") || "").trim().replace(/\/+$/, "");
+  var key = String(p.getProperty("SUPABASE_SECRET") || "").trim();
+  if (!url || !key) throw new Error("Preencha SUPABASE_URL e SUPABASE_SECRET nas Propriedades do script.");
+  return { url: url, key: key };
+}
+
+function sbReq_(cfg, metodo, caminho, corpo, prefer) {
+  var headers = { apikey: cfg.key };
+  if (cfg.key.indexOf("eyJ") === 0) headers.Authorization = "Bearer " + cfg.key; // chave service_role antiga (JWT)
+  if (prefer) headers.Prefer = prefer;
+  var op = { method: metodo, headers: headers, muteHttpExceptions: true };
+  if (typeof corpo !== "undefined") { op.contentType = "application/json"; op.payload = JSON.stringify(corpo); }
+  var resp = UrlFetchApp.fetch(cfg.url + caminho, op);
+  var cod = resp.getResponseCode(), txt = resp.getContentText();
+  if (cod >= 300) throw new Error(metodo.toUpperCase() + " " + caminho.split("?")[0] + " → " + cod + ": " + txt.substring(0, 500));
+  try { return txt ? JSON.parse(txt) : null; } catch (e) { return null; }
 }
