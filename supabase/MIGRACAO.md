@@ -281,3 +281,23 @@ Se a fase 15 for rodada de novo, rodar a 16 em seguida (a 15 volta a gravar tudo
 - O plano B (`?backend=sheets`) não existe mais, e o Web App do Google foi arquivado em 30/12/2026.
 - O `BackupSupabase.gs` não depende mais do `MigrarSupabase.gs`.
 - Se a fase 11 for rodada de novo, rodar a 17 em seguida.
+
+## Fase 18: privacidade (v29-118)
+
+1. Rodar `teste_privacidade.sql` (ensaio, desfaz tudo). Esperado: `PRIVACIDADE TESTES OK`.
+2. Rodar `fase18_privacidade.sql`. Esperado: `PRIVACIDADE OK`.
+3. Só depois publicar `index.html`, `privacidade.html` e `termos.html` da v29-118. O e-mail de contato precisa estar preenchido nas duas páginas.
+
+- Mudou o texto de forma importante? Trocar a versão em `termos_versao_atual()`, em `TERMOS_VERSAO` (index.html) e nas duas páginas. Todos os alunos veem o aviso de novo.
+- Para a tela de exclusão, o servidor exige a senha digitada há no máximo 10 minutos e as pastas de imagens vazias.
+
+## Fase 19: idade mínima e conta do responsável (v29-118)
+
+1. Rodar `teste_idade.sql` (ensaio, desfaz tudo). Esperado: `IDADE TESTES OK`.
+2. Rodar `fase19_idade.sql`. Esperado: `IDADE OK`. O site no ar continua funcionando: quem ainda não informou a data não é afetado.
+3. Só depois publicar a v29-118, junto com `privacidade.html` e `termos.html`.
+
+- 16 anos no mínimo. Com 16 ou 17, a conta fica em pausa até um responsável (conta de maior de 18) digitar o código do aluno.
+- A pausa é feita em `exigir_acesso()`. Baixar os dados e excluir a conta continuam funcionando.
+- O aluno informa a data uma vez. Para corrigir, a pedido por e-mail: `update public.perfis set nascimento = 'AAAA-MM-DD' where email = '...';`
+- Menor fica fora do Ranking e não publica, comenta, apoia nem compartilha edital (barrado no banco). Ao fazer 18, a conta vira comum sozinha.

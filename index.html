@@ -36,6 +36,23 @@
         }
 
         button, input, select, textarea { font-family: inherit; }
+        .aceite { display:flex; gap:10px; align-items:flex-start; text-align:left; font-size:14px; line-height:1.5; margin:0 0 16px; cursor:pointer; color:var(--text-color); }
+        .aceite input { width:20px; height:20px; margin:1px 0 0; flex:none; accent-color:var(--accent-blue); }
+        .aceite a, .priv-caixa a, .priv-saidas a, #termosModal p a, .pc-copy-side a { color:var(--accent-blue); }
+        .priv-caixa { margin-top:18px; padding:20px; border:1px solid var(--border-color); border-radius:8px; background:var(--hover-bg); }
+        .priv-caixa h3 { margin:0 0 14px; font-size:15px; color:var(--text-color); }
+        .priv-caixa .btn { width:100%; margin-bottom:10px; }
+        .priv-caixa p, .priv-saidas { font-size:14px; margin:8px 0 0; }
+        .btn.priv-perigo { background:transparent; border:1px solid var(--accent-red); color:var(--accent-red); }
+        .nasc-dica { font-size:13px; line-height:1.5; margin:-4px 0 14px; text-align:left; color:var(--text-muted, inherit); }
+        .resp-codigo { font-size:26px; font-weight:bold; letter-spacing:2px; text-align:center; padding:12px; margin:0 0 12px; border:1px dashed var(--accent-blue); border-radius:8px; color:var(--text-color); }
+        .resp-item { padding:12px 0; border-top:1px solid var(--border-color); font-size:14px; line-height:1.5; }
+        .priv-caixa summary { cursor:pointer; font-size:14px; margin:12px 0; color:var(--text-color); }
+        body.conta-menor .nav-item[onclick*="mural-view"], body.conta-menor .me-compartilhar, body.conta-menor .so-maior { display:none !important; }
+        #pausaModal p, #pausaModal li { font-size:14px; line-height:1.55; color:var(--text-color); }
+        #pausaModal p a { color:var(--accent-blue); }
+        #excluirContaModal p, #excluirContaModal li, #termosModal p { font-size:14px; line-height:1.55; color:var(--text-color); }
+        .priv-aviso { color:var(--accent-red) !important; min-height:20px; margin:8px 0; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; transition: 0.3s; overflow-x: hidden;}
         
         .btn { padding: 10px 15px; border-radius: 6px; border: none; cursor: pointer; color: white; font-weight: bold; font-size: 14px; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px;}
@@ -1565,6 +1582,8 @@
         </main>
         <footer class="ini-faixa ini-rodape">
             <span>© 2026 Protocolo Controle, por Fernando Vale (PqdtEng)</span>
+            <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>
+            <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>
             <a href="https://www.instagram.com/pqdt.eng/" target="_blank" rel="noopener">Contato: Instagram @pqdt.eng</a>
         </footer>
     </div>
@@ -1590,7 +1609,7 @@
     <div id="register-screen" style="display:none;">
         <form class="login-box" onsubmit="event.preventDefault(); register();">
             <h2 style="margin:0 0 6px; color:var(--text-color);">Criar minha conta</h2>
-            <p class="suave" style="font-size:0.95em; margin:0 0 18px;">Só e-mail, senha e um apelido.</p>
+            <p class="suave" style="font-size:0.95em; margin:0 0 18px;">E-mail, senha, apelido e data de nascimento.</p>
             <div class="vagas-fundador-box" style="display:none;"></div>
             <label class="campo-rotulo" for="reg-email">E-mail</label>
             <input type="email" id="reg-email" class="login-input" autocomplete="email">
@@ -1599,6 +1618,10 @@
             <label class="campo-rotulo" for="reg-nick">Apelido</label>
             <input type="text" id="reg-nick" class="login-input" placeholder="Ex.: Futuro_Auditor" maxlength="15" autocomplete="nickname">
             <p class="suave" style="font-size:0.85em; margin:-4px 0 14px; text-align:left;">Aparece no ranking e no Mural, no lugar do seu nome. De 3 a 15 caracteres, e dá para trocar depois.</p>
+            <label class="campo-rotulo" for="reg-nasc">Data de nascimento</label>
+            <input type="date" id="reg-nasc" class="login-input" min="1920-01-01" autocomplete="bday">
+            <p class="nasc-dica">Idade mínima: 16 anos. Quem tem 16 ou 17 precisa que o pai, a mãe ou outro responsável legal ligue a conta à dele. Os outros alunos não veem a sua data.</p>
+            <label class="aceite"><input type="checkbox" id="reg-aceite"><span>Aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a> e li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
             <button type="submit" class="btn btn-ouro" style="width:100%; padding:14px;">Criar minha conta</button>
             <div class="access-links" style="justify-content:center"><a href="#" onclick="showScreen('login'); return false;">Já tenho conta</a></div>
             <p class="suave" style="font-size:14px; margin:16px 0 0; line-height:1.5;">Problema no cadastro? Fale no Instagram <a href="https://www.instagram.com/pqdt.eng/" target="_blank" rel="noopener" style="color:var(--accent-blue); font-weight:600;">@pqdt.eng</a></p>
@@ -1695,7 +1718,7 @@
             <div class="sidebar-footer">
                 <div style="font-size: 11px; color: #888; text-align:center; margin-bottom:10px;">Conectado como:<br><strong style="color:var(--accent-blue);" id="sidebar-user-email">--</strong></div>
                 <button class="btn" style="background: var(--input-bg); color: var(--text-color); border: 1px solid var(--border-color); width:100%;" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sair</button>
-                <div class="pc-copy-side">© 2026 Protocolo Controle · Todos os direitos reservados</div>
+                <div class="pc-copy-side">© 2026 Protocolo Controle · Todos os direitos reservados<br><a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a> · <a href="termos.html" target="_blank" rel="noopener">Termos</a></div>
             </div>
         </div>
 
@@ -2531,6 +2554,79 @@
                 <input type="text" id="input-nickname" class="login-input" placeholder="Ex: Pqdt_Engenheiro" maxlength="15">
                 <button class="btn" id="btn-save-profile" style="background:var(--accent-orange); color:black; width:100%;" onclick="saveNickname()">SALVAR PERFIL NA NUVEM</button>
             </div>
+            <div id="priv-caixa" class="priv-caixa" style="display:none;">
+                <h3><i class="fas fa-user-shield"></i> Privacidade e meus dados</h3>
+                <p id="priv-menor" style="display:none; margin:0 0 14px;"></p>
+                <label class="aceite so-maior"><input type="checkbox" id="priv-ranking" onchange="mudarRanking(this)"><span><b>Aparecer no Ranking.</b> Os outros alunos veem o seu apelido, a sua foto, as suas questões e os seus acertos.</span></label>
+                <button type="button" class="btn btn-contorno" id="priv-baixar" onclick="baixarMeusDados(this)"><i class="fas fa-download"></i> Baixar meus dados</button>
+                <button type="button" class="btn priv-perigo" onclick="abrirExcluirConta()"><i class="fas fa-user-times"></i> Excluir minha conta</button>
+                <div id="resp-lista"></div>
+                <details class="so-maior" id="resp-novo">
+                    <summary><b>Sou responsável por um aluno de 16 ou 17 anos</b></summary>
+                    <p style="margin:0 0 12px;">Digite o código que aparece na conta do aluno. Você poderá ver o resumo do estudo dele e pausar a conta quando quiser.</p>
+                    <label class="campo-rotulo" for="resp-cod">Código do aluno</label>
+                    <input type="text" id="resp-cod" class="login-input" maxlength="14" autocomplete="off" placeholder="Ex.: 1A2B3-C4D5E">
+                    <label class="aceite"><input type="checkbox" id="resp-declaro"><span>Declaro que sou o pai, a mãe ou o responsável legal deste aluno, autorizo o uso da plataforma e aceito os Termos de Uso em nome dele.</span></label>
+                    <button type="button" class="btn btn-ouro" id="resp-btn" onclick="vincularMenor()">Ligar a conta do aluno à minha</button>
+                    <p id="resp-aviso" class="priv-aviso" role="alert"></p>
+                </details>
+                <p><a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> · <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="excluirContaModal" class="modal">
+        <div class="modal-content" style="max-width: 460px; border-top: 4px solid var(--accent-red);">
+            <span class="close-btn" onclick="fecharExcluirConta()">&times;</span>
+            <h2 style="margin-top:0; color:var(--text-color);">Excluir minha conta</h2>
+            <p>A exclusão é <b>imediata e não pode ser desfeita</b>. São apagados:</p>
+            <ul>
+                <li>o seu perfil, o histórico, o ciclo e o cronograma;</li>
+                <li>os flashcards, as imagens e os desenhos;</li>
+                <li>o que você publicou no Mural, com os comentários que recebeu;</li>
+                <li>os editais que você criou, inclusive os compartilhados com a turma.</li>
+            </ul>
+            <p>Cópias de segurança antigas somem em até cerca de 90 dias. Até lá, ficam guardadas só para o caso de falha.</p>
+            <button type="button" class="btn btn-contorno" style="width:100%; margin-bottom:16px;" onclick="baixarMeusDados(this)"><i class="fas fa-download"></i> Baixar meus dados antes</button>
+            <form onsubmit="event.preventDefault(); excluirConta();">
+                <label class="campo-rotulo" for="excluir-senha">Digite a sua senha para confirmar</label>
+                <div class="campo-senha"><input type="password" id="excluir-senha" class="login-input" autocomplete="current-password"><button type="button" onclick="alternarSenha(this)">Mostrar</button></div>
+                <p id="excluir-aviso" class="priv-aviso" role="alert"></p>
+                <button type="submit" id="excluir-btn" class="btn priv-perigo" style="width:100%;">Excluir minha conta para sempre</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="termosModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="termos-titulo">
+        <div class="modal-content" style="max-width: 460px; border-top: 4px solid var(--accent-blue);">
+            <h2 id="termos-titulo" style="margin-top:0; color:var(--text-color);">Privacidade e Termos de Uso</h2>
+            <p>Agora a plataforma tem uma <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>, que explica quais dados usamos e para quê, e <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>. Nada muda no seu estudo.</p>
+            <p>Você também ganhou, na <b>Ficha do Aluno</b>, as opções de baixar os seus dados, sair do Ranking e excluir a conta.</p>
+            <div id="termos-nasc-caixa">
+                <label class="campo-rotulo" for="termos-nasc">Data de nascimento</label>
+                <input type="date" id="termos-nasc" class="login-input" min="1920-01-01" autocomplete="bday">
+                <p class="nasc-dica">Serve só para aplicar as regras de idade: 16 anos no mínimo e, para quem tem 16 ou 17, a conta ligada à de um responsável. Os outros alunos não veem.</p>
+            </div>
+            <label class="aceite"><input type="checkbox" id="termos-aceite" onchange="document.getElementById('termos-btn').disabled = !this.checked"><span>Aceito os Termos de Uso e li a Política de Privacidade.</span></label>
+            <button type="button" id="termos-btn" class="btn btn-ouro" style="width:100%; padding:14px;" disabled onclick="aceitarTermos()">Continuar</button>
+            <p id="termos-aviso" class="priv-aviso" role="alert"></p>
+            <p class="priv-saidas">Não concorda? <a href="#" onclick="baixarMeusDados(this); return false;">Baixar meus dados</a> · <a href="#" onclick="abrirExcluirConta(); return false;">Excluir minha conta</a> · <a href="#" onclick="logout(); return false;">Sair</a></p>
+        </div>
+    </div>
+
+    <div id="pausaModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pausa-titulo">
+        <div class="modal-content" style="max-width: 460px; border-top: 4px solid var(--accent-blue);">
+            <h2 id="pausa-titulo" style="margin-top:0; color:var(--text-color);"></h2>
+            <div id="pausa-texto"></div>
+            <div id="pausa-codigo" style="display:none;">
+                <div class="resp-codigo" id="pausa-cod" aria-live="polite" style="display:none;"></div>
+                <button type="button" class="btn btn-ouro" id="pausa-gerar" style="width:100%; padding:14px; margin-bottom:10px;" onclick="gerarCodigoResponsavel()">Gerar o código do responsável</button>
+                <button type="button" class="btn btn-contorno" id="pausa-copiar" style="display:none; width:100%; margin-bottom:10px;" onclick="copiarRecadoResponsavel(this)"><i class="fas fa-copy"></i> Copiar o recado para o responsável</button>
+                <button type="button" class="btn btn-contorno" style="width:100%; margin-bottom:10px;" onclick="location.reload()"><i class="fas fa-sync"></i> Já foi liberada? Atualizar</button>
+            </div>
+            <p id="pausa-aviso" class="priv-aviso" role="alert"></p>
+            <p>Data errada ou alguma dúvida? Escreva para <a href="mailto:privacidade.protocolocontrole@gmail.com">privacidade.protocolocontrole@gmail.com</a>.</p>
+            <p class="priv-saidas"><a href="#" onclick="baixarMeusDados(this); return false;">Baixar meus dados</a> · <a href="#" onclick="abrirExcluirConta(); return false;">Excluir minha conta</a> · <a href="#" onclick="logout(); return false;">Sair</a></p>
         </div>
     </div>
 
@@ -2864,7 +2960,7 @@
                     <li><b>Apoiar e comentar</b>: os botões ficam embaixo de cada publicação.</li>
                     <li><b>Notícias</b>: uma vez por dia, o Radar de Editais publica as principais notícias de concursos, com o link da fonte.</li>
                     <li><b>Avisos</b>: novidades da equipe, fixadas no topo.</li>
-                    <li><b>Privacidade</b>: os outros veem só o seu apelido e a sua foto, nunca o e-mail. Nada é publicado sem você confirmar, e dá para excluir quando quiser.</li>
+                    <li><b>Privacidade</b>: no Mural, os outros veem o seu apelido, a sua foto e o que você publicar, nunca o e-mail. Nada é publicado sem você confirmar, e dá para excluir quando quiser.</li>
                     <li><b>Denunciar</b>: use se vir ofensa, propaganda ou dados pessoais. A equipe revisa.</li>
                   </ul>
                 </div>
@@ -2875,10 +2971,11 @@
                 <div class="met-corpo">
                   <ul>
                     <li><b>Calendário de estudo</b>: mostra quantas questões você resolveu em cada dia.</li>
-                    <li><b>Ranking</b>: o ranking dos alunos e o comparativo do seu desempenho.</li>
+                    <li><b>Ranking</b>: o ranking dos alunos e o comparativo do seu desempenho. Os outros veem o seu apelido, a sua foto, as suas questões e os seus acertos. Para não aparecer, desmarque a opção na <b>Ficha do Aluno</b>.</li>
                     <li><b>Relatórios Gerais</b>: o histórico completo com filtros. <b>Exportar CSV</b> baixa os seus dados, e <b>Importar</b> traz o histórico de outra plataforma pela planilha padrão.</li>
                     <li><b>Radar de Editais</b>: as últimas notícias de concursos, por área.</li>
-                    <li><b>Ficha do Aluno</b>: o seu apelido no ranking, a sua foto e a validade do seu acesso.</li>
+                    <li><b>Ficha do Aluno</b>: o seu apelido, a sua foto e a validade do seu acesso. Em <b>Privacidade e meus dados</b>, você sai do Ranking, baixa tudo o que é seu ou exclui a conta.</li>
+                    <li><b>Alunos de 16 e 17 anos</b>: a conta fica ligada à do pai, da mãe ou de outro responsável legal, que vê o resumo do estudo e pode pausar o acesso. Eles não aparecem no Ranking nem usam o Mural. O responsável digita o código do aluno em <b>Ficha do Aluno → Privacidade e meus dados</b>.</li>
                     <li><b>Foco</b> (topo da tela): esconde as distrações. O botão <b>◐</b> alterna entre o tema claro e o escuro.</li>
                   </ul>
                 </div>
@@ -3296,6 +3393,8 @@ Gostaria que fizesse:
     // aqui no navegador, por instalarBackendSupabase, que conversa com o Supabase.
     const API_INTERNA = "https://protocolo.invalid/api";
 
+    const TERMOS_VERSAO = '1.0'; // igual à função termos_versao_atual() do banco
+
     // ===== BACKEND: SUPABASE =====
     const SUPABASE_URL = "https://nydspkbnbahclgkjfotc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_3xGuVODisx4WGrvovHTFGA_3TNe1n-C"; // chave pública (as regras ficam no banco)
@@ -3388,16 +3487,17 @@ Gostaria que fizesse:
             if (!r.ok) return { status: 'erro', mensagem: r.status === 429 ? "Muitas tentativas. Aguarde alguns minutos e tente novamente." : "E-mail ou senha incorretos." };
             guardarSessao(r.j);
             const acesso = await rpc('exigir_acesso');
-            if (acesso && acesso.status === 'erro') { localStorage.removeItem('pqdtSb'); return { status: 'erro', mensagem: acesso.mensagem }; }
+            if (acesso && acesso.status === 'erro' && !/^Conta em pausa/.test(acesso.mensagem)) { // conta em pausa entra e vê o que fazer
+                localStorage.removeItem('pqdtSb'); return { status: 'erro', mensagem: acesso.mensagem }; }
             return { status: 'sucesso', token: 'supabase' };
         }
 
-        async function cadastro(email, senha, nickname) {
+        async function cadastro(email, senha, nickname, nascimento) {
             email = String(email || '').trim().toLowerCase();
             if (String(senha || '').length < 6) return { status: 'erro', mensagem: "A senha precisa ter ao menos 6 caracteres." };
             const pre = await rpc('preparar_cadastro', { p_email: email, p_nickname: nickname }, true);
             if (!pre || pre.status !== 'sucesso') return pre || { status: 'erro', mensagem: "Falha ao conferir o cadastro." };
-            const r = await auth('signup', { email: email, password: senha, data: { nickname: pre.nickname || nickname } });
+            const r = await auth('signup', { email: email, password: senha, data: { nickname: pre.nickname || nickname, termos: TERMOS_VERSAO, nascimento: nascimento } });
             // Já tem conta: a tela mostra o mesmo aviso de um e-mail novo, para não revelar quem usa a plataforma
             if (!r.ok && /^(user_already_exists|email_exists)$/.test(r.j.error_code || r.j.code || '')) return { status: 'sucesso', confirmar: true, plano: pre.plano };
             if (!r.ok) return { status: 'erro', mensagem: mensagemAuth(r) };
@@ -3426,14 +3526,16 @@ Gostaria que fizesse:
 
         async function painel() {
             const per = periodoPadraoMetas();
-            const [dados, catalogo, cards, metas, deAlunos] = await Promise.all([rpc('carregar_painel'), rpc('catalogo_editais'), rpc('resumo_flashcards'),
-                rpc('minhas_metas', { p_de: per.de, p_ate: per.ate }).catch(() => null), rpc('editais_dos_alunos').catch(() => null)]);
+            const [dados, catalogo, cards, metas, deAlunos, priv] = await Promise.all([rpc('carregar_painel'), rpc('catalogo_editais'), rpc('resumo_flashcards'),
+                rpc('minhas_metas', { p_de: per.de, p_ate: per.ate }).catch(() => null), rpc('editais_dos_alunos').catch(() => null), rpc('minha_privacidade').catch(() => null)]);
             if (dados && dados.status === 'sucesso') {
                 dados.baseEditais = (catalogo && !catalogo.status) ? catalogo : {};
                 dados.editaisAlunos = (deAlunos && deAlunos.status === 'sucesso') ? deAlunos : null;
                 dados.flashcards = (cards && cards.status === 'sucesso') ? cards : null;
                 dados.metas = (metas && metas.status === 'sucesso') ? metas : null;
+                dados.privacidade = (priv && priv.status === 'sucesso') ? priv : null;
             }
+            else if (priv && ['menor_16', 'aguardando', 'pausada'].includes(priv.situacao)) return { status: 'sucesso', pausa: priv };
             return dados;
         }
 
@@ -3450,7 +3552,7 @@ Gostaria que fizesse:
                 case 'ping': return { status: 'sucesso' };
                 case 'vagas': return rpc('vagas_fundador', {}, true);
                 case 'login': return login(p.email, p.senha);
-                case 'cadastro': return cadastro(p.email, p.senha, p.nickname);
+                case 'cadastro': return cadastro(p.email, p.senha, p.nickname, p.nascimento);
                 case 'solicitar_codigo': {
                     const r = await auth('recover', { email: String(p.email || '').trim().toLowerCase() });
                     return (r.ok || r.status === 404) ? { status: 'sucesso' } : { status: 'erro', mensagem: mensagemAuth(r) };
@@ -3472,6 +3574,13 @@ Gostaria que fizesse:
                     return pr === undefined ? { status: 'erro', mensagem: "Progresso inválido." } : rpc('salvar_progresso_edital', { p_edital: p.editalAtivo || '', p_progresso: pr });
                 }
                 case 'updateProfile': return rpc('atualizar_perfil', { p_nickname: p.nickname, p_avatar: typeof p.avatar === 'undefined' ? null : p.avatar });
+                case 'aceitar_termos': return rpc('aceitar_termos', { p_versao: p.versao, p_nascimento: p.nascimento || null });
+                case 'codigo_responsavel': return rpc('gerar_codigo_responsavel');
+                case 'vincular_menor': return rpc('vincular_menor', { p_codigo: p.codigo, p_declaro: !!p.declaro });
+                case 'pausar_menor': return rpc('pausar_menor', { p_menor: p.menor, p_ativo: !!p.ativo });
+                case 'fora_ranking': return rpc('definir_fora_ranking', { p_fora: !!p.fora });
+                case 'meus_dados': return rpc('meus_dados');
+                case 'excluir_conta': return rpc('excluir_minha_conta', { p_conferir: p.conferir !== false });
                 case 'comprar_escudo': return rpc('comprar_escudo');
                 case 'usar_escudos': return rpc('usar_escudos', { p_datas: p.datas || [] });
                 case 'solicitar_edital': return rpc('solicitar_edital', { p_concurso: p.concursoStr });
@@ -3536,6 +3645,27 @@ Gostaria que fizesse:
                 try { await fetchNativo(`${SUPABASE_URL}/storage/v1/object/${pasta}/${caminho}`, { method: 'DELETE', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token } }); } catch (e) {}
             }
         });
+        // Exclusão da conta: confere a senha (abre uma sessão nova) e esvazia as pastas de imagens do aluno
+        window.conferirSenhaDaConta = async function(senha) {
+            const r = await auth('token?grant_type=password', { email: loggedUserEmail, password: senha });
+            if (!r.ok) throw new Error(r.status === 429 ? 'Muitas tentativas. Aguarde alguns minutos.' : r.status === 400 ? 'Senha incorreta.' : mensagemAuth(r));
+            guardarSessao(r.j);
+        };
+        window.esvaziarPastasDaConta = async function() {
+            for (const pasta of ['desenhos', 'imagens-cards']) {
+                for (let volta = 0; ; volta++) {
+                    const token = await tokenValido(), uid = token ? idDoAluno(token) : '';
+                    if (!uid) throw new Error('Sessão inválida. Faça login novamente.');
+                    const l = await fetchNativo(`${SUPABASE_URL}/storage/v1/object/list/${pasta}`, { method: 'POST', headers: cabecalhos(token), body: JSON.stringify({ prefix: uid, limit: 100, offset: 0 }) });
+                    const itens = await lerJSON(l);
+                    if (!l.ok || !Array.isArray(itens)) throw new Error('Não foi possível listar as suas imagens.');
+                    if (!itens.length) break;
+                    if (volta > 60) throw new Error('Algumas imagens não puderam ser apagadas.');
+                    const d = await fetchNativo(`${SUPABASE_URL}/storage/v1/object/${pasta}`, { method: 'DELETE', headers: cabecalhos(token), body: JSON.stringify({ prefixes: itens.map(i => `${uid}/${i.name}`) }) });
+                    if (!d.ok) throw new Error('Não foi possível apagar as suas imagens.');
+                }
+            }
+        };
         window.armazemDesenhos = criarArmazem('desenhos', 'o desenho');
         window.armazemImagens = criarArmazem('imagens-cards', 'a imagem'); // fase10_imagens_cards.sql
 
@@ -3751,7 +3881,7 @@ Gostaria que fizesse:
         if(viewId === 'radar-view' && feedNoticiasGlobal.length === 0) carregarRadarRSS();
         if(viewId === 'edital-view') atualizarSelectEditaisDisponiveis();
         if(viewId === 'ranking-view') switchLeaderboard(currentRankingTab);
-        if(viewId === 'mural-view') carregarMural();
+        if(viewId === 'mural-view' && !contaMenor()) carregarMural();
         if(viewId === 'biblioteca-view') recarregarBiblioteca();
         if(viewId === 'cronograma-view') { renderizarCronograma(); carregarCronograma(); }
         if(viewId === 'flashcards-view') { atualizarBadgesFlashcards(); if (flashcardsGlobal) renderizarListaFlashcards(); carregarFlashcards(); }
@@ -3973,17 +4103,22 @@ Gostaria que fizesse:
         if (!e || !s || !n) return alert("Preencha tudo, inclusive o seu apelido!");
         if (n.length < 3) return alert("Digite um apelido com ao menos 3 caracteres (sem símbolos especiais).");
         if (elNick) elNick.value = n;
+        if (!document.getElementById('reg-aceite').checked) return alert("Para criar a conta, marque que você aceita os Termos de Uso.");
+        let nasc = document.getElementById('reg-nasc').value, idade = idadeEmAnos(nasc);
+        if (idade === null) return alert("Confira a sua data de nascimento.");
+        if (idade < 16) return alert("A idade mínima para usar a plataforma é 16 anos. A sua conta não foi criada e nenhum dado foi guardado.");
 
         let btn = document.querySelector('#register-screen .btn-ouro') || null;
         let oldTxt = btn ? btn.innerHTML : "";
         if (btn) { btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...'; btn.disabled = true; }
 
         try {
-            let data = await chamarAcaoPublica('cadastro', { email: e, senha: s, nickname: n }, 25000);
+            let data = await chamarAcaoPublica('cadastro', { email: e, senha: s, nickname: n, nascimento: nasc }, 25000);
             if (data.status === "sucesso") {
                 alert((data.plano === 'gratis' ? "As vagas de fundador já foram preenchidas, então contas novas começam com alguns limites de uso.\n\n" : "") + (data.confirmar
                     ? "Quase lá! Se " + e + " ainda não tem conta, enviamos um link de confirmação para ele. Clique no link (confira também o spam) e depois entre no painel.\n\nSe você já tem conta, entre com a sua senha ou use \"Esqueci a senha\"."
-                    : "Conta ativada! Agora é só entrar no painel."));
+                    : "Conta ativada! Agora é só entrar no painel.")
+                    + (idade < 18 ? "\n\nComo você tem menos de 18 anos, ao entrar vai aparecer um código para o seu responsável liberar a conta." : ""));
                 showScreen('login');
             } else {
                 alert(trocarCodinome(data.mensagem) || "Não foi possível concluir o cadastro.");
@@ -4239,6 +4374,7 @@ Gostaria que fizesse:
             }
             _ultimaLeitura = Date.now();
             _falhasSilenciosas = 0;
+            if (data.pausa) { aplicarPrivacidade(data.pausa); return; }
             if (silencioso) {
                 if (text === _assinaturaDados) return;  // nada mudou: não redesenha a tela
                 if (usuarioOcupado()) return;           // o aluno começou a usar algo: atualiza na próxima
@@ -4266,6 +4402,7 @@ Gostaria que fizesse:
             loadCiclo(data.cicloNuvem);
             if (data.escudos) escudosGlobal = { compras: data.escudos.compras || [], usados: data.escudos.usados || [] };
             if (data.flashcards) aplicarResumoFlashcards(data.flashcards);
+            aplicarPrivacidade(data.privacidade);
             if (data.metas) mesclarMetas(data.metas.de, data.metas.ate, data.metas.metas || []);
             atualizarSinoPedidos(data.pedidosAdmin);
             processData(data.dados || []);
@@ -5079,6 +5216,242 @@ Gostaria que fizesse:
         renderAvatarInsideElement('profile-modal-avatar-preview', tempAvatarBase64, globalNickname);
         let pm = document.getElementById('profileModal'); 
         if (pm) pm.style.display = 'block'; 
+    }
+
+    // ===== PRIVACIDADE: aceite dos Termos, Ranking, baixar dados e excluir conta (v29-118) =====
+    let privacidadeGlobal = null;
+    function contaMenor() { return !!(privacidadeGlobal && privacidadeGlobal.menor); }
+    function contaEmPausa() { return !!privacidadeGlobal && ['menor_16', 'aguardando', 'pausada'].includes(privacidadeGlobal.situacao); }
+
+    // "2009-03-05" -> idade hoje; data impossível ou fora do intervalo -> null
+    function idadeEmAnos(iso) {
+        let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+        if (!m) return null;
+        let a = Number(m[1]), me = Number(m[2]), d = Number(m[3]), dt = new Date(a, me - 1, d), h = new Date();
+        if (a < 1920 || dt.getMonth() !== me - 1 || dt > h) return null;
+        let anos = h.getFullYear() - a;
+        return (h.getMonth() + 1 < me || (h.getMonth() + 1 === me && h.getDate() < d)) ? anos - 1 : anos;
+    }
+
+    function aplicarPrivacidade(p) {
+        let caixa = document.getElementById('priv-caixa'), m = document.getElementById('termosModal'), pausa = document.getElementById('pausaModal');
+        if (!p) return; // banco sem a fase 18: nada aparece
+        privacidadeGlobal = p;
+        document.body.classList.toggle('conta-menor', contaMenor());
+        if (contaEmPausa()) { m.style.display = 'none'; mostrarPausa(p); return; }
+        pausa.style.display = 'none';
+        caixa.style.display = 'block';
+        document.getElementById('priv-ranking').checked = !p.fora_ranking;
+        let menor = document.getElementById('priv-menor');
+        menor.style.display = contaMenor() ? 'block' : 'none';
+        menor.textContent = contaMenor() ? `Conta ligada ao responsável ${p.responsavel || ''}. Ele vê o seu tempo de estudo, as questões, os acertos e o último acesso, e pode pausar a conta. Até os 18 anos, você não aparece no Ranking nem participa do Mural.` : '';
+        document.getElementById('resp-novo').style.display = p.situacao === 'ok' ? '' : 'none';
+        listarAcompanhados(p.acompanhados || []);
+        if (p.termos_atual === TERMOS_VERSAO && p.situacao && (p.termos !== TERMOS_VERSAO || p.situacao === 'sem_data') && m.style.display !== 'block') {
+            document.getElementById('termos-nasc-caixa').style.display = p.situacao === 'sem_data' ? 'block' : 'none';
+            document.body.appendChild(m);
+            m.style.display = 'block';
+        }
+    }
+
+    // Conta em pausa por causa da idade: explica o motivo e o que fazer
+    function mostrarPausa(p) {
+        let textos = {
+            menor_16: ['A idade mínima é 16 anos', '<p>Pela data que você informou, você ainda não tem 16 anos, então a sua conta fica em pausa. Os seus dados continuam guardados e ela volta quando você fizer 16.</p><p>Se preferir, baixe os seus dados ou exclua a conta agora.</p>'],
+            aguardando: ['Falta o seu responsável', '<p>Quem tem 16 ou 17 anos usa a plataforma com a conta ligada à do pai, da mãe ou de outro responsável legal. É de graça:</p><ol><li>Gere o código aqui embaixo e mande para o seu responsável.</li><li>Ele cria a própria conta, com o e-mail dele.</li><li>Na conta dele, em <b>Ficha do Aluno → Privacidade e meus dados</b>, ele digita o código.</li></ol><p>O responsável vê o seu tempo de estudo, as questões, os acertos e o último acesso. Ele não vê a sua senha nem os seus flashcards.</p>'],
+            pausada: ['O seu responsável pausou a conta', '<p>Os seus dados continuam guardados. Converse com o seu responsável: ele pode liberar de novo na conta dele, em <b>Ficha do Aluno</b>.</p>']
+        }[p.situacao], m = document.getElementById('pausaModal');
+        document.getElementById('pausa-titulo').textContent = textos[0];
+        document.getElementById('pausa-texto').innerHTML = textos[1];
+        document.getElementById('pausa-codigo').style.display = p.situacao === 'aguardando' ? 'block' : 'none';
+        if (m.style.display !== 'block') { document.body.appendChild(m); m.style.display = 'block'; }
+    }
+
+    async function gerarCodigoResponsavel() {
+        let btn = document.getElementById('pausa-gerar'), aviso = document.getElementById('pausa-aviso'), cod = document.getElementById('pausa-cod');
+        btn.disabled = true; aviso.textContent = '';
+        try {
+            let r = await enviarAcao({ acao: 'codigo_responsavel' });
+            if (r.status !== 'sucesso') throw new Error(r.mensagem || 'erro no servidor.');
+            cod.textContent = r.codigo; cod.style.display = 'block';
+            document.getElementById('pausa-copiar').style.display = '';
+            btn.textContent = 'Gerar outro código';
+        } catch (err) { aviso.textContent = 'Não foi possível gerar o código: ' + (err.message || err); }
+        btn.disabled = false;
+    }
+
+    async function copiarRecadoResponsavel(btn) {
+        let texto = `Preciso que você libere a minha conta no Protocolo Controle, a plataforma que uso para estudar.\n\n1. Crie a sua conta (é grátis) em https://pqdteng.github.io/protocolocontrole/\n2. Entre e toque na sua foto para abrir a Ficha do Aluno.\n3. Em "Privacidade e meus dados", abra "Sou responsável por um aluno de 16 ou 17 anos".\n4. Digite este código: ${document.getElementById('pausa-cod').textContent}\n\nO código vale por 7 dias.`;
+        try { await navigator.clipboard.writeText(texto); mostrarToastTatico('Recado copiado. Cole na conversa com o seu responsável.', 'var(--accent-green)'); }
+        catch (e) { prompt('Copie o recado:', texto); }
+    }
+
+    function listarAcompanhados(lista) {
+        document.getElementById('resp-lista').innerHTML = lista.length ? '<h3 style="margin-top:18px;">Alunos que você acompanha</h3>' + lista.map((a, i) => `<div class="resp-item">
+            <b>${escapeHTML(a.apelido)}</b>${a.ativo ? '' : ' (conta em pausa)'}<br>
+            Últimos 7 dias: ${Number(a.dias)} dia(s) de estudo, ${Math.floor(Number(a.minutos) / 60)}h${String(Number(a.minutos) % 60).padStart(2, '0')}, ${Number(a.questoes)} questões e ${Number(a.acertos)} acertos.<br>
+            Último acesso: ${a.ultimo_acesso ? escapeHTML(String(a.ultimo_acesso).slice(0, 10).split('-').reverse().join('/')) : 'nenhum'}.
+            <button type="button" class="btn btn-contorno" style="margin:10px 0 0;" onclick="pausarMenor(${i}, this)">${a.ativo ? 'Pausar a conta' : 'Liberar a conta'}</button></div>`).join('') : '';
+    }
+
+    async function pausarMenor(i, btn) {
+        let a = ((privacidadeGlobal || {}).acompanhados || [])[i];
+        if (!a || (a.ativo && !confirm(`Pausar a conta de ${a.apelido}? O aluno não consegue usar a plataforma até você liberar. Nenhum dado é apagado.`))) return;
+        btn.disabled = true;
+        try {
+            let r = await enviarAcao({ acao: 'pausar_menor', menor: a.id, ativo: !a.ativo });
+            if (r.status !== 'sucesso') throw new Error(r.mensagem || 'erro no servidor.');
+            a.ativo = r.ativo;
+            listarAcompanhados(privacidadeGlobal.acompanhados);
+        } catch (err) { alert('Não foi possível mudar: ' + (err.message || err)); btn.disabled = false; }
+    }
+
+    async function vincularMenor() {
+        let btn = document.getElementById('resp-btn'), aviso = document.getElementById('resp-aviso'), cod = document.getElementById('resp-cod'), declaro = document.getElementById('resp-declaro');
+        aviso.textContent = '';
+        if (!cod.value.trim()) { aviso.textContent = 'Digite o código do aluno.'; return; }
+        if (!declaro.checked) { aviso.textContent = 'Marque a declaração para continuar.'; return; }
+        btn.disabled = true;
+        try {
+            let r = await enviarAcao({ acao: 'vincular_menor', codigo: cod.value, declaro: true });
+            if (r.status !== 'sucesso') throw new Error(r.mensagem || 'erro no servidor.');
+            cod.value = ''; declaro.checked = false;
+            alert(`Pronto: a conta de ${r.apelido} está liberada e ligada à sua.`);
+            await loadGoogleSheetsData();
+        } catch (err) { aviso.textContent = err.message || String(err); }
+        btn.disabled = false;
+    }
+
+    async function aceitarTermos() {
+        let btn = document.getElementById('termos-btn'), aviso = document.getElementById('termos-aviso'), nasc = null;
+        if (!document.getElementById('termos-aceite').checked) return;
+        aviso.textContent = '';
+        if (privacidadeGlobal && privacidadeGlobal.situacao === 'sem_data') {
+            nasc = document.getElementById('termos-nasc').value;
+            let idade = idadeEmAnos(nasc);
+            if (idade === null || idade < 1) { aviso.textContent = 'Confira a data de nascimento.'; return; }
+            if (!confirm(`Você nasceu em ${nasc.split('-').reverse().join('/')} e tem ${idade} anos. Está certo?\n\nDepois, só dá para corrigir por e-mail.`)) return;
+        }
+        btn.disabled = true;
+        try {
+            let r = await enviarAcao({ acao: 'aceitar_termos', versao: TERMOS_VERSAO, nascimento: nasc });
+            if (r.status !== 'sucesso') throw new Error(r.mensagem || 'erro no servidor.');
+            document.getElementById('termosModal').style.display = 'none';
+            if (r.situacao !== 'ok') { location.reload(); return; } // menor de idade: a tela muda
+            if (privacidadeGlobal) aplicarPrivacidade(Object.assign(privacidadeGlobal, { termos: TERMOS_VERSAO, situacao: r.situacao }));
+        } catch (err) { aviso.textContent = 'Não foi possível gravar: ' + (err.message || err) + ' Tente de novo.'; }
+        btn.disabled = false;
+    }
+
+    async function mudarRanking(caixa) {
+        let aparecer = caixa.checked;
+        caixa.disabled = true;
+        try {
+            let r = await enviarAcao({ acao: 'fora_ranking', fora: !aparecer });
+            if (r.status !== 'sucesso') throw new Error(r.mensagem || 'erro no servidor.');
+            if (privacidadeGlobal) privacidadeGlobal.fora_ranking = !aparecer;
+            mostrarToastTatico(aparecer ? 'Você voltou a aparecer no Ranking.' : 'Pronto: os outros alunos não veem mais você no Ranking.', 'var(--accent-green)');
+            loadGoogleSheetsData();
+        } catch (err) {
+            caixa.checked = !aparecer;
+            alert('Não foi possível mudar: ' + (err.message || err));
+        }
+        caixa.disabled = false;
+    }
+
+    // Monta um .zip simples (sem compressão) no próprio navegador. itens: [{ nome, dados: Uint8Array }]
+    function montarZip(itens) {
+        let tab = montarZip.tab || (montarZip.tab = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }));
+        let crc = d => { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = tab[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+        let agora = new Date(), hora = agora.getHours() << 11 | agora.getMinutes() << 5 | agora.getSeconds() >> 1, dia = agora.getFullYear() - 1980 << 9 | agora.getMonth() + 1 << 5 | agora.getDate();
+        let partes = [], indice = [], pos = 0;
+        let cab = (assinatura, campos) => { let v = new DataView(new ArrayBuffer(4 + campos.reduce((s, c) => s + c[1], 0))), p = 4; v.setUint32(0, assinatura, true);
+            campos.forEach(([n, t]) => { t === 4 ? v.setUint32(p, n, true) : v.setUint16(p, n, true); p += t; }); return new Uint8Array(v.buffer); };
+        itens.forEach(it => {
+            let nome = new TextEncoder().encode(it.nome), c = crc(it.dados), t = it.dados.length;
+            let comum = [[20, 2], [0x0800, 2], [0, 2], [hora, 2], [dia, 2], [c, 4], [t, 4], [t, 4], [nome.length, 2], [0, 2]];
+            let local = cab(0x04034B50, comum);
+            indice.push(cab(0x02014B50, [[20, 2]].concat(comum, [[0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]])), nome);
+            partes.push(local, nome, it.dados); pos += local.length + nome.length + t;
+        });
+        let tam = indice.reduce((s, x) => s + x.length, 0);
+        return new Blob(partes.concat(indice, [cab(0x06054B50, [[0, 2], [0, 2], [itens.length, 2], [itens.length, 2], [tam, 4], [pos, 4], [0, 2]])]), { type: 'application/zip' });
+    }
+
+    function csvDeDados(linhas, colunas) { // ponto e vírgula e BOM: abre certo no Excel em português
+        let cel = v => { let s = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+        return '\ufeff' + [colunas.map(c => cel(c[0]))].concat((linhas || []).map(l => colunas.map(c => cel(typeof c[1] === 'function' ? c[1](l) : l[c[1]])))).map(l => l.join(';')).join('\r\n');
+    }
+
+    let baixandoDados = false;
+    async function baixarMeusDados(btn) {
+        if (baixandoDados) return;
+        baixandoDados = true;
+        let antes = btn.innerHTML, falhas = 0;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparando...';
+        try {
+            let d = await enviarAcao({ acao: 'meus_dados' }, 60000);
+            if (d.status !== 'sucesso') throw new Error(d.mensagem || 'erro no servidor.');
+            delete d.status;
+            let txt = s => new TextEncoder().encode(s), brDia = v => v ? String(v).slice(0, 10).split('-').reverse().join('/') : '';
+            let arquivos = [
+                { nome: 'meus_dados.json', dados: txt(JSON.stringify(d, null, 2)) },
+                { nome: 'historico.csv', dados: txt(csvDeDados(d.historico, [['Data', l => brDia(l.data_estudo)], ['Matéria', 'materia'], ['Assunto', 'topico'], ['Método', l => l.metodologia], ['Fase', 'fase'], ['Questões', 'questoes'], ['Acertos', 'acertos'], ['Minutos', 'tempo_min'], ['Link', 'link']])) },
+                { nome: 'flashcards.csv', dados: txt(csvDeDados(d.flashcards, [['Matéria', 'materia'], ['Assunto', 'topico'], ['Frente', 'frente'], ['Gabarito', l => l.gabarito === null ? '' : l.gabarito ? 'Certo' : 'Errado'], ['Verso', 'verso'], ['Próxima revisão', l => brDia(l.proxima_revisao)], ['Revisões', 'revisoes'], ['Acertos', 'acertos']])) }
+            ];
+            let imagens = [];
+            (d.flashcards || []).forEach(c => { if (c.desenho) imagens.push([window.armazemDesenhos, c.desenho, 'desenhos']); (c.imagens || []).forEach(i => imagens.push([window.armazemImagens, i, 'imagens'])); });
+            for (let i = 0; i < imagens.length; i += 5) {
+                btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Imagens: ${i} de ${imagens.length}`;
+                await Promise.all(imagens.slice(i, i + 5).map(async ([armazem, caminho, pasta]) => {
+                    try { arquivos.push({ nome: pasta + '/' + caminho.split('/').pop(), dados: new Uint8Array(await (await armazem.baixar(caminho)).arrayBuffer()) }); } catch (e) { falhas++; }
+                }));
+            }
+            arquivos.push({ nome: 'LEIA-ME.txt', dados: txt('\ufeffSeus dados no Protocolo Controle\r\n\r\nhistorico.csv e flashcards.csv: abra no Excel ou no Google Planilhas.\r\nmeus_dados.json: tudo o que guardamos da sua conta (perfil, histórico, ciclo, edital, cronograma, flashcards, Mural e denúncias que você fez).\r\nimagens e desenhos: os arquivos dos seus flashcards.\r\n\r\nGuarde este arquivo em lugar seguro: ele tem os seus dados pessoais.\r\n' + (falhas ? '\r\nAtenção: ' + falhas + ' imagem(ns) não puderam ser baixadas.\r\n' : '')) });
+            let a = document.createElement('a'), url = URL.createObjectURL(montarZip(arquivos));
+            a.href = url; a.download = 'meus_dados_protocolo_controle.zip';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+            if (falhas) alert(falhas + ' imagem(ns) não puderam ser baixadas. O resto está no arquivo. Tente de novo mais tarde para trazer todas.');
+        } catch (err) { alert('Não foi possível baixar os seus dados: ' + (err.message || err)); }
+        btn.innerHTML = antes;
+        baixandoDados = false;
+    }
+
+    let excluindoConta = false;
+    function abrirExcluirConta() {
+        let m = document.getElementById('excluirContaModal');
+        document.getElementById('excluir-senha').value = '';
+        document.getElementById('excluir-aviso').textContent = '';
+        document.body.appendChild(m); // por cima da janela que estiver aberta
+        m.style.display = 'block';
+    }
+    function fecharExcluirConta() { if (!excluindoConta) document.getElementById('excluirContaModal').style.display = 'none'; }
+    async function excluirConta() {
+        if (excluindoConta) return;
+        let senha = document.getElementById('excluir-senha').value.trim(), aviso = document.getElementById('excluir-aviso'), btn = document.getElementById('excluir-btn');
+        if (!senha) { aviso.textContent = 'Digite a sua senha.'; return; }
+        excluindoConta = true; btn.disabled = true; aviso.textContent = '';
+        let antes = btn.innerHTML, passo = t => { btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + t; }, apagouImagens = false;
+        let pedir = async conferir => { let r = await enviarAcao({ acao: 'excluir_conta', conferir: conferir }, 60000); if (r.status !== 'sucesso' || (!conferir && !r.excluida)) throw new Error(r.mensagem || 'erro no servidor.'); };
+        try {
+            passo('Conferindo a senha...');
+            await window.conferirSenhaDaConta(senha);
+            await pedir(true); // confere antes de apagar qualquer coisa
+            if (!confirm('Última confirmação: excluir a sua conta e todos os seus dados? Não dá para desfazer.')) throw null;
+            passo('Apagando as imagens...');
+            apagouImagens = true;
+            await window.esvaziarPastasDaConta();
+            passo('Excluindo a conta...');
+            await pedir(false);
+            localStorage.clear(); sessionStorage.clear();
+            alert('A sua conta foi excluída. Obrigado por ter estudado com a gente.');
+            location.reload();
+            return;
+        } catch (err) {
+            if (err) aviso.textContent = 'A conta não foi excluída: ' + (err.message || err) + (apagouImagens ? ' As imagens dos seus cards podem já ter sido apagadas. Tente de novo para terminar.' : '');
+        }
+        btn.innerHTML = antes; btn.disabled = false; excluindoConta = false;
     }
 
     function saveNickname() {
@@ -10869,6 +11242,7 @@ Gostaria que fizesse:
     }
     async function carregarNovidadesMural() {
         muralConferidoEm = Date.now();
+        if (contaMenor() || contaEmPausa()) return;
         let r = await pedirMural('mural_novidades', { p_desde: Number(localStorage.getItem('pqdtMuralVisto')) || 0 });
         if (!r || r.status !== 'sucesso') return;
         atualizarBadgeMural(r.novas, r.denuncias, r.respostas);
