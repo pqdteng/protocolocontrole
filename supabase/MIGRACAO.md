@@ -263,3 +263,11 @@ Se a fase 12 ou a 13 for rodada de novo, rodar a 14 em seguida.
 3. Só depois publicar o `index.html` da v29-115 **junto com o `anki-leitor.js`** (é ele que lê o arquivo no navegador).
 
 Se a fase 3 for rodada de novo, rodar a 15 em seguida (ela corrige o "Fácil" para não encurtar intervalos acima de 120 dias).
+
+## Fase 16: Certo/Errado na importação do Anki (v29-116)
+
+1. Rodar `teste_anki_certo_errado.sql` (ensaio, desfaz tudo). Esperado: `CERTO E ERRADO DO ANKI TESTES OK`.
+2. Rodar `fase16_anki_certo_errado.sql`. Esperado: `CERTO E ERRADO DO ANKI OK`, com os cards existentes intactos.
+3. Só depois publicar o `index.html` da v29-116. O `anki-leitor.js` não mudou.
+
+Se a fase 15 for rodada de novo, rodar a 16 em seguida (a 15 volta a gravar tudo como pergunta e resposta).

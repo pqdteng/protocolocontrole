@@ -2808,7 +2808,7 @@
                     <li>Aqui, na aba <b>Flashcards</b>, clique em <b>Importar do Anki</b> e escolha o arquivo.</li>
                     <li>Na prévia, escolha os baralhos, confira a matéria de cada um e confirme. Os sub-baralhos viram os assuntos.</li>
                   </ol>
-                  <p>O que você já revisou continua de onde parou: um card marcado para daqui a 45 dias continua para daqui a 45 dias. Os atrasados entram para hoje, e os que você nunca estudou são distribuídos em <b>20 por dia</b> (você pode mudar). Depois disso, vale a agenda da plataforma. Por enquanto entra só o texto, sem imagem nem áudio. As revisões feitas no Anki <b>não contam</b> para a sequência, o ranking nem as horas. Importar o mesmo arquivo de novo não duplica nada, e dá para <b>desfazer</b> a última importação.</p>
+                  <p>O que você já revisou continua de onde parou: um card marcado para daqui a 45 dias continua para daqui a 45 dias. Os atrasados entram para hoje, e os que você nunca estudou são distribuídos em <b>20 por dia</b> (você pode mudar). Depois disso, vale a agenda da plataforma. Cards em que a resposta começa com o gabarito (como "C, ..." ou "Errado. ...") entram com os botões <b>Certo</b> e <b>Errado</b>; dá para conferir e desligar isso na prévia. Por enquanto entra só o texto, sem imagem nem áudio. As revisões feitas no Anki <b>não contam</b> para a sequência, o ranking nem as horas. Importar o mesmo arquivo de novo não duplica nada, e dá para <b>desfazer</b> a última importação.</p>
                   <p><b>⏱️ Tempo da revisão no seu estudo</b></p>
                   <ol>
                     <li>A plataforma mede o tempo da revisão sozinha, do primeiro ao último card. Ficou <b>mais de 2 minutos parado</b>, sem mexer o mouse, a caneta ou o teclado? Aquele trecho não conta.</li>
@@ -9272,7 +9272,7 @@ Gostaria que fizesse:
         }
     }
 
-    // ===== IMPORTAR DO ANKI (v29-115) =====
+    // ===== IMPORTAR DO ANKI (v29-115; Certo/Errado na v29-116) =====
     // O arquivo é lido no navegador por anki-leitor.js (Web Worker, sem acesso à página nem à sessão).
     // Nada é gravado antes da confirmação. A gravação vai em lotes; repetir um lote não duplica cards.
     let ankiImp = null, ankiLeitor = null;
@@ -9366,17 +9366,45 @@ Gostaria que fizesse:
         return bate.find(m => palavras(m).length === pa.length) || '';
     }
 
+    // Card de Certo/Errado: a resposta começa com o gabarito ("C, ...", "Errado. ...", "Gabarito: Certo").
+    // Devolve { g: true = CERTO, v: explicação sem o gabarito, letra: só "C" ou "E" } ou null. Na dúvida, fica pergunta e resposta.
+    function gabaritoAnki(frente, verso) {
+        let m = /^[\s*_"'“”]*((?:gabarito|gab|resposta|resp)\.?[\s*_]*[:–-][\s*_"'“”]*)?(certo|certa|correto|correta|errado|errada|incorreto|incorreta|verdadeiro|verdadeira|falso|falsa|[CE])(?=["'”*_)\]]*(?:$|\s*\n|\s*[,.;:!–—-]))/i.exec(verso);
+        if (!m) return null;
+        let p = m[2], letra = p.length === 1;
+        let v = verso.slice(m[0].length).replace(/^["'”*_)\]]*\s*[,.;:!–—-]*[*_]*\s*/, '').trim();
+        if (/^(?:[ao] |é )*(?:letra|alternativa|op[cç][aã]o)(?![a-zà-ú])/i.test(v) || /^[A-E][).]?\s*(?:$|\n)/.test(v)) return null;   // "Correta: letra B"
+        if (/(?:^|\n)\s*\(?a\s*[).–-][\s\S]*\n\s*\(?b\s*[).–-]/i.test(frente)) return null;                                          // múltipla escolha
+        if (letra) {
+            if (p !== p.toUpperCase() || /^\s*\)/.test(verso.slice(m[0].length))) return null;
+            if (!m[1] && /\?\s*$/.test(frente)) return null;
+            if (!m[1] && /^[a-zà-ú]/.test(v) && !/^(?:pois|porque|porquanto|conforme|segundo|já|art|de acordo|nos termos|os?|as?|é|não|são|trata)(?![a-zà-ú])/.test(v)) return null;   // "E, assim, ...", "E. coli"
+        }
+        if (/^["“][\s\S]*["”]$/.test(v) && !/["“”]/.test(v.slice(1, -1))) v = v.slice(1, -1).trim();   // aspas em volta da explicação inteira
+        else if ((v.match(/"/g) || []).length === 1) v = v.replace(/^"|"$/, '').trim();                   // aspa solta no começo ou no fim
+        return { g: /^(?:c|v)/i.test(p), v: v, letra: letra && !m[1] };
+    }
+    function marcarCertoErradoAnki(cards) {
+        cards.forEach(c => { c.ce = gabaritoAnki(c.f, c.v); });
+        // Só a letra é pista fraca: vale quando o arquivo tem as duas, "C" e "E"
+        let soLetra = cards.filter(c => c.ce && c.ce.letra);
+        if (!(soLetra.some(c => c.ce.g) && soLetra.some(c => !c.ce.g))) soLetra.forEach(c => { c.ce = null; });
+    }
+    function chaveTextoAnki(frente, verso, gabarito) { return frente + '\u0000' + verso + '\u0000' + (gabarito === true ? 'C' : gabarito === false ? 'E' : ''); }
+
     function prepararPreviaAnki(res) {
+        marcarCertoErradoAnki(res.cards);
         preencherListaMateriasFlashcard();
         let materias = Array.from(document.getElementById('fc-lista-materias').options).map(o => o.value);
         TODAS_MATERIAS.forEach(m => { if (materias.indexOf(m.nome) === -1) materias.push(m.nome); });
         let chaves = new Set(ankiImp.situacao.chaves || []);
-        let textos = new Set((flashcardsGlobal || []).map(c => c.frente + '\u0000' + c.verso));
+        let textos = new Set((flashcardsGlobal || []).map(c => chaveTextoAnki(c.frente, c.verso, c.gabarito)));
         let grupos = new Map(), sugestoes = new Map();
         let sugerir = n => { if (!sugestoes.has(n)) sugestoes.set(n, sugerirMateriaAnki(n, materias)); return sugestoes.get(n); };
         res.cards.forEach(c => {
-            let texto = c.f + '\u0000' + c.v;
-            c.repetido = chaves.has(c.k) || textos.has(texto);
+            // compara nas duas formas: o card pode ter entrado antes como pergunta e resposta ou como Certo/Errado
+            let texto = chaveTextoAnki(c.f, c.v);
+            c.repetido = chaves.has(c.k) || textos.has(texto) || (!!c.ce && textos.has(chaveTextoAnki(c.f, c.ce.v, c.ce.g)));
             chaves.add(c.k); textos.add(texto);
             let i = c.b.findIndex(n => sugerir(n)), corte = i === -1 ? 0 : i;
             let id = c.b.slice(0, corte + 1).join('::'), g = grupos.get(id);
@@ -9396,6 +9424,7 @@ Gostaria que fizesse:
         ankiImp.id = uuidAnki();
         ankiImp.porDia = 20;
         ankiImp.suspensos = false;
+        ankiImp.certoErrado = true;
         ankiImp.grupos = [...grupos.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
         ankiImp.grupos.forEach(g => { g.subs = [...g.subs.values()].sort((a, b) => a.assunto.localeCompare(b.assunto, 'pt-BR')); });
         telaPreviaAnki();
@@ -9410,7 +9439,7 @@ Gostaria que fizesse:
         let r = ankiImp.res, comMidia = r.cards.filter(c => c.img || c.som).length, susp = r.cards.filter(c => c.s).length;
         let porMotivo = {};
         r.recusados.forEach(x => { (porMotivo[x.motivo] = porMotivo[x.motivo] || []).push(x); });
-        let exemplos = r.cards.filter(c => !c.novo).slice(0, 2).concat(r.cards.filter(c => c.novo)).slice(0, 3);
+        let ce = r.cards.filter(c => c.ce);
         document.getElementById('ak-corpo').innerHTML = `
             ${r.tipo === 'txt' ? '<div class="ak-caixa ak-aviso">O arquivo de texto não guarda o andamento: todos os cards entram como novos. Para não perder as suas revisões, exporte em <b>.apkg</b> com o agendamento.</div>'
               : !r.comAndamento ? '<div class="ak-caixa ak-aviso">Nenhum card deste arquivo tem revisões. Se você já estudava por ele, exporte de novo e <b>marque a opção de incluir o agendamento</b>.</div>' : ''}
@@ -9432,7 +9461,11 @@ Gostaria que fizesse:
                 <div class="ak-qtd" id="ak-novos-info" style="margin-top:6px;"></div>
                 ${susp ? `<label class="ak-sub" style="margin-left:0;"><input type="checkbox" onchange="ankiImp.suspensos = this.checked; atualizarPreviaAnki()"> <span>Trazer também ${susp === 1 ? '1 card suspenso' : numeroBR(susp) + ' cards suspensos'} no Anki</span></label>` : ''}
             </div>
-            ${exemplos.length ? `<div class="ak-caixa"><h4>Exemplos de como vão ficar</h4>${exemplos.map(c => `<div class="ak-exemplo"><b>${textoCard(c.f)}</b><br>${textoCard(c.v)}</div>`).join('')}</div>` : ''}
+            ${ce.length ? `<div class="ak-caixa"><h4>Cards de Certo ou Errado</h4>
+                <label class="ak-sub" style="margin-left:0;"><input type="checkbox" id="ak-ce" checked onchange="ankiImp.certoErrado = this.checked; mostrarExemplosAnki()"> <span>Trazer ${ce.length === 1 ? '1 card' : numeroBR(ce.length) + ' cards'} com os botões <b>Certo</b> e <b>Errado</b></span></label>
+                <div class="ak-qtd" style="margin-top:6px;">Reconhecemos pelo começo da resposta, como "C, ..." ou "Errado. ...". Se você desmarcar, eles entram como pergunta e resposta.</div>
+                <details><summary>Conferir os gabaritos</summary><ul class="ak-lista">${ce.slice(0, 300).map(c => `<li>${seloGabaritoAnki(c)} ${escapeHTML(c.f.slice(0, 160))}${c.f.length > 160 ? '...' : ''}</li>`).join('')}</ul>${ce.length > 300 ? `<p class="ak-qtd">e mais ${numeroBR(ce.length - 300)}.</p>` : ''}</details></div>` : ''}
+            ${r.cards.length ? '<div class="ak-caixa"><h4>Exemplos de como vão ficar</h4><div id="ak-exemplos"></div></div>' : ''}
             ${comMidia ? `<div class="ak-caixa ak-aviso">${qtdCards(comMidia)} ${comMidia === 1 ? 'tem' : 'têm'} imagem ou áudio e ${comMidia === 1 ? 'entra' : 'entram'} só com o texto. Você pode colar a imagem depois, editando o card.
                 <details><summary>Ver quais são</summary>${listaCardsAnki(r.cards.filter(c => c.img || c.som))}</details></div>` : ''}
             ${r.recusados.length ? `<div class="ak-caixa ak-aviso"><h4>Não vão entrar: ${qtdCards(r.recusados.length)}</h4>${Object.keys(porMotivo).map(m =>
@@ -9443,7 +9476,18 @@ Gostaria que fizesse:
                 <button type="button" class="btn" style="background: var(--hover-bg); color: var(--text-color); border: 1px solid var(--border-color);" onclick="telaEscolherAnki()">Escolher outro arquivo</button>
                 <button type="button" class="btn" id="ak-btn-importar" style="background: var(--accent-purple);" onclick="gravarImportacaoAnki()"></button>
             </div>`;
+        mostrarExemplosAnki();
         atualizarPreviaAnki();
+    }
+    function seloGabaritoAnki(c) { return `<span class="fc-gabarito ${c.ce.g ? 'certo' : 'errado'}">${c.ce.g ? 'CERTO' : 'ERRADO'}</span>`; }
+    function mostrarExemplosAnki() {
+        let el = document.getElementById('ak-exemplos'), r = ankiImp.res;
+        if (!el) return;
+        let lista = r.cards.filter(c => !c.novo).slice(0, 2).concat(r.cards.filter(c => c.novo)).slice(0, 3);
+        el.innerHTML = lista.map(c => {
+            let ce = ankiImp.certoErrado && c.ce;
+            return `<div class="ak-exemplo"><b>${textoCard(c.f)}</b><br>${ce ? seloGabaritoAnki(c) + '<br>' + textoCard(c.ce.v) : textoCard(c.v)}</div>`;
+        }).join('');
     }
     function listaCardsAnki(lista) {
         return `<ul class="ak-lista">${lista.slice(0, 100).map(c => `<li>${escapeHTML((c.f || '(sem texto)').slice(0, 160))} <span class="ak-qtd">· ${escapeHTML(c.b.join(' › '))}</span></li>`).join('')}</ul>` +
@@ -9511,6 +9555,7 @@ Gostaria que fizesse:
             ankiImp.totalAntes = ankiImp.totalAgora = ankiImp.situacao.total; ankiImp.qtd = s.itens.length; ankiImp.repetidosPrevia = s.repetidos; ankiImp.suspensosFora = s.suspensos;
             s.itens.forEach(i => {
                 let c = i.c, item = { k: c.k, f: c.f, v: c.v, m: i.m, t: i.t, p: c.novo ? i.p : c.p };
+                if (ankiImp.certoErrado && c.ce) { item.v = c.ce.v; item.g = c.ce.g; }
                 if (!c.novo) { item.i = c.i; item.r = c.r; item.a = c.a; }
                 let t = c.f.length + c.v.length + 200;
                 if (lote.length >= 200 || tam + t > 250000) { ankiImp.lotes.push(lote); lote = []; tam = 0; }
