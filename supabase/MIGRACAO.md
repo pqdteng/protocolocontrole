@@ -301,3 +301,22 @@ Se a fase 15 for rodada de novo, rodar a 16 em seguida (a 15 volta a gravar tudo
 - A pausa é feita em `exigir_acesso()`. Baixar os dados e excluir a conta continuam funcionando.
 - O aluno informa a data uma vez. Para corrigir, a pedido por e-mail: `update public.perfis set nascimento = 'AAAA-MM-DD' where email = '...';`
 - Menor fica fora do Ranking e não publica, comenta, apoia nem compartilha edital (barrado no banco). Ao fazer 18, a conta vira comum sozinha.
+
+## Fase 20: apagar as senhas antigas da planilha (a partir de 31/01/2027)
+
+1. Rodar `teste_apagar_senhas_antigas.sql` (não apaga nada). Esperado: `SENHAS ANTIGAS TESTE OK`.
+2. Rodar `fase20_apagar_senhas_antigas.sql`. Esperado: `SENHAS ANTIGAS APAGADAS OK`. Antes da data, ele se recusa a rodar.
+
+- Não tem volta. As contas e os dados continuam: quem ainda não entrou desde a mudança usa "Esqueci a senha".
+- Depois disso, a função `login-legado` pode ser desligada no Supabase, junto com a chamada dela em `index.html`.
+
+## Fase 21: aviso de edital novo (v29-119)
+
+1. Rodar `teste_avisos_edital.sql` (ensaio, desfaz tudo). Esperado: `AVISOS DE EDITAL TESTES OK`.
+2. Rodar `fase21_avisos_edital.sql`. Esperado: `AVISOS DE EDITAL OK`. O site no ar continua funcionando.
+3. Só depois publicar a v29-119 (`index.html` e `privacidade.html`).
+
+- Mapeado no sininho: escolhe o edital, avisa quem pediu e, se quiser, publica no Mural. O mesmo edital não é publicado duas vezes em 30 dias.
+- O apelido só aparece no Mural se o aluno permitiu no pedido, é maior de 18 anos e não está bloqueado.
+- Os próximos SQL de edital NÃO devem marcar o pedido como "Mapeado": quem faz isso é o botão.
+- Se a fase 13 ou a 14 for rodada de novo, rodar a 21 em seguida.

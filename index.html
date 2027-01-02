@@ -139,6 +139,18 @@
         .pedido-item .pedido-info b { display: block; color: var(--text-color); font-size: 14px; margin-bottom: 2px; word-break: break-word; }
         .pedido-acoes { display: flex; gap: 6px; }
         .pedido-acoes button { padding: 6px 10px; font-size: 12px; }
+        .pedido-form { flex-basis: 100%; display: grid; gap: 8px; margin-top: 4px; }
+        .pedido-form label { font-size: 13px; font-weight: 600; color: var(--text-color); }
+        .pedido-form select, .pedido-form textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; font-size: 14px; background: var(--input-bg); color: var(--text-color); border: 1px solid var(--input-border); border-radius: 6px; }
+        .pedido-form .aceite { margin: 0; font-weight: 400; }
+        .pedido-form small { font-size: 12.5px; line-height: 1.5; color: var(--text-color); opacity: 0.8; }
+        .pedido-form .pedido-acoes button { padding: 10px 14px; font-size: 13px; }
+        .pedido-titulo { font-size: 14px; font-weight: 700; color: var(--text-color); margin: 18px 0 8px; }
+        .aviso-pedido { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; padding: 14px 16px; background: var(--card-bg); border: 1px solid var(--accent-green); border-radius: 10px; color: var(--text-color); font-size: 14.5px; line-height: 1.5; }
+        .aviso-pedido.recusado { border-color: var(--accent-orange); }
+        .aviso-pedido > div { flex: 1; min-width: 200px; overflow-wrap: anywhere; }
+        .aviso-pedido .btn { padding: 10px 14px; font-size: 13.5px; }
+        .mu-pedido { margin: 0 0 12px; font-size: 14px; overflow-wrap: anywhere; }
         .pedido-status { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
         .pedido-status.Pendente { background: rgba(240, 136, 62, 0.15); color: var(--accent-orange); }
         .pedido-status.Mapeado { background: rgba(35, 134, 54, 0.15); color: #3fb950; }
@@ -1746,6 +1758,7 @@
 </div>
             </div>
             
+            <div id="avisos-pedidos" aria-live="polite"></div>
             <div id="view-painel" class="app-view active-view">
                 
                 <div id="countdown-banner" style="display:none; background: linear-gradient(to right, rgba(218, 54, 51, 0.1), rgba(0,0,0,0)); border: 1px solid var(--accent-red); border-left: 4px solid var(--accent-red); border-radius: 8px; padding: 15px 25px; margin-bottom: 30px; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; animation: pulse-red 3s infinite;">
@@ -2456,6 +2469,7 @@
             <h2 style="margin-top:0; color:var(--text-color);"><i class="fas fa-envelope"></i> Solicitar Edital</h2>
             <p style="color:#888; font-size:13px; margin-bottom:20px;">Seu concurso ainda não está na nossa base? Informe a nossa equipe para realizarmos a verticalização e inserirmos na plataforma.</p>
             <input type="text" id="input-solicitar-edital" class="login-input" placeholder="Ex: TCE-MS - Engenharia Civil" maxlength="200">
+            <label class="aceite so-maior"><input type="checkbox" id="solicitar-marcar"><span>Podem mostrar o meu apelido no Mural quando o edital entrar. A turma vai ver que fui eu que pedi. Sem marcar, só você recebe o aviso.</span></label>
             <button class="btn" style="background:var(--accent-orange); color:black; width:100%;" onclick="enviarSolicitacaoEdital()">ENVIAR SOLICITAÇÃO</button>
             <div id="meus-pedidos-lista" style="margin-top:18px;"></div>
         </div>
@@ -2479,7 +2493,7 @@
         <div class="modal-content" style="max-width: 560px; border-top: 4px solid var(--accent-orange);">
             <span class="close-btn" onclick="document.getElementById('pedidosAdminModal').style.display='none'">&times;</span>
             <h2 style="margin-top:0; color:var(--text-color);"><i class="fas fa-bell" style="color:var(--accent-orange)"></i> Pedidos de Edital</h2>
-            <p style="color:#888; font-size:13px; margin:0 0 14px;">Marque cada pedido depois de cadastrar o edital na aba <b>Base_Editais</b> (ou recuse). O aluno vê a resposta na tela de solicitação.</p>
+            <p style="color:#888; font-size:13px; margin:0 0 14px;">Depois de cadastrar o edital, toque em <b>Mapeado</b>. O aluno recebe um aviso na plataforma, e você escolhe se publica no Mural.</p>
             <div id="pedidos-admin-lista"></div>
         </div>
     </div>
@@ -2802,7 +2816,7 @@
                     <li>Cole o link do caderno de cada assunto; ele é usado pelo GPS e pelo leitor.</li>
                     <li>No topo de cada matéria fica a faixa <b>Banco da matéria</b>: o link do banco, os assuntos que já estão nele, o aviso de <b>junte ao banco</b> e o acerto da última manutenção.</li>
                     <li>Informe a <b>data da prova</b> para acompanhar a contagem.</li>
-                    <li><b>Solicitar Edital</b>: peça o concurso que ainda não está na lista e acompanhe o status (Pendente, Mapeado ou Recusado) na mesma janela.</li>
+                    <li><b>Solicitar Edital</b>: peça o concurso que ainda não está na lista e acompanhe o status (Pendente, Mapeado ou Recusado) na mesma janela. Quando o pedido for respondido, aparece um aviso no topo da plataforma, só para você. Se você permitir, o seu apelido aparece no Mural como quem pediu.</li>
                   </ul>
                   <p>Seu concurso não está na lista? Monte o seu: veja o passo a passo em <b>🔨 Montar meu edital</b>, logo abaixo.</p>
                 </div>
@@ -3583,7 +3597,10 @@ Gostaria que fizesse:
                 case 'excluir_conta': return rpc('excluir_minha_conta', { p_conferir: p.conferir !== false });
                 case 'comprar_escudo': return rpc('comprar_escudo');
                 case 'usar_escudos': return rpc('usar_escudos', { p_datas: p.datas || [] });
-                case 'solicitar_edital': return rpc('solicitar_edital', { p_concurso: p.concursoStr });
+                case 'solicitar_edital': return rpc('solicitar_edital', { p_concurso: p.concursoStr, p_marcar: !!p.marcar });
+                case 'atender_pedido': return rpc('atender_pedido', { p_id: p.id ? Number(p.id) : null, p_edital: p.edital, p_publicar: !!p.publicar, p_texto: p.texto || '' });
+                case 'avisos_pedidos': return rpc('avisos_de_pedidos');
+                case 'avisos_pedidos_vistos': return rpc('avisos_de_pedidos_vistos', { p_ids: (p.ids || []).map(Number) });
                 case 'atualizar_pedido': return rpc('atualizar_pedido', { p_id: Number(p.id), p_status: p.status });
                 case 'biblioteca_painel': return rpc('biblioteca_painel', { p_busca: p.busca || '', p_filtro: p.filtro || 'sem_link', p_pagina: Number(p.pagina) || 1 });
                 case 'biblioteca_salvar_link': return rpc('biblioteca_salvar_link', { p_assunto_id: Number(p.id), p_banca: p.banca || '', p_link: p.link || '' });
@@ -6901,12 +6918,13 @@ Gostaria que fizesse:
         let oldHtml = btn.innerHTML;
         btn.innerHTML = "ENVIANDO..."; btn.disabled = true;
 
-        enviarAcao({acao: "solicitar_edital", email: loggedUserEmail, concursoStr: val})
+        let marcar = document.getElementById('solicitar-marcar');
+        enviarAcao({acao: "solicitar_edital", email: loggedUserEmail, concursoStr: val, marcar: marcar.checked && !contaMenor()})
         .then(data => {
             btn.innerHTML = oldHtml; btn.disabled = false;
             if (data.status !== 'sucesso') return alert("A solicitação NÃO foi enviada: " + (data.mensagem || "erro no servidor."));
-            input.value = "";
-            mostrarToastTatico("Solicitação enviada! Acompanhe a resposta aqui mesmo, em \"Seus pedidos\".", "var(--accent-orange)");
+            input.value = ""; marcar.checked = false;
+            mostrarToastTatico("Solicitação enviada! Você recebe um aviso na plataforma quando ela for respondida.", "var(--accent-orange)");
             if (Array.isArray(data.pedidos)) renderMeusPedidos(data.pedidos);
             else carregarMeusPedidos();
         }).catch(err => { alert("Erro ao enviar. " + mensagemFalhaRede(err)); btn.innerHTML = oldHtml; btn.disabled = false; });
@@ -6963,19 +6981,116 @@ Gostaria que fizesse:
         document.getElementById('pedidosAdminModal').style.display = 'block';
     }
 
+    function linhaPedidoAdmin(p) {
+        let pendente = p.status === 'Pendente';
+        return `<div class="pedido-item"><div class="pedido-info"><b>${escapeHTML(p.concurso)}</b>${p.apelido ? escapeHTML(p.apelido) + ' · ' : ''}${escapeHTML(p.email)} · ${escapeHTML(p.data)}</div>`
+            + `<div class="pedido-acoes" data-id="${escapeHTML(p.id)}" data-email="${escapeHTML(p.email)}">`
+            + `<button type="button" class="btn" style="background:var(--accent-green);" onclick="abrirAtenderPedido(this, ${Number(p.id)})"><i class="fas fa-${pendente ? 'check' : 'bullhorn'}"></i> ${pendente ? 'Mapeado' : 'Avisar e publicar'}</button>`
+            + (pendente ? `<button type="button" class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--text-color);" onclick="marcarPedido(this, 'Recusado')">Recusar</button>` : '')
+            + `</div></div>`;
+    }
     function renderPedidosAdmin() {
         let el = document.getElementById('pedidos-admin-lista');
         if (!el) return;
-        let lista = (pedidosAdminGlobal && pedidosAdminGlobal.lista) || [];
-        if (!lista.length) { el.innerHTML = '<p style="text-align:center; color:#888; padding:20px 0;"><i class="fas fa-check-circle" style="color:var(--accent-green)"></i> Nenhum pedido pendente.</p>'; return; }
-        let total = pedidosAdminGlobal.pendentes || lista.length;
+        let lista = (pedidosAdminGlobal && pedidosAdminGlobal.lista) || [], feitos = (pedidosAdminGlobal && pedidosAdminGlobal.mapeados) || [];
+        let total = (pedidosAdminGlobal && pedidosAdminGlobal.pendentes) || lista.length;
         el.innerHTML = (total > lista.length ? `<p style="font-size:12px; color:#888;">Mostrando os ${lista.length} mais recentes de ${total}.</p>` : '')
-            + lista.map(p => `<div class="pedido-item"><div class="pedido-info"><b>${escapeHTML(p.concurso)}</b>${escapeHTML(p.email)} · ${escapeHTML(p.data)}</div>`
-                + `<div class="pedido-acoes" data-id="${escapeHTML(p.id)}" data-email="${escapeHTML(p.email)}">`
-                + `<button type="button" class="btn" style="background:var(--accent-green);" onclick="marcarPedido(this, 'Mapeado')"><i class="fas fa-check"></i> Mapeado</button>`
-                + `<button type="button" class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--text-color);" onclick="marcarPedido(this, 'Recusado')">Recusar</button>`
-                + `</div></div>`).join('');
+            + (lista.length ? lista.map(linhaPedidoAdmin).join('') : '<p style="text-align:center; color:#888; padding:20px 0;"><i class="fas fa-check-circle" style="color:var(--accent-green)"></i> Nenhum pedido pendente.</p>')
+            + (feitos.length ? `<p class="pedido-titulo">Mapeados que ainda não saíram no Mural</p>` + feitos.map(linhaPedidoAdmin).join('') : '')
+            + `<p class="pedido-titulo">Edital novo sem pedido</p><div class="pedido-item"><div class="pedido-info">Conte para a turma que um edital entrou na plataforma.</div><div class="pedido-acoes"><button type="button" class="btn" style="background:var(--accent-blue);" onclick="abrirAtenderPedido(this, 0)"><i class="fas fa-bullhorn"></i> Anunciar edital</button></div></div>`;
     }
+
+    // ----- Mapeado: escolhe o edital, avisa o aluno e publica no Mural (v29-119, fase21_avisos_edital.sql) -----
+    function textoEditalNovo(nome) { return nome ? `Edital novo na plataforma: ${nome}.\n\nPara começar, abra Edital Verticalizado, escolha o concurso e monte o seu ciclo.` : ''; }
+    // Sugere o edital que tem mais palavras em comum com o pedido; sem nenhuma, deixa para escolher
+    function sugerirEditalDoPedido(pedido, nomes) {
+        let palavras = t => normalizarBuscaCatalogo(t).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !['de', 'da', 'do', 'das', 'dos', 'para', 'area', 'cargo', 'concurso', 'edital'].includes(w));
+        let alvo = new Set(palavras(pedido)), melhor = '', nota = 0;
+        nomes.forEach(n => {
+            let w = [...new Set(palavras(n))], iguais = w.filter(x => alvo.has(x) && !/^\d+$/.test(x)).length, v = iguais ? iguais + iguais / w.length : 0;
+            if (v > nota) { nota = v; melhor = n; }
+        });
+        return melhor;
+    }
+    function abrirAtenderPedido(botao, id) {
+        let item = botao.closest('.pedido-item'), aberto = document.querySelector('#pedidos-admin-lista .pedido-form');
+        if (aberto) { let mesmo = aberto.parentElement === item; aberto.remove(); if (mesmo) return; }
+        let p = id ? (pedidosAdminGlobal.lista || []).concat(pedidosAdminGlobal.mapeados || []).find(x => Number(x.id) === id) : null;
+        if (id && !p) return;
+        let nomes = Object.keys(baseEditaisGlobal).filter(n => !chavesEditaisAlunos.has(n)).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        let escolhido = p ? (nomes.includes(p.edital) ? p.edital : sugerirEditalDoPedido(p.concurso, nomes)) : '';
+        let form = document.createElement('div');
+        form.className = 'pedido-form';
+        form.dataset.id = id;
+        form.innerHTML = `<label for="ped-edital">${p ? 'Qual edital atende este pedido?' : 'Qual edital entrou?'}</label>
+            <select id="ped-edital" onchange="trocarEditalDoPedido()"><option value="">Escolha o edital</option>${nomes.map(n => `<option value="${escapeHTML(n)}"${n === escolhido ? ' selected' : ''}>${escapeHTML(n)}</option>`).join('')}</select>
+            <small>Acabou de cadastrar e ele não aparece? Recarregue a página.</small>
+            ${p ? `<label class="aceite"><input type="checkbox" id="ped-publicar" checked onchange="trocarEditalDoPedido()"><span>Publicar também no Mural</span></label>` : ''}
+            <div id="ped-mural"><label for="ped-texto">Texto do Mural</label><textarea id="ped-texto" rows="5" maxlength="1000" oninput="this.dataset.mexeu = '1'"></textarea></div>
+            <small>${!p ? 'Se este edital já saiu no Mural nos últimos 30 dias, nada é repetido.' : p.marcar ? `O apelido <b>${escapeHTML(p.apelido)}</b> aparece na publicação, porque o aluno permitiu.` : 'O aluno recebe o aviso só para ele. O apelido não aparece no Mural, porque ele não marcou a permissão ou é menor de idade.'}</small>
+            <div class="pedido-acoes"><button type="button" class="btn" id="ped-confirmar" style="background:var(--accent-green);" onclick="confirmarAtenderPedido()"></button>
+            <button type="button" class="btn" style="background:var(--hover-bg); border:1px solid var(--border-color); color:var(--text-color);" onclick="this.closest('.pedido-form').remove()">Cancelar</button></div>`;
+        item.appendChild(form);
+        trocarEditalDoPedido();
+        document.getElementById('ped-edital').focus();
+    }
+    function trocarEditalDoPedido() {
+        let texto = document.getElementById('ped-texto'), pub = document.getElementById('ped-publicar'), publicar = !pub || pub.checked;
+        if (!texto.dataset.mexeu) texto.value = textoEditalNovo(document.getElementById('ped-edital').value);
+        document.getElementById('ped-mural').style.display = publicar ? 'block' : 'none';
+        setSafeText('ped-confirmar', !pub ? 'Publicar no Mural' : publicar ? 'Avisar e publicar' : 'Só avisar o aluno');
+    }
+    async function confirmarAtenderPedido() {
+        let form = document.querySelector('#pedidos-admin-lista .pedido-form'), btn = document.getElementById('ped-confirmar');
+        let sel = document.getElementById('ped-edital'), texto = document.getElementById('ped-texto'), pub = document.getElementById('ped-publicar'), publicar = !pub || pub.checked;
+        if (!sel.value) { sel.focus(); return mostrarToastTatico('Escolha o edital.', "var(--accent-orange)"); }
+        if (publicar && texto.value.trim().length < 2) { texto.focus(); return mostrarToastTatico('Escreva o texto do Mural.', "var(--accent-orange)"); }
+        btn.disabled = true;
+        let r;
+        try { r = await enviarAcao({ acao: 'atender_pedido', id: Number(form.dataset.id), edital: sel.value, publicar: publicar, texto: texto.value }); }
+        catch (err) { r = { status: 'erro', mensagem: 'Não deu para confirmar. Recarregue a página e veja se o pedido ainda está na lista. ' + mensagemFalhaRede(err) }; }
+        btn.disabled = false;
+        if (!r || r.status !== 'sucesso') return alert((r && r.mensagem) || 'Não foi possível concluir.');
+        atualizarSinoPedidos(r.pedidosAdmin);
+        renderPedidosAdmin();
+        mostrarToastTatico((pub ? 'Aluno avisado. ' : '') + (!r.publicado ? '' : r.repetido ? 'Este edital já estava no Mural, então não repeti a publicação.' : 'Publicado no Mural.'), "var(--accent-green)");
+        if (r.publicado && document.querySelector('#view-mural-view.active-view')) carregarMural();
+    }
+
+    // ----- Aviso para quem pediu: fica no topo de todas as abas até o aluno fechar -----
+    let avisosPedidos = [];
+    async function carregarAvisosPedidos() {
+        if (contaEmPausa()) return;
+        let r;
+        try { r = await enviarAcao({ acao: 'avisos_pedidos' }); } catch (e) { return; }
+        if (!r || r.status !== 'sucesso' || !Array.isArray(r.avisos)) return;
+        avisosPedidos = r.avisos;
+        renderAvisosPedidos();
+    }
+    function renderAvisosPedidos() {
+        document.getElementById('avisos-pedidos').innerHTML = avisosPedidos.map(a => {
+            let ok = a.status === 'Mapeado', id = Number(a.id);
+            return `<div class="aviso-pedido${ok ? '' : ' recusado'}"><i class="fas fa-${ok ? 'check-circle' : 'info-circle'}" style="font-size:22px; color:var(--accent-${ok ? 'green' : 'orange'});"></i>
+                <div>${ok ? `<b>O edital que você pediu já está na plataforma.</b><br>${escapeHTML(a.edital || a.concurso)}` : `<b>O seu pedido de edital não pôde ser atendido.</b><br>${escapeHTML(a.concurso)}. Você pode montar o seu em Edital Verticalizado.`}</div>
+                <button type="button" class="btn" style="background:var(--accent-green); color:#fff;" onclick="fecharAvisoPedido(${id}, true)">${ok ? 'Ver edital' : 'Abrir editais'}</button>
+                <button type="button" class="btn ea-btn" onclick="fecharAvisoPedido(${id}, false)">Entendi</button></div>`;
+        }).join('');
+    }
+    async function fecharAvisoPedido(id, abrir) {
+        let a = avisosPedidos.find(x => Number(x.id) === id);
+        avisosPedidos = avisosPedidos.filter(x => Number(x.id) !== id);
+        renderAvisosPedidos();
+        if (abrir && a) abrirEditalPeloNome(a.status === 'Mapeado' ? a.edital : '');
+        try { await enviarAcao({ acao: 'avisos_pedidos_vistos', ids: [id] }); } catch (e) { /* o aviso volta na próxima entrada */ }
+    }
+    async function abrirEditalPeloNome(nome) {
+        if (nome && !baseEditaisGlobal[nome]) await loadGoogleSheetsData(); // página aberta desde antes do cadastro
+        irParaEdital();
+        document.getElementById('catalogo-editais-busca').value = nome && baseEditaisGlobal[nome] ? nome : '';
+        renderCatalogoEditais();
+        document.getElementById('catalogo-editais-box').scrollIntoView({ block: 'start' });
+    }
+    function abrirEditalDoMural(id) { let p = postMural(id); if (p && p.edital) abrirEditalPeloNome(p.edital); }
 
     async function marcarPedido(botao, status) {
         let box = botao.closest('.pedido-acoes');
@@ -11083,6 +11198,8 @@ Gostaria que fizesse:
         return `<div class="mu-autor">${foto}<div style="min-width:0;"><b>${escapeHTML(p.autor)}</b>${seloMural(p)}<small>${rotulo}, ${tempoMural(p.em)}</small></div></div>
             ${duv ? `<span class="mu-materia">${escapeHTML(p.materia)}</span>${p.resolvida ? '<span class="mu-materia ok"><i class="fas fa-check"></i> Resolvida</span>' : ''}` : ''}
             ${p.texto ? `<p class="mu-texto">${escapeHTML(p.texto)}</p>` : ''}
+            ${Array.isArray(p.marcados) && p.marcados.length ? `<p class="mu-pedido"><i class="fas fa-hand-point-right"></i> Pedido por ${p.marcados.map(n => `<b>@${escapeHTML(n)}</b>`).join(', ')}</p>` : ''}
+            ${p.edital ? `<button type="button" class="btn ea-btn" style="margin-bottom:12px; padding:10px 14px; font-size:14px;" onclick="abrirEditalDoMural(${id})"><i class="fas fa-tasks"></i> Ver este edital</button>` : ''}
             ${p.tipo === 'dia' ? numerosMural(p.questoes, p.acertos, p.minutos) : ''}
             ${p.tipo === 'noticia' && Array.isArray(p.noticias) ? `<ul class="mu-noticias">${p.noticias.map(n => `<li><a href="${escapeHTML(linkSeguro(n.link))}" target="_blank" rel="noopener noreferrer">${escapeHTML(n.titulo)}<small>Ler em ${escapeHTML(n.fonte || 'site da notícia')} <i class="fas fa-external-link-alt"></i></small></a></li>`).join('')}</ul>` : ''}
             <div class="mu-acoes">${acoes}</div>
@@ -11242,6 +11359,7 @@ Gostaria que fizesse:
     }
     async function carregarNovidadesMural() {
         muralConferidoEm = Date.now();
+        carregarAvisosPedidos();
         if (contaMenor() || contaEmPausa()) return;
         let r = await pedirMural('mural_novidades', { p_desde: Number(localStorage.getItem('pqdtMuralVisto')) || 0 });
         if (!r || r.status !== 'sucesso') return;
